@@ -21,7 +21,7 @@ Diese Paare erscheinen nicht unter den Fuzzy-Vorschlägen. „unklar“ = Entsch
 | A | B | n(A) | n(B) | Warum |
 |---|---|---|---|---|
 | Kartoffelstampf | Püree | 14 | 211 | Entscheidung Johannes Paul III: zwei verschiedene Gerichte (Stampf = grob, mit Stücken). |
-| Safranreis | Reis | 1 | 430 | eigene Beilage (zu Ossobuchi). |
+| Safranreis | Reis | 1 | 431 | eigene Beilage (zu Ossobuchi). |
 | Tomatenrisotto | Tomatenrisotto mit Mozzarella | 4 | 3 | unklar, bleibt getrennt. |
 | Röstinchen | Röstkartoffeln | 5 | 128 | unklar, bleibt getrennt. |
 | Paprika-Schweinegulasch | Schweinsgulasch | 1 | 15 | unklar, bleibt getrennt. |
@@ -146,7 +146,7 @@ Kandidaten: max(rapidfuzz `ratio`, `token_sort_ratio`) ≥ 88 auf kleingeschrieb
 | Spinatknödel | Spinatknödel mit Gorgonzolasoße | 55.8 | 19 | Variante? | 18 | 1 |
 | Gnocchi | Gnocchi mit Käsesoße | 51.9 | 13 | Variante? | 6 | 9 |
 | Ravioli | Ravioli mit Käsesoße | 51.9 | 13 | Variante? | 2 | 1 |
-| Gnocchi | Gnocchi mit Tomatensoße | 46.7 | 16 | Variante? | 6 | 28 |
+| Gnocchi | Gnocchi mit Tomatensoße | 46.7 | 16 | Variante? | 6 | 29 |
 | Gnocchi | Gnocchi mit Kräutersauce | 45.2 | 17 | Variante? | 6 | 1 |
 | Ravioli | Ravioli mit Tomantensoße | 45.2 | 17 | Variante? | 2 | 1 |
 | Gnocchi | Gnocchi mit Gorgonzolasoße | 42.4 | 19 | Variante? | 6 | 2 |
