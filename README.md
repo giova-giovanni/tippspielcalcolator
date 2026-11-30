@@ -90,8 +90,10 @@ I push fatti dal bot con il `GITHUB_TOKEN` **non** riattivano nessun workflow, q
 5. (Opzionale) **Cifratura**: *Settings → Secrets and variables → Actions → New repository secret*
    `SITE_PASSPHRASE` = una frase lunga. Al prossimo run i `docs/data/*.json` vengono cifrati e il sito
    chiede la frase una volta (salvata solo nel browser). Vedi [Privacy](#privacy-e-limiti-di-github-free).
-6. **Vecchio `index.html` nella radice**: è il vecchio blog di viaggi, non c'entra niente. Quando Pages
-   pubblica da `/docs` non viene servito; si può cancellare tranquillamente.
+6. **`index.html` nella radice**: solo un rimando a `docs/` (il vecchio blog di viaggi è stato rimosso il
+   30.11.2026). Serve se Pages per sbaglio pubblica dalla radice (`/ (root)`) invece che da `/docs`:
+   il sito del Tippspiel si apre comunque (su `…/tippspielcalcolator/docs/`). La configurazione giusta
+   resta `main` + `/docs`.
 
 ## Come aggiornare i dati
 
@@ -445,5 +447,5 @@ reports/                     report Markdown generati (ingest, analisi, alias, b
 tests/                       pytest; tests/js/ = test node (Piano, testi, scheda Eingabe)
 CLAUDE.md                    note per Claude Code (architettura, comandi, regole)
 requirements.txt, pytest.ini
-index.html                   vecchio blog, non usato (si può cancellare)
+index.html                   solo rimando a docs/ (se Pages pubblica dalla radice)
 ```

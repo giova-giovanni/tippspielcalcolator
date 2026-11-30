@@ -53,7 +53,7 @@ python -m http.server -d docs 8000   # anteprima su http://localhost:8000
   variabili esistenti; mobile-first a 360 px, tap target ≥ 44 px, niente scroll orizzontale.
 - **Non toccare**: `engine/model.py`, `recommend.py`, `rules.py`, `race.py`, `backtest.py`,
   `analyze.py`, `ingest.py`; i file generati `docs/data/*.json`; `data/*.csv`; `index.html` nella
-  root (progetto separato). Workflow: solo aggiunte minime e motivate.
+  root (solo rimando a `docs/`; Pages deve pubblicare da `main` + `/docs`). Workflow: solo aggiunte minime e motivate.
 - `tests/test_dish_nutrition.py` non deve mai fallire per un piatto nuovo (regole di riserva +
   avviso): fallisce solo con file malformati o valori non plausibili.
 - **Git**: lavorare su un branch (es. `feature/piano`) con PR verso `main`; mai push diretto su
