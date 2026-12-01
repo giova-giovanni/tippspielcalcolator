@@ -486,7 +486,7 @@ date,year,weekday,status,vorspeise,hauptspeise,beilage,vorspeise_norm,hauptspeis
 2026-11-26,2026,Do,served,Nudel Mammarosa,Hühnerhaxlen,Ofenkartoffeln,Nudel Mammarosa,Hühnerhaxlen,Ofenkartoffeln,form
 2026-11-27,2026,Fr,served,Nudel mit Lachs,Schweinsfilet,Kroketten,Nudel mit Lachs,Schweinsfilet,Kroketten,form
 2026-11-30,2026,Mo,served,Gnocchi mit Tomatensoße,Rindsschnitzel,Reis,Gnocchi mit Tomatensoße,Rindsschnitzel,Reis,form
-2026-12-01,2026,Di,pending,,,,,,,xlsx
+2026-12-01,2026,Di,served,Nudel mit Thunfischsoße,Truthahngeschnetzeltes,Spatzlen,,,,form
 2026-12-02,2026,Mi,pending,,,,,,,xlsx
 2026-12-03,2026,Do,pending,,,,,,,xlsx
 2026-12-04,2026,Fr,pending,,,,,,,xlsx
