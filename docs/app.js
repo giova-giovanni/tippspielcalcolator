@@ -1204,6 +1204,7 @@
   // The site has two tips: today.json (the engine's target) and today_alt.json (today's tip once the
   // target has moved on, or the provisional tip of the next game day before today's deadline).
   var NEXT_TIP_FROM = 17 * 60; // Rome time (minutes): from 17:00 the next game day's tip comes first
+  var FISH_SHOW_P = 0.05;      // fish card outside Lent only from this fish probability ("Fisch" a real candidate)
   var tipPick = { day: null, which: null }; // manual switch, valid for the day it was set
   /**
    * Pure core of tipDays (todayR = Rome date, minutes = Rome time of day, pick = manual {day, which}).
@@ -1225,6 +1226,27 @@
   function tipDays(main, alt) {
     var p = zonedParts(Date.now());
     return pickTipDay(main, alt, romeTodayISO(), p.h * 60 + p.mi, tipPick);
+  }
+  /**
+   * Past game days whose menu is still missing (pure): the engine's list (today.json → missing_menus,
+   * computed when the data was generated) plus the "pending" days (pendingDays) whose deadline has
+   * passed since then. Only the 28 days before `target`; `skip` = a day not to report (today for a
+   * provisional tip: lunch not served yet). statusOf(iso) -> menu status incl. entries of this device
+   * ('served' | 'unknown' | 'free' | 'pending' | null); deadlineOf(iso) -> ms.
+   * The age of the data alone says nothing: nothing changes overnight and GitHub starts the daily cron
+   * hours late (Oct–Dec 2026: ~10:00–17:00 UTC instead of 05:17) – a missing menu does.
+   */
+  function missingMenus(server, pendingDays, target, now, statusOf, deadlineOf, skip) {
+    var lo = addDays(target, -28), seen = {}, out = [];
+    (server || []).concat(pendingDays || []).forEach(function (x) {
+      if (!isISO(x) || seen[x] || x < lo || x >= target || x === skip) return;
+      seen[x] = true;
+      var st = statusOf(x);
+      if (st && st !== 'pending') return;   // served / unknown / free, or entered on this device
+      if (now < deadlineOf(x)) return;      // that day's lunch is not over yet
+      out.push(x);
+    });
+    return out.sort();
   }
   function tipLabel(TD, w) {
     var x = TD[w];
@@ -1317,7 +1339,7 @@
       var dlToday = deadlineFor(todayR, deadlineHM);
       var provisional = target > todayR && d.provisional === true;
       if (target < todayR) {
-        notes.appendChild(notice('danger', t('stale.past', { date: fmtLong(target) })));
+        notes.appendChild(notice('danger', t('stale.past', { date: fmtLong(target) }), h('a', { href: '#/eingabe' }, t('stale.menusLink'))));
       } else if (target > todayR && !TD.today) {
         var why = weekdayOf(todayR) >= 5 ? 'weekend'
           : (ctx.r4.free.has(todayR) ? 'free'
@@ -1328,20 +1350,13 @@
         notes.appendChild(notice('info', TD.next ? t('tipd.overNext', { day: tipLabel(TD, 'next') }) : t('today.overWait')));
       }
       if (provisional) notes.appendChild(notice('warn', t('tipd.provisional')));
-      if (isNum(gen)) {
-        // the daily job runs on working-day mornings: data is stale when it predates the latest working day
-        var ageH = (Date.now() - gen) / 36e5;
-        var lastWd = todayR, guard = 0;
-        while (!ctx.r4.isWorkday(lastWd) && guard++ < 14) lastWd = addDays(lastWd, -1);
-        var staleGen = romeTodayISO(gen) < lastWd && (lastWd < todayR || zonedParts(Date.now()).h >= 9);
-        if (staleGen && ageH > 3) notes.appendChild(notice('warn', t('stale.generated', { ago: ageH > 48 ? t('ago.days', { n: Math.floor(ageH / 24) }) : t('ago.hours', { n: Math.floor(ageH) }) })));
-      }
       // menus of past game days not entered yet: the model does not know the recent rotation
-      // (today's menu of a provisional tip is not missing: lunch has not been served yet)
-      var miss = (d.missing_menus || []).filter(function (x) {
-        var m = menuOf(ctx, x);
-        return isISO(x) && !(m && m.pending) && !(m && m.status === 'served') && !(provisional && x === todayR);
-      });
+      // (see missingMenus: the age of the data is no warning sign, a missing menu is)
+      var pendingDays = ((ctx.menus && ctx.menus.rows) || []).filter(function (r) { return r.status === 'pending'; })
+        .map(function (r) { return r.date; });
+      var miss = missingMenus(d.missing_menus, pendingDays, target, Date.now(),
+        function (x) { var m = menuOf(ctx, x); return m ? m.status : null; },
+        function (x) { return deadlineFor(x, deadlineHM); }, provisional ? todayR : null);
       if (miss.length) {
         notes.appendChild(notice(miss.length >= 3 ? 'danger' : 'warn', t('stale.menus', { n: miss.length, dates: miss.map(fmtDM).join(', ') }),
           h('a', { href: '#/eingabe' }, t('stale.menusLink'))));
@@ -1403,10 +1418,10 @@
         out.appendChild(emptyState(t('today.norec.title'), t('today.norec.text')));
       }
 
-      // ---- fish / Lent
-      if (d.fish || d.is_lent) {
-        var f = d.fish || {};
-        var lent = f.lent !== undefined ? f.lent : d.is_lent;
+      // ---- fish / Lent: only when it matters (Lent, or "Fisch" is a real candidate that day)
+      var f = d.fish || {};
+      var lent = f.lent !== undefined ? f.lent : d.is_lent;
+      if ((d.fish || d.is_lent) && (lent || !isNum(f.p_fish) || f.p_fish >= FISH_SHOW_P)) {
         out.appendChild(h('section', { class: 'card fish' + (lent ? ' lent' : '') },
           h('div', { class: 'fish-row' }, icon('fish', 'big'),
             h('div', null,
@@ -1472,17 +1487,17 @@
       });
       out.appendChild(altSec);
 
-      // ---- greedy alternative
+      // ---- greedy alternative (only when it differs from the recommendation)
       var g = d.greedy;
-      if (g && g.vorspeise) {
-        var same = CATS.every(function (c) { return fold((g[c] || {}).dish) === fold((rec[c] || {}).dish); });
+      var same = g && CATS.every(function (c) { return fold((g[c] || {}).dish) === fold((rec[c] || {}).dish); });
+      if (g && g.vorspeise && !same) {
         var gcopy = g.copy_text || CATS.map(function (c) { return (g[c] || {}).dish; }).join(' / ');
         out.appendChild(card(t('today.greedy'), [
-          h('p', { class: 'muted small' }, same ? t('today.greedySame') : t('today.greedySub')),
-          same ? null : h('div', { class: 'mini-tip' }, CATS.map(function (c) {
+          h('p', { class: 'muted small' }, t('today.greedySub')),
+          h('div', { class: 'mini-tip' }, CATS.map(function (c) {
             return h('div', { class: 'mini-row' }, catBadge(c), h('span', { class: 'mini-dish' }, (g[c] || {}).dish || '–'), h('span', { class: 'muted small' }, fmtPct((g[c] || {}).p)));
           })),
-          same ? null : h('div', { class: 'row-between' }, h('span', { class: 'small' }, t('today.ev') + ': ', h('strong', null, fmtNum(g.ev, 2))), copyButton(gcopy, t('today.copyShort'), 'small'))
+          h('div', { class: 'row-between' }, h('span', { class: 'small' }, t('today.ev') + ': ', h('strong', null, fmtNum(g.ev, 2))), copyButton(gcopy, t('today.copyShort'), 'small'))
         ]));
       }
 
@@ -2823,7 +2838,7 @@
     deadlineFor: deadlineFor, commitRow: commitRow, fold: fold, isoWeek: isoWeek, decryptEnvelope: decryptEnvelope,
     tipHits: tipHits, canonPlayer: canonPlayer,
     upsertCsvMany: upsertCsvMany, commitRows: commitRows, parseTipLine: parseTipLine, parsePoints: parsePoints,
-    coDateCheck: coDateCheck, scoreHits: scoreHits, pickTipDay: pickTipDay, ghDispatch: ghDispatch,
+    coDateCheck: coDateCheck, scoreHits: scoreHits, pickTipDay: pickTipDay, ghDispatch: ghDispatch, missingMenus: missingMenus,
     // shared helpers for the Piano (docs/piano.js) – same look, same data loader (decryption included)
     CATS: CATS, h: h, appendKids: appendKids, icon: icon, addIcons: addIcons, notice: notice, card: card, chip: chip,
     segmented: segmented, selectEl: selectEl, table: table, emptyState: emptyState, bar: bar, toast: toast,

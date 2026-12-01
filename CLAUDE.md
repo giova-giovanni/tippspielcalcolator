@@ -26,7 +26,9 @@ dati personali restano solo nel browser.
     sono vecchi valori ancora letti.
 - `.github/workflows/`: `daily.yml` e `on-data.yml` (pipeline + commit del bot su `main`; checkout
   dello stato attuale del branch, non del commit che ha avviato il run), `tests.yml` (pytest + node per
-  PR e branch).
+  PR e branch). Il cron di `daily` parte con ore di ritardo (GitHub; da fine ottobre 2026 sempre dopo le 12:00): i consigli arrivano
+  da `on-data` dopo gli inserimenti; il sito avvisa per menù mancanti (`missingMenus()` in `app.js`), mai
+  per l'età dei dati.
 
 ## Comandi
 
