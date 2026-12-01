@@ -44,7 +44,7 @@ Keine Namensfrage, sondern Auffälligkeiten in den Daten (werden nicht automatis
 
 | Roh | Kanonisch | Anzahl |
 |---|---|---|
-| `Aglio Olio` | Aglio olio | 52 |
+| `Aglio Olio` | Aglio olio | 53 |
 | `Aglio Olio / Amatriciana` | Aglio olio / Amatriciana | 4 |
 | `Aglio Olio / Gerstsuppe` | Aglio olio / Gerstsuppe | 1 |
 | `Algio Olio` | Aglio olio | 3 |
