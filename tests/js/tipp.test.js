@@ -104,3 +104,29 @@ test('ghDispatch: restarts on-data on the configured branch', async () => {
   const TSP2 = loadApp(() => Promise.resolve({ status: 403, ok: false, text: () => Promise.resolve('{"message":"Resource not accessible"}') }));
   await assert.rejects(TSP2.ghDispatch({ owner: 'someone', repo: 'tipps', branch: 'main', token: 'x' }, 'on-data.yml'), (e) => e.status === 403);
 });
+
+test('missingMenus: only menus that are really missing, never the age of the data', () => {
+  const TSP = loadApp();
+  // results come from the sandbox realm: compare as plain arrays
+  const miss = (...a) => Array.from(TSP.missingMenus(...a));
+  // menus.json: Tue served, Wed/Thu/Fri pending; the data was generated on Tue afternoon
+  const status = { '2030-01-08': 'served', '2030-01-09': 'pending', '2030-01-10': 'pending', '2030-01-11': 'pending' };
+  const statusOf = (x) => status[x] || null;
+  const deadlineOf = (x) => TSP.deadlineFor(x, '12:00');
+  const pending = ['2030-01-09', '2030-01-10', '2030-01-11'];
+  const rome = (iso, hh) => TSP.romeToUtc(iso, hh, 0);
+  // Wed 09:30, tip for Wed (computed Tue evening): nothing is missing, however old the data
+  assert.deepEqual(miss([], pending, WED, rome(WED, 9), statusOf, deadlineOf, null), []);
+  // Thu 09:30, tip for Thu still from Tue (Wed menu never entered): Wed is missing
+  assert.deepEqual(miss([], pending, THU, rome(THU, 9), statusOf, deadlineOf, null), [WED]);
+  // ...unless it was entered on this device (pending submission: status served)
+  const withEntry = (x) => (x === WED ? 'served' : statusOf(x));
+  assert.deepEqual(miss([], pending, THU, rome(THU, 9), withEntry, deadlineOf, null), []);
+  // Wed 13:00, next day's tip: today's menu counts after the deadline – but not for a provisional tip
+  assert.deepEqual(miss([], pending, THU, rome(WED, 13), statusOf, deadlineOf, null), [WED]);
+  assert.deepEqual(miss([], pending, THU, rome(WED, 13), statusOf, deadlineOf, WED), []);
+  assert.deepEqual(miss([], pending, THU, rome(WED, 11), statusOf, deadlineOf, null), []);
+  // the engine's list is kept (deduplicated), served/unknown/free days and days outside 28 days are dropped
+  const srv = ['2030-01-08', '2029-12-01', 'x', WED];
+  assert.deepEqual(miss(srv, pending, THU, rome(THU, 9), statusOf, deadlineOf, null), [WED]);
+});

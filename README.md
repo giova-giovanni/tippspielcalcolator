@@ -6,7 +6,8 @@
 > GitHub Action (Python) rechnet Statistik, Backtest und Empfehlung neu und schreibt `docs/data/*.json`;
 > GitHub Pages zeigt die Website (`docs/`) an – optimiert fürs Handy, Sprache Deutsch (umschaltbar auf
 > Italienisch). Die Empfehlung hält Regel 4 ein (gleiches Gericht max. 2× pro Woche, nie an
-> aufeinanderfolgenden Tagen) und benutzt **nie** die Tipps der anderen Mitspieler (Regel 6).
+> aufeinanderfolgenden Tagen) und benutzt **nie** die Tipps der anderen Mitspieler (Regel 6; getestet:
+> auch die Tipps der Vortage würden die Prognose nicht verbessern).
 > Einrichtung: Branch in `main` mergen → Settings → Pages → *Deploy from a branch* → `main` / `/docs` →
 > Settings → Actions → *Read and write permissions* → Actions → **on-data** → *Run workflow*.
 > Der Rest dieser Anleitung ist auf Italienisch.
@@ -59,7 +60,7 @@ Workflow in `.github/workflows/`:
 
 | File | Quando | Cosa fa |
 |---|---|---|
-| `daily.yml` | lun–ven 05:17 UTC (06:17 CET / 07:17 CEST) + run di riserva 07:47 UTC + manuale | `python -m engine.pipeline --daily` (salta il backtest se esiste già), commit + push; il run di riserva non fa niente se `today.json` è già stato aggiornato oggi |
+| `daily.yml` | cron lun–ven 05:17 UTC + run di riserva 07:47 UTC + manuale. **In pratica GitHub lo avvia con ore di ritardo** (ott.–dic. 2026: tra le 10 e le 17 UTC, cioè dopo la chiusura delle 12:00) | `python -m engine.pipeline --daily` (salta il backtest se esiste già), commit + push; il run di riserva non fa niente se `today.json` è già stato aggiornato oggi. Serve da rete di sicurezza: il consiglio del giorno dopo arriva da `on-data` appena si inserisce il menù |
 | `on-data.yml` | push su `main` che tocca `data/**`, `engine/**`, `requirements.txt` o il workflow stesso + manuale (opzioni *tune*, *force_ingest*) | pipeline completa, commit + push; `pytest` in un job separato, in parallelo |
 | `tests.yml` | pull request e push su branch diversi da `main` | `pytest` e, in parallelo, i test JS (Piano e scheda Eingabe, `node --test`) |
 
@@ -166,11 +167,15 @@ token → *Delete* (subito invalido ovunque). Su dispositivi altrui cancellarlo 
   (già giocato 2 volte questa settimana o giocato il giorno lavorativo adiacente) e perché.
 - **Fisch / Fastenzeit**: fuori dalla Quaresima tutti i piatti di pesce (tranne Scombri) sono raggruppati
   in "Fisch" (regola 9.6); in Quaresima (Mercoledì delle Ceneri → Pasqua) serve il nome esatto e il
-  consiglio usa il nome esatto.
+  consiglio usa il nome esatto. La card del pesce compare solo in Quaresima o quando la probabilità di
+  pesce è almeno del 5 %.
 - **Wochenplan vs. gierig**: il consiglio principale viene dal *pianificatore settimanale*, che
   distribuisce i "jolly" della regola 4 sui giorni rimanenti della settimana (a volte conviene tenere un
-  piatto per un giorno migliore). *Gierig* (greedy) è la migliore combinazione valida solo per oggi;
-  entrambe sono mostrate.
+  piatto per un giorno migliore). *Gierig* (greedy) è la migliore combinazione valida solo per oggi; la
+  sua card compare solo quando è diversa dal consiglio.
+- **Avvisi**: menù mancanti di giorni di gioco passati (anche quelli chiusi dopo l'ultimo calcolo), consiglio
+  di un giorno già passato, inserimenti non ancora elaborati. L'età dei dati da sola non è un problema: di
+  notte non cambia niente e il cron di GitHub parte comunque con ore di ritardo.
 - **Countdown fino alle 12:00** (ora di Roma).
 - **Tipp di oggi / Tipp di domani** (switch in alto, anche nella card del Piano): fino alle **17:00** si vede
   il tipp di oggi – anche dopo la chiusura delle 12:00 e dopo l'inserimento del menù – con la card
@@ -179,7 +184,9 @@ token → *Delete* (subito invalido ovunque). Su dispositivi altrui cancellarlo 
   (venerdì → lunedì). Lo switch manuale vale per la giornata; torna automatico a mezzanotte o dopo 30
   minuti con la pagina in background. Prima delle 12:00 il tipp di domani è **provvisorio** (menù di oggi
   stimato, mio tipp di oggi = il consigliato) e viene ricalcolato appena si inserisce il menù di oggi.
-  Nel weekend o in un giorno libero c'è solo il tipp del prossimo giorno di gioco.
+  Nel weekend o in un giorno libero c'è solo il tipp del prossimo giorno di gioco. Il secondo tipp sta in
+  `docs/data/today_alt.json` (`engine/site.py::alt_tip`, mai con i tipp degli altri): prima delle 12:00 il
+  tipp provvisorio del prossimo giorno, dopo il tipp di oggi così come il sito l'ha mostrato.
 - La scheda **Woche** mostra la settimana: menù noti, mie giocate, previsioni per i giorni ancora
   aperti e quante volte posso ancora giocare ogni piatto.
 
@@ -228,7 +235,7 @@ funzionano ancora.
 | R3 – giocate entro le 12:00 | countdown sul sito; dopo le 12:00 il motore calcola il prossimo giorno lavorativo, il sito mostra il tipp di oggi fino alle 17:00 (switch *Tipp di oggi / Tipp di domani*) |
 | R4 – stesso piatto max 2× per settimana lavorativa, mai giorni consecutivi | `engine/rules.py::R4`, per categoria, sulle **mie** giocate; consiglio e pianificatore sono sempre conformi |
 | R5 – un solo piatto per categoria | il consiglio contiene esattamente un piatto per V, H, B |
-| R6 – niente sbirciare / copiare | le giocate degli altri **non** vengono mai usate dal modello (nemmeno come feature); quelle degli altri per date future, e per oggi prima delle 12:00, non vengono pubblicate in `docs/data/tips.json` (dopo la chiusura sì: nessuno può più giocare); dal sito si possono inserire solo dopo la chiusura del giorno |
+| R6 – niente sbirciare / copiare | le giocate degli altri **non** vengono mai usate dal modello (nemmeno come feature; quelle dei giorni precedenti non aiuterebbero comunque, vedi [Esperimenti scartati](#esperimenti-scartati)); quelle degli altri per date future, e per oggi prima delle 12:00, non vengono pubblicate in `docs/data/tips.json` (dopo la chiusura sì: nessuno può più giocare); dal sito si possono inserire solo dopo la chiusura del giorno |
 | R9.1–9.3 – punteggio | V = 1, H = 0,5, B = 0,5, menù completo = 3 (`rules.score_tip`, identico all'Excel) |
 | R9.5 – seconde opzioni | **conta qualsiasi opzione annunciata** (così è tenuto l'Excel, es. righe `Pommes / Kartoffelsalat`); configurabile con `scoring.alt_options_count` |
 | R9.6 – "Fisch" | fuori Quaresima "Fisch" vale per ogni piatto di pesce tranne Scombri; in Quaresima nome esatto |
@@ -269,90 +276,70 @@ Walk-forward onesto: per ogni giorno il modello usa solo i menù **precedenti**,
 Iperparametri, modello e strategia sono stati scelti solo su 2025 (tuning gen–ago, validazione set–dic);
 il **2026 non è mai stato usato per nessuna scelta** → è un vero test fuori campione.
 
-| Chi | 2025 (in parte nel campione) | 2026 (test, fuori campione, 204 giorni fino al 16.11) |
+| Chi | 2025 (in parte nel campione) | 2026 (test, fuori campione, 215 giorni fino al 01.12) |
 |---|---|---|
-| **Modello ensemble** (quello usato) | **65,5** | **67,0** |
-| Modello euristico | 64,5 | 70,0 |
-| Modello ML (regressione logistica) | 55,5 | 69,0 |
-| Baseline frequenze | 36,0 | 39,5 |
-| Andreas | 47,5 | 54,5 (54 ufficiali) |
-| Johannes | 39,0 | 53,0 |
-| Noah | 51,5 | 49,5 |
-| Johannes Paul III / Giovanni (io) | – | 49,0 |
-| Lorenz (dal 02.11) | – | 2,0 (+ 48 di partenza) |
+| **Modello ensemble** (quello usato) | **65,5** | **75,0** |
+| Modello euristico | 64,5 | 76,0 |
+| Modello ML (regressione logistica) | 55,5 | 77,0 |
+| Baseline frequenze | 36,0 | 42,0 |
+| Andreas | 47,5 | 59,5 (59 ufficiali) |
+| Johannes | 39,0 | 57,0 |
+| Noah | 51,5 | 52,5 |
+| Johannes Paul III / Giovanni (io) | – | 56,5 |
+| Lorenz (dal 02.11) | – | 7,0 (+ 48 di partenza) |
 
-**Verdetto onesto:** nel 2026 il modello avrebbe fatto **+12,5 punti** rispetto al migliore (Andreas) e **+18**
-rispetto a me, ma con ~200 giorni e punti giornalieri molto variabili l'intervallo bootstrap al 95 % contro
-Andreas è **[−4; +30]**: il vantaggio è probabile (≈ 92 %) ma **non statisticamente garantito**.
-Il modello è un po' troppo ottimista sulle proprie probabilità (2026: 71,7 punti attesi, 67 reali).
-Il pianificatore settimanale vale poco più della scelta giorno per giorno (+1,5 punti nel 2026).
+**Verdetto onesto:** nel 2026 il modello avrebbe fatto **+15,5 punti** rispetto al migliore (Andreas) e
+**+18,5** rispetto a me, ma con ~200 giorni e punti giornalieri molto variabili l'intervallo bootstrap al
+95 % contro Andreas è **[−2; +33,5]**: il vantaggio è probabile (≈ 96 %) ma **non statisticamente
+garantito**. Nel 2026 il modello è ben calibrato (75,7 punti attesi, 75 reali). Il pianificatore
+settimanale vale poco più della scelta giorno per giorno (+2 punti nel 2026). Nessun modello può essere
+"perfetto": il primo più probabile secondo il modello è quello giusto solo in circa 1 giorno su 9.
 Dettagli, calibrazione e intervalli: [`reports/backtest.md`](reports/backtest.md) e la scheda **Backtest** del sito.
 
-## Aggiornamento novembre 2026 (dati fino al 16.11)
+## Stato al 01.12.2026
 
-- **Dati**: nuovo Excel con i menù dal 10.10 al 16.11, il nuovo giocatore **Lorenz** (48 punti di
-  partenza) e la colonna rinominata "Giovanni" (vedi sopra). Classifica ufficiale al 16.11: Andreas 54,
-  Johannes 53, Lorenz 50, Noah 49,5, Johannes Paul III 49.
-- **Menù mancanti = consigli peggiori.** Dal 10.10 al 16.11 i menù non erano nel repository: i consigli
-  pubblicati ogni mattina (calcolati senza conoscere la rotazione recente) avrebbero fatto **8,5 punti**
-  in 26 giorni; lo stesso modello con i menù aggiornati (backtest) **12,5**. Per questo la scheda
-  "Heute" ora mostra un avviso quando mancano menù dei giorni di gioco passati (`today.json →
-  missing_menus`, ultimi 28 giorni). Inserire il menù ogni giorno (scheda Eingabe) è la cosa più utile.
-- **Parametri del modello: invariati, dopo verifica.**
-  - Ritaratura con i dati 2026 (tuning 13.01.2025–31.03.2026, validazione 01.04–31.08.2026) e confronto
-    sul periodo 01.09–16.11.2026, mai visto da nessuno dei due set: i parametri nuovi sono **peggiori**
-    (ensemble: log-loss pesata 2,946 contro 2,926; 21 contro 24,5 punti). Restano quelli del 2025.
-  - Variante dell'algoritmo: nel modello ML (conditional logit) pesare di più i giorni recenti
-    (half-life 60/120/250/500 giorni serviti). Nessun guadagno né sulla validazione 2025 (2,931 senza peso
-    = il migliore) né sul 2026 (2,8811 contro 2,8812 al meglio): scartata, il codice resta com'era.
-  - Il modello sceglie la stessa Vorspeise di Andreas solo nel 18 % dei giorni (Johannes/Noah 15 %):
-    è già molto diverso dagli altri, una strategia "anti-leader" non porterebbe quasi niente (e
-    richiederebbe di usare i tipp degli altri, cosa che il motore non fa – regola 6).
-  - Le probabilità del giorno si aggiornano da sole a ogni nuovo menù (il modello è online).
-- **Aufholjagd / rimonta** (`engine/race.py`, scheda Rangliste, `leaderboard.json → race`,
-  `reports/backtest.md`): Monte Carlo sui giorni di gioco rimasti fino al 23.12. Ogni giorno simulato è
-  un giorno *vero* della stagione estratto a caso, con i punti di tutti i giocatori e del modello nello
-  stesso giorno: così resta la correlazione (spesso tutti indovinano la stessa cosa e il distacco non
-  cambia). Due scenari per me: "seguo il modello" (punti del backtest) e "gioco come finora". I nuovi
-  giocatori con meno di 30 giorni (Lorenz) sono simulati come un giocatore medio. Solo punti, mai i
-  piatti giocati dagli altri. Al 16.11 (26 giorni rimasti, −5 da Andreas): **seguendo il modello ≈ 8 %
-  di finire primo da solo (≈ 11 % primo o a pari merito), ≈ 1 % di essere in testa fra due settimane;
-  giocando come finora ≈ 1 %**. Servirebbero ≈ 0,49 punti/giorno, il modello ne fa 0,33 nel backtest.
-  `python -m engine.race` stampa la simulazione aggiornata.
+- **Excel al 01.12** (`data/raw/`): classifica ufficiale Andreas 59, Johannes 57, **Johannes Paul III 56,5
+  (−2,5)**, Lorenz 55, Noah 52,5; il ricalcolo del motore dà gli stessi totali. Unica correzione rispetto
+  ai dati del sito: il 03.07 il mio terzo «Reis» della settimana (regola 4) non vale più (0,5 → 0).
+  Il 07–08.12 e il 21–23.12 sono liberi → restano 11 giorni di gioco, l'ultimo il 18.12.
+- **Consigli pubblicati**: dal 17.11 (menù inseriti ogni giorno) sono identici al ricalcolo con i dati
+  completi e hanno fatto 8 punti in 11 giorni. Dal 10.10 al 16.11, senza i menù nel repository, gli
+  stessi consigli avevano fatto 8,5 punti in 26 giorni contro i 12,5 del backtest: **inserire il menù
+  ogni giorno resta la cosa più utile** (il sito avvisa quando ne manca uno).
 
-## Aggiornamento 24.11.2026
+## Rimonta
 
-- **Excel al 24.11**: giocate di tutti dal 17 al 24.11. Menù e giocate di Johannes Paul III di quei
-  giorni coincidono con quelli inseriti dal sito. Nell'Excel il 16.11 ha ora la Vorspeise
-  `Aglio olio / Nudel mit Ragu` (e la giocata di Johannes di quel giorno è scritta allo stesso modo):
-  nessun punto cambia. Il 21, 22 e 23.12 sono liberi → ultimo giorno di gioco il 18.12.
-  Classifica ufficiale al 24.11: Andreas 57,5, Johannes 56,5, Johannes Paul III 54,5, Lorenz 53,5,
-  Noah 51 (il ricalcolo del motore dà gli stessi totali).
-- **Rimonta al 24.11** (16 giorni rimasti, −3 da Andreas): seguendo il modello ≈ 15 % di finire primo
-  (≈ 8 % in testa fra due settimane), giocando come finora ≈ 3 %; servirebbero ≈ 0,5 punti/giorno, il
-  modello ne fa 0,35 nel backtest.
-- **Giocate dei colleghi dal sito** (scheda Eingabe, vedi [Come aggiornare i dati](#come-aggiornare-i-dati)):
-  tutte le giocate di un giorno con un solo commit, così la classifica non aspetta il prossimo Excel.
-- **Regola 6 nel sito**: le giocate degli altri di oggi compaiono in `tips.json` (Datenbank) dopo le
-  12:00, non più solo dal giorno dopo; prima delle 12:00 restano nascoste come prima.
+`engine/race.py` (scheda Rangliste, `leaderboard.json → race`, `reports/backtest.md`): Monte Carlo sui
+giorni di gioco rimasti fino al 23.12. Ogni giorno simulato è un giorno *vero* della stagione estratto a
+caso, con i punti di tutti i giocatori e del modello nello stesso giorno: così resta la correlazione
+(spesso tutti indovinano la stessa cosa e il distacco non cambia). Due scenari per me: "seguo il modello"
+(punti del backtest) e "gioco come finora". I giocatori con meno di 30 giorni (Lorenz) sono simulati
+come un giocatore medio. Solo punti, mai i piatti giocati dagli altri. Al 01.12 (11 giorni, −2,5 da
+Andreas): **seguendo il modello ≈ 15 % di finire primo da solo (≈ 22 % primo o a pari merito)**;
+servirebbero ≈ 0,56 punti/giorno, il modello ne fa 0,35 nel backtest. `python -m engine.race` stampa la
+simulazione aggiornata.
 
-## Aggiornamento 25.11.2026
+## Esperimenti scartati
 
-- **Bug: menù del giorno perso nel ricalcolo.** Il menù del 25.11 (inserito dal sito pochi secondi dopo
-  le giocate dei colleghi) era salvato bene in `data/menus.csv`, ma il sito ha continuato a
-  mostrare dati calcolati senza: il run di `on-data` del menù partiva dal *suo* commit, andava in conflitto
-  con il commit del bot del run precedente e veniva scartato; i push del bot non avviano altri run, quindi
-  nessuno ricalcolava. Effetto: per giovedì il sito consigliava **Lasagne** (servita proprio quel giorno)
-  invece di **Nudel mit Ragu**. Correzione: `on-data.yml` e `daily.yml` fanno il checkout dello stato
-  attuale del branch (`ref: ${{ github.ref }}`), così un run in coda riparte dal commit del bot precedente.
-  In più il sito segnala gli inserimenti non elaborati dopo 15 minuti (pulsante *Ricalcola ora*).
-- **Test sempre rosso in `on-data`**: `test_season_end_and_deadline` dipendeva dal calendario reale (dal
-  24.11 il 21–23.12 sono liberi); ora usa un calendario indipendente dai dati.
-- **Tipp di oggi / Tipp di domani** (vedi [Come leggere il consiglio del giorno](#come-leggere-il-consiglio-del-giorno-scheda-tipp-prima-heute)):
-  la pipeline scrive anche `docs/data/today_alt.json` (`engine/site.py::alt_tip`, mai con i tipp degli
-  altri): prima delle 12:00 il tipp provvisorio del prossimo giorno, dopo il tipp di oggi così come il sito
-  l'ha mostrato (copiato dal `today.json` precedente, altrimenti ricalcolato come la mattina).
-- **Piano**: pranzo = solo primo **oppure** secondo + contorno, con soglie e cena adattate (vedi sopra).
+Idee verificate con lo stesso backtest walk-forward e non adottate perché non migliorano i punti:
+
+- **Giocate dei colleghi dei giorni precedenti** (dic. 2026). Idea: se tutti i colleghi giocano un piatto
+  che non arriva (es. Cordon Bleu il 26.11 e l'01.12), arriva il giorno dopo? Test 2025–2026 con le
+  giocate dei 4 colleghi (o di tutti e 5) come correzione delle probabilità del modello
+  (`p · exp(β · segnale)`, β stimato solo sui giorni precedenti), 10 varianti (mancati di ieri, mancati e
+  giocate degli ultimi 5 giorni): **tutte fanno meno punti** del modello da solo (2026: 71–73,5 invece di
+  75; 2025: 62,5–65 invece di 65,5) e la log-loss non migliora nel 2026. Un secondo giocato da tutti i
+  colleghi e non servito è arrivato il giorno dopo 3 volte su 29. Perfino la maggioranza dei colleghi
+  *dello stesso giorno* (solo come confronto: vietata dalla regola 6) indovina meno del piatto più
+  probabile del modello (primo 10,6 % contro 11,3 %, secondo 8,5 % contro 11,5 %, contorno 26,2 % contro
+  33,3 %): i colleghi guardano la stessa storia dei menù, senza informazioni in più.
+- **Parametri ritarati con i dati 2026** (nov. 2026): peggiori sul periodo 01.09–16.11, mai visto in
+  tuning/validazione (ensemble: log-loss pesata 2,946 contro 2,926; 21 contro 24,5 punti) → restano
+  quelli del 2025.
+- **Più peso ai giorni recenti nel modello ML** (half-life 60/120/250/500 giorni serviti): nessun guadagno
+  né sulla validazione 2025 né sul 2026.
+- **Strategia "anti-leader"**: il modello sceglie già la stessa Vorspeise di Andreas solo nel 18 % dei
+  giorni (Johannes/Noah 15 %); non porterebbe quasi niente.
 
 ## Privacy e limiti di GitHub Free
 
