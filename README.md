@@ -60,7 +60,7 @@ Workflow in `.github/workflows/`:
 
 | File | Quando | Cosa fa |
 |---|---|---|
-| `daily.yml` | cron lun–ven 05:17 UTC + run di riserva 07:47 UTC + manuale. **In pratica GitHub lo avvia con ore di ritardo** (ott.–dic. 2026: tra le 10 e le 17 UTC, cioè dopo la chiusura delle 12:00) | `python -m engine.pipeline --daily` (salta il backtest se esiste già), commit + push; il run di riserva non fa niente se `today.json` è già stato aggiornato oggi. Serve da rete di sicurezza: il consiglio del giorno dopo arriva da `on-data` appena si inserisce il menù |
+| `daily.yml` | cron lun–ven 05:17 UTC + run di riserva 07:47 UTC + manuale. **In pratica GitHub lo avvia con ore di ritardo** (ott.–dic. 2026: tra le 10 e le 17 UTC; dal 28.10 sempre dopo la chiusura delle 12:00) | `python -m engine.pipeline --daily` (salta il backtest se esiste già), commit + push; il run di riserva non fa niente se `today.json` è già stato aggiornato oggi. Serve da rete di sicurezza: il consiglio del giorno dopo arriva da `on-data` appena si inserisce il menù |
 | `on-data.yml` | push su `main` che tocca `data/**`, `engine/**`, `requirements.txt` o il workflow stesso + manuale (opzioni *tune*, *force_ingest*) | pipeline completa, commit + push; `pytest` in un job separato, in parallelo |
 | `tests.yml` | pull request e push su branch diversi da `main` | `pytest` e, in parallelo, i test JS (Piano e scheda Eingabe, `node --test`) |
 

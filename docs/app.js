@@ -1234,7 +1234,7 @@
    * provisional tip: lunch not served yet). statusOf(iso) -> menu status incl. entries of this device
    * ('served' | 'unknown' | 'free' | 'pending' | null); deadlineOf(iso) -> ms.
    * The age of the data alone says nothing: nothing changes overnight and GitHub starts the daily cron
-   * hours late (Oct–Dec 2026: 10:00–17:00 UTC instead of 05:17) – a missing menu does.
+   * hours late (Oct–Dec 2026: ~10:00–17:00 UTC instead of 05:17) – a missing menu does.
    */
   function missingMenus(server, pendingDays, target, now, statusOf, deadlineOf, skip) {
     var lo = addDays(target, -28), seen = {}, out = [];
