@@ -1,6 +1,6 @@
 # Analyse Tippspiel Essen Wies
 
-_Automatisch erzeugt von `engine/analyze.py` am 2026-12-01 23:52 UTC (Stichtag 2026-12-02). Datenstand: 470 servierte Menüs (2024: 34, 2025: 221, 2026: 215), letztes Menü 2026-12-01._
+_Automatisch erzeugt von `engine/analyze.py` am 2026-12-02 13:05 UTC (Stichtag 2026-12-02). Datenstand: 470 servierte Menüs (2024: 34, 2025: 221, 2026: 215), letztes Menü 2026-12-01._
 
 ## Riassunto (IT)
 
