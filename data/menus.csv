@@ -488,7 +488,7 @@ date,year,weekday,status,vorspeise,hauptspeise,beilage,vorspeise_norm,hauptspeis
 2026-11-30,2026,Mo,served,Gnocchi mit Tomatensoße,Rindsschnitzel,Reis,Gnocchi mit Tomatensoße,Rindsschnitzel,Reis,xlsx
 2026-12-01,2026,Di,served,Nudel mit Thunfischsoße,Truthahngeschnetzeltes,Spatzlen,Nudel mit Thunfischsoße,Truthahngeschnetzeltes,Spatzlen,xlsx
 2026-12-02,2026,Mi,served,Pizzastrudel,Schweinsschnitzel,Kartoffelgratin,Pizzastrudel,Schweinsschnitzel,Kartoffelgratin,form
-2026-12-03,2026,Do,served,Nudel mit Ragu,Hauswurst,Plent,,,,form
+2026-12-03,2026,Do,served,Nudel mit Ragu,Hauswurst,Plent,Nudel mit Ragu,Hauswurst,Plent,form
 2026-12-04,2026,Fr,pending,,,,,,,xlsx
 2026-12-07,2026,Mo,free,Frei,Frei,Frei,,,,xlsx
 2026-12-08,2026,Di,free,Frei,Frei,Frei,,,,xlsx
