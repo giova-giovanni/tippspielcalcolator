@@ -39,7 +39,7 @@ test('i18n: every key used by app.js exists (literal keys and run-time families)
     'catS.': ['vorspeise', 'hauptspeise', 'beilage'],
     'tab.': ['heute', 'woche', 'statistik', 'rangliste', 'backtest', 'datenbank', 'eingabe', 'mehr'],
     'theme.': ['auto', 'light', 'dark'],
-    'today.next.': ['weekend', 'free', 'deadline', 'menu'],
+    'today.next.': ['break', 'weekend', 'free', 'deadline', 'menu'],
     'wd.': ['0', '1', '2', '3', '4', '5', '6'],
     'wdl.': ['0', '1', '2', '3', '4', '5', '6'],
     'week.state.': ['used', 'blocked', 'past', 'free'],

@@ -1290,11 +1290,14 @@
       var gen = Date.parse((T.data || {}).generated_at || d.generated_at || ''); // data state = the latest run
 
       // ---- season over: no target day, no countdown
+      var season = (ctx.meta && ctx.meta.season) || {};
+      var nextSeason = isISO(season.next_start) ? season.next_start : null;
       if (d.season_over && (!hasTarget || !rec.vorspeise)) {
         out.appendChild(h('section', { class: 'hero over season' },
           h('div', { class: 'hero-date' },
             h('div', { class: 'hero-kicker' }, t('today.seasonKicker')),
-            h('div', { class: 'hero-day' }, t('today.seasonOver')))));
+            h('div', { class: 'hero-day' }, t('today.seasonOver')),
+            nextSeason ? h('p', { class: 'muted small' }, t('today.nextSeason', { date: fmtLong(nextSeason) })) : null)));
         out.appendChild(h('div', { class: 'btn-row' },
           h('a', { class: 'btn primary', href: '#/rangliste' }, icon('rangliste'), t('tab.rangliste')),
           h('a', { class: 'btn', href: '#/backtest' }, icon('backtest'), t('tab.backtest'))));
@@ -1315,7 +1318,8 @@
       if (target < todayR) {
         notes.appendChild(notice('danger', t('stale.past', { date: fmtLong(target) }), h('a', { href: '#/eingabe' }, t('stale.menusLink'))));
       } else if (target > todayR && !TD.today) {
-        var why = weekdayOf(todayR) >= 5 ? 'weekend'
+        var why = isISO(season.start) && todayR < season.start && target >= season.start ? 'break'
+          : weekdayOf(todayR) >= 5 ? 'weekend'
           : (ctx.r4.free.has(todayR) ? 'free'
             : (Date.now() >= dlToday ? 'deadline'
               : ((menuOf(ctx, todayR) || {}).status === 'served' ? 'menu' : null)));
@@ -1327,7 +1331,7 @@
       // menus of past game days not entered yet: the model does not know the recent rotation
       // (see missingMenus: the age of the data is no warning sign, a missing menu is)
       var pendingDays = ((ctx.menus && ctx.menus.rows) || []).filter(function (r) { return r.status === 'pending'; })
-        .map(function (r) { return r.date; });
+        .map(function (r) { return r.date; }).concat((ctx.menus && ctx.menus.no_row_days) || []);
       var miss = missingMenus(d.missing_menus, pendingDays, target, Date.now(),
         function (x) { var m = menuOf(ctx, x); return m ? m.status : null; },
         function (x) { return deadlineFor(x, deadlineHM); }, provisional ? todayR : null);
@@ -1527,7 +1531,9 @@
       var thisMon = mondayOf(todayR);
       var defMon = weekdayOf(todayR) >= 5 ? addDays(thisMon, 7) : thisMon;
       // week.json may already point at next week (e.g. Friday after the deadline)
-      var jsonOk = !!(w && isISO(w.week_start) && w.week_start >= thisMon && w.week_start <= addDays(thisMon, 7));
+      // ... or already the week of the next game day (winter break: today.json's target, e.g. 11.01.)
+      var jsonOk = !!(w && isISO(w.week_start) && w.week_start >= thisMon && (w.week_start <= addDays(thisMon, 7)
+        || (isISO(TD.date) && w.week_start === mondayOf(TD.date))));
       if (jsonOk) defMon = w.week_start;
       var off = weekState.offset || 0;
       var weekStart = addDays(defMon, 7 * off);
@@ -1848,9 +1854,14 @@
               return h('span', { class: 'shade', style: { backgroundColor: cc.bg, color: cc.fg } }, isNum(v) ? fmtPct(v, 1) : '–');
             }));
           }), { cls: 'compact' })];
-        var nw = (tr.new_2026 || {})[c] || [], gone = (tr.gone_2026 || {})[c] || [];
-        if (nw.length) trNodes.push(h('div', { class: 'chip-group' }, h('div', { class: 'small strong' }, t('stat.new')), h('div', { class: 'chips wrap' }, nw.map(function (x) { return chip(x, 'ok'); }))));
-        if (gone.length) trNodes.push(h('div', { class: 'chip-group' }, h('div', { class: 'small strong' }, t('stat.gone')), h('div', { class: 'chips wrap' }, gone.map(function (x) { return chip(x, 'muted-chip'); }))));
+        // new / gone = latest year of the data vs. the years before (keys named after 2026, the year
+        // they were written for); "gone" only once the year has enough game days (not in January)
+        var trYear = years.length ? years[years.length - 1] : '';
+        var yearDays = Math.max.apply(null, [0].concat((s.players || []).filter(function (r) { return String(r.year) === trYear; })
+          .map(function (r) { return r.days || 0; })));
+        var nw = (tr.new_2026 || {})[c] || [], gone = yearDays >= 40 ? ((tr.gone_2026 || {})[c] || []) : [];
+        if (nw.length) trNodes.push(h('div', { class: 'chip-group' }, h('div', { class: 'small strong' }, t('stat.new', { year: trYear })), h('div', { class: 'chips wrap' }, nw.map(function (x) { return chip(x, 'ok'); }))));
+        if (gone.length) trNodes.push(h('div', { class: 'chip-group' }, h('div', { class: 'small strong' }, t('stat.gone', { year: trYear })), h('div', { class: 'chips wrap' }, gone.map(function (x) { return chip(x, 'muted-chip'); }))));
         addSec('trends', t('stat.trends'), card(t('stat.trends'), trNodes, { sub: t('stat.trendsSub') }));
       }
 

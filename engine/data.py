@@ -8,12 +8,11 @@
 from __future__ import annotations
 
 import datetime as dt
-from collections import defaultdict
 from dataclasses import dataclass, field
 
 from . import CATEGORIES
 from .config import MENUS_CSV, TIPS_CSV, load_config
-from .dates import is_lent, to_date
+from .dates import is_lent, public_holidays, season_end, season_start, to_date
 from .normalize import Normalizer, clean
 from .rules import R4, score_tip
 
@@ -68,13 +67,65 @@ class Dataset:
         self.tips.sort(key=lambda t: (t.date, t.player))
         self.menus_by_date = {m.date: m for m in self.menus}
         self.served = [m for m in self.menus if m.status == "served"]
-        self.free_days = {m.date for m in self.menus if m.status == "free"}
+        # no lunch / no game: rows "Frei" + calendar days without a row (winter break before the
+        # season start and after its end, public holidays, configured breaks) – a row always wins
+        self.free_days = ({m.date for m in self.menus if m.status == "free"}
+                          | (self._closed_days() - set(self.menus_by_date)))
         seen = []
         for t in self.tips:
             if t.player not in seen:
                 seen.append(t.player)
         self.players = seen
         self.me = self.config.get("me", "")
+
+    def _closed_days(self) -> set[dt.date]:
+        """Mon–Fri days without lunch by the calendar, for every year of the data and the next one:
+
+        * the winter break: before the season start (config ``season_start_mmdd``, first Monday on
+          or after it) and after the season end (``season_end_mmdd``);
+        * public holidays (config ``public_holidays_free``, default true);
+        * the config ``breaks``: ``[{"from": "YYYY-MM-DD", "to": "YYYY-MM-DD"}]`` (inclusive), e.g. a
+          summer break that is not in the sheet yet.
+        """
+        cfg = self.config
+        out: set[dt.date] = set()
+        if self.menus:
+            for y in range(self.menus[0].date.year, self.menus[-1].date.year + 2):
+                start, end = self.season(y)
+                d = dt.date(y, 1, 1)
+                while d <= dt.date(y, 12, 31):
+                    if d < start or d > end:
+                        out.add(d)
+                    d += dt.timedelta(days=1)
+                if cfg.get("public_holidays_free", True):
+                    out |= public_holidays(y)
+        for b in cfg.get("breaks") or []:
+            a, z = (to_date(b.get("from")), to_date(b.get("to"))) if isinstance(b, dict) else (None, None)
+            if a is None or z is None or z < a or (z - a).days > 366:
+                print(f"config.json: Pause {b!r} ignoriert (erwartet {{\"from\": \"JJJJ-MM-TT\", \"to\": \"JJJJ-MM-TT\"}})")
+                continue
+            out |= {a + dt.timedelta(days=i) for i in range((z - a).days + 1)}
+        return {d for d in out if d.weekday() < 5}
+
+    def season(self, year: int) -> tuple[dt.date, dt.date]:
+        """(first, last) possible game day of the season ``year`` (config season_start_mmdd /
+        season_end_mmdd)."""
+        cfg = self.config
+        return (season_start(year, cfg.get("season_start_mmdd", "01-08")),
+                season_end(year, cfg.get("season_end_mmdd", "12-23")))
+
+    def is_game_day(self, d: dt.date) -> bool:
+        """Mon–Fri, not free (row "Frei", or no row and winter break / holiday / configured break),
+        not after the season end. A row before the season start counts (the data wins)."""
+        if d.weekday() >= 5 or d in self.free_days:
+            return False
+        start, end = self.season(d.year)
+        return d <= end and (d >= start or d in self.menus_by_date)
+
+    def is_open(self, d: dt.date) -> bool:
+        """A game day whose menu is not known yet (no row or a "pending" row)."""
+        m = self.menus_by_date.get(d)
+        return (m is None or m.status == "pending") and self.is_game_day(d)
 
     def tips_of(self, player: str) -> list[Tip]:
         return [t for t in self.tips if t.player == player]

@@ -9,7 +9,7 @@ from collections import Counter
 
 from . import CATEGORIES
 from .data import Dataset
-from .dates import WEEKDAYS_DE, is_lent, season_end
+from .dates import is_lent
 from .output import read_site_json, write_site_json
 from .recommend import deadline_passed
 
@@ -29,8 +29,7 @@ def previous_tips() -> dict:
 
 
 def _game_day(ds: Dataset, day: dt.date) -> bool:
-    end = season_end(day.year, ds.config.get("season_end_mmdd", "12-23"))
-    return day.weekday() < 5 and day not in ds.free_days and day <= end
+    return ds.is_game_day(day)
 
 
 def _has_rec(obj) -> bool:
@@ -107,6 +106,7 @@ def _repo_info(cfg) -> dict:
 def run(ds: Dataset, today: dt.date, now: dt.datetime | None = None) -> None:
     cfg = ds.config
     last = max((m.date for m in ds.served), default=None)
+    start, end = ds.season(today.year)
     write_site_json("meta", {
         "generated_at": (now or dt.datetime.now(dt.timezone.utc)).isoformat(timespec="seconds"),
         "today": today.isoformat(),
@@ -119,6 +119,9 @@ def run(ds: Dataset, today: dt.date, now: dt.datetime | None = None) -> None:
         "timezone": cfg.get("timezone", "Europe/Rome"),
         "deadline": cfg.get("deadline", "12:00"),
         "r4": cfg.get("r4", {}),
+        # season limits of this year and the first possible game day of the next one (winter break)
+        "season": {"start": start.isoformat(), "end": end.isoformat(),
+                   "next_start": ds.season(today.year + 1)[0].isoformat()},
         "scoring": cfg.get("scoring", {}),
         "repo": _repo_info(cfg),
         "encrypted": bool(os.environ.get("SITE_PASSPHRASE")),
@@ -137,8 +140,14 @@ def run(ds: Dataset, today: dt.date, now: dt.datetime | None = None) -> None:
             "h_norm": " / ".join(m.options.get("hauptspeise", [])),
             "b_norm": " / ".join(m.options.get("beilage", [])),
         })
-    free_future = [m.date.isoformat() for m in ds.menus if m.status == "free" and m.date >= today]
-    write_site_json("menus", {"rows": rows, "free_days_ahead": free_future})
+    # free days ahead: rows "Frei" + winter break, holidays and configured breaks without a row
+    free_future = sorted(d.isoformat() for d in ds.free_days if d >= today)
+    # game days of the last weeks without any row (e.g. a new year before its sheet is uploaded):
+    # the site warns about them like about "pending" rows (missingMenus in app.js)
+    lo = today - dt.timedelta(days=35)
+    no_row = [d.isoformat() for d in (lo + dt.timedelta(days=i) for i in range((today - lo).days + 1))
+              if d not in ds.menus_by_date and ds.is_game_day(d)]
+    write_site_json("menus", {"rows": rows, "free_days_ahead": free_future, "no_row_days": no_row})
 
     # Rule 6: other players' tips of today (or later) are never published before the deadline.
     # After today's deadline (12:00 Rome) nobody can tip for today any more, so today's tips of the
