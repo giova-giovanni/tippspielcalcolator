@@ -1,7 +1,7 @@
-# Tippspiel Essen Wies – Tipp-Rechner
+# Tippspiel Essen – Tipp-Rechner
 
 > **Kurz auf Deutsch.** Diese Seite rechnet jeden Arbeitstag den besten Tipp (Vorspeise / Hauptspeise /
-> Beilage) für das Mittagsmenü-Tippspiel im Hotel Schönwies aus – für *Johannes Paul III*. Die Daten
+> Beilage) für das Mittagsmenü-Tippspiel aus – für *Johannes Paul III*. Die Daten
 > kommen aus der Excel-Tabelle, aus `data/*.csv` oder aus dem Formular „Eingabe“ der Website. Eine
 > GitHub Action (Python) rechnet Statistik, Backtest und Empfehlung neu und schreibt `docs/data/*.json`;
 > GitHub Pages zeigt die Website (`docs/`) an – optimiert fürs Handy, Sprache Deutsch (umschaltbar auf
@@ -17,7 +17,7 @@
 ## Che cos'è
 
 Un piccolo sistema che, ogni giorno lavorativo, consiglia la giocata migliore per il *Tippspiel*
-(pronostico del menù del pranzo dei lavoratori all'Hotel Schönwies di Trodena): **antipasto (Vorspeise),
+(pronostico del menù del pranzo aziendale): **antipasto (Vorspeise),
 piatto principale (Hauptspeise) e contorno (Beilage)**, da inviare entro le **12:00**.
 
 - Il motore Python analizza lo storico dei menù (dal 25.10.2024 in poi), stima la probabilità di ogni
@@ -25,6 +25,9 @@ piatto principale (Hauptspeise) e contorno (Beilage)**, da inviare entro le **12
   rispettando la regola 4 sulle mie giocate (`config.json → me = "Johannes Paul III"`).
 - Il sito (GitHub Pages, cartella `docs/`) mostra il consiglio del giorno, la pianificazione della
   settimana, statistiche, classifica, backtest, il database dei menù e un modulo per inserire nuovi dati.
+  Barra in basso: *Tipp · Woche · Rangliste · Eingabe · Mehr* (in *Mehr*: Statistik, Backtest, Daten).
+  Il sito serve solo il Tippspiel (il vecchio «Piano» con peso, pasti e allenamento è stato tolto nel
+  dicembre 2026; se sul telefono restano suoi dati, *Mehr* offre di cancellarli).
 - Interfaccia in tedesco con pulsante per l'italiano; i nomi dei piatti restano sempre in tedesco.
 
 ## Architettura
@@ -62,7 +65,7 @@ Workflow in `.github/workflows/`:
 |---|---|---|
 | `daily.yml` | cron lun–ven 05:17 UTC + run di riserva 07:47 UTC + manuale. **In pratica GitHub lo avvia con ore di ritardo** (ott.–dic. 2026: tra le 10 e le 17 UTC; dal 28.10 sempre dopo la chiusura delle 12:00) | `python -m engine.pipeline --daily` (salta il backtest se esiste già), commit + push; il run di riserva non fa niente se `today.json` è già stato aggiornato oggi. Serve da rete di sicurezza: il consiglio del giorno dopo arriva da `on-data` appena si inserisce il menù |
 | `on-data.yml` | push su `main` che tocca `data/**`, `engine/**`, `requirements.txt` o il workflow stesso + manuale (opzioni *tune*, *force_ingest*) | pipeline completa, commit + push; `pytest` in un job separato, in parallelo |
-| `tests.yml` | pull request e push su branch diversi da `main` | `pytest` e, in parallelo, i test JS (Piano e scheda Eingabe, `node --test`) |
+| `tests.yml` | pull request e push su branch diversi da `main` | `pytest` e, in parallelo, i test JS (tipp del giorno, scheda Eingabe, testi; `node --test`) |
 
 I due workflow della pipeline condividono il gruppo di concorrenza `pipeline` (mai due esecuzioni
 in parallelo) e ogni run parte dallo **stato attuale del branch**, non dal commit che l'ha avviato: un run
@@ -177,7 +180,10 @@ token → *Delete* (subito invalido ovunque). Su dispositivi altrui cancellarlo 
   di un giorno già passato, inserimenti non ancora elaborati. L'età dei dati da sola non è un problema: di
   notte non cambia niente e il cron di GitHub parte comunque con ore di ritardo.
 - **Countdown fino alle 12:00** (ora di Roma).
-- **Tipp di oggi / Tipp di domani** (switch in alto, anche nella card del Piano): fino alle **17:00** si vede
+- **Fine stagione e pausa invernale**: dopo l'ultimo giorno di gioco il sito mostra *stagione finita* con la
+  data prevista della nuova stagione; dal 1° gennaio il tipp per il primo giorno della nuova stagione con
+  l'avviso *pausa invernale* (vedi [Pausa invernale e stagione 2027](#pausa-invernale-e-stagione-2027)).
+- **Tipp di oggi / Tipp di domani** (switch in alto): fino alle **17:00** si vede
   il tipp di oggi – anche dopo la chiusura delle 12:00 e dopo l'inserimento del menù – con la card
   **Risultato di oggi** (menù contro il mio tipp, ✓/✗ e punti) e, se il mio tipp non è ancora registrato,
   il pulsante per inserirlo già precompilato. Dalle 17:00 si vede il tipp del prossimo giorno di gioco
@@ -189,43 +195,6 @@ token → *Delete* (subito invalido ovunque). Su dispositivi altrui cancellarlo 
   tipp provvisorio del prossimo giorno, dopo il tipp di oggi così come il sito l'ha mostrato.
 - La scheda **Woche** mostra la settimana: menù noti, mie giocate, previsioni per i giorni ancora
   aperti e quante volte posso ancora giocare ogni piatto.
-
-## Piano (giornata, cene, allenamento, peso)
-
-Il sito contiene anche il **Piano**: tab *Oggi*, *Training* e *Corpo*, impostazioni in *Altro*.
-La barra in basso è *Oggi · Tipp · Woche · Training · Corpo · Altro*; Statistik, Rangliste,
-Backtest, Daten ed Eingabe sono in *Altro*. Tutti i vecchi indirizzi (`#/heute`, `#/woche`, …)
-funzionano ancora.
-
-- **Oggi**: la giornata in ordine – colazione, Tipp compatto (con countdown e *Copia*), pranzo,
-  merenda nei giorni di allenamento, allenamento, cena, check della sera e serie dei giorni.
-  - Il **pranzo** viene dal menù del giorno (o appena inserito da *Eingabe*), altrimenti dalla
-    previsione del modello (etichetta «stima»). Il pranzo si registra come **solo primo** oppure
-    **secondo + contorno** (non tutti e tre): due pulsanti con kcal/proteine e livello di ciascuna scelta, più
-    «Mangiato altrove» (kcal a mano). Finché non si sceglie vale quella **consigliata** (meno kcal, più
-    proteine, niente fritti/impanati/grassi/cremosi: `kcal − 10·proteine` + penalità).
-  - Livello del pranzo (conta solo quello che si mangia): rosso da 850 kcal, o secondo impanato/fritto +
-    contorno fritto, o primo cremoso con carne grassa (es. Carbonara); verde fino a 650 kcal senza fritti
-    né impanati; altrimenti giallo. (Vecchi inserimenti con tutti e tre i piatti: 1450 / 1150 kcal.)
-  - La **cena** segue il livello del pranzo (un livello in più nei giorni di allenamento); dopo **solo il
-    primo** (pasta & co.) la sera al massimo giallo – proteine e verdure, pochi carboidrati – tranne nei
-    giorni di allenamento. Budget = obiettivo − colazione − merenda − caffè − pranzo, tra 500 e 1100 kcal;
-    proteine mancanti = obiettivo − colazione − merenda − pranzo; 3 proposte dal ricettario (le più vicine
-    alle proteine mancanti, + skyr/frutto se avanzano più di 150 kcal).
-  - Weekend, giorni liberi del Tippspiel o giorni impostati «a casa»: niente tracciamento del cibo.
-- **Training**: piano della settimana, regole e schede.
-- **Corpo**: pesate ogni 1–2 settimane, circonferenza vita, tendenza in kg/settimana.
-- **Privacy**: profilo, pesate e check restano **solo nel browser** (localStorage, chiavi
-  `tsp.piano.*`). Non finiscono nel repository e non vengono inviati da nessuna parte.
-  *Impostazioni del piano → I tuoi dati*: esporta (JSON), importa, cancella. Conviene esportare
-  ogni tanto e usare il sito dalla schermata Home: su iPhone Safari può cancellare i dati dei siti
-  non aperti per 7 giorni.
-- Contenuti statici (non personali) in `docs/piano/`:
-  - `dish_nutrition.json`: kcal, proteine e tag per piatto, più regole regex per i piatti nuovi;
-  - `dinners.json`: ricette e spesa base;
-  - `workouts.json`: schede.
-- Logica pura in `docs/piano-core.js`, testata con `node --test "tests/js/*.test.js"`.
-- Tutti i valori sono stime da tarare sull'andamento reale del peso.
 
 ## Regole implementate e scelte di interpretazione
 
@@ -241,6 +210,7 @@ funzionano ancora.
 | R9.6 – "Fisch" | fuori Quaresima "Fisch" vale per ogni piatto di pesce tranne Scombri; in Quaresima nome esatto |
 | R9.8 – solo piatti finiti | componenti come `(und Blaukraut)` vengono tolti (`strip_patterns` in `aliases.json`) |
 | R10 – fine stagione | ultimo giorno lavorativo dell'anno, al più tardi il 23.12 (`season_end_mmdd`) |
+| Inizio stagione, pausa invernale, festivi | la stagione inizia il primo lunedì dall'8 gennaio (`season_start_mmdd`: 13.01.2025, 12.01.2026, 11.01.2027); prima di allora, i festivi (`public_holidays_free`) e le pause in `breaks` sono liberi **se in `menus.csv` non c'è una riga** (una riga vince sempre): niente tipp, niente «menù mancante» – vedi [Pausa invernale e stagione 2027](#pausa-invernale-e-stagione-2027) |
 | R16 – Lachsforelle = Forelle | alias in `aliases.json` |
 
 Numerazione del *Regelwerk* dall'Excel di novembre 2026 (la vecchia regola 10 vuota è sparita: fine
@@ -296,6 +266,30 @@ settimanale vale poco più della scelta giorno per giorno (+2 punti nel 2026). N
 "perfetto": il primo più probabile secondo il modello è quello giusto solo in circa 1 giorno su 9.
 Dettagli, calibrazione e intervalli: [`reports/backtest.md`](reports/backtest.md) e la scheda **Backtest** del sito.
 
+### Quanto è sicuro il vantaggio per il 2027? (analisi dic. 2026)
+
+Simulazione Monte Carlo di stagioni intere (~220 giorni di gioco): ogni giorno simulato è un giorno *vero*
+(o una settimana vera) con i punti del modello e di tutti i colleghi nello stesso giorno, così resta la
+correlazione. Scenario: gioco **ogni giorno** il tipp del modello e il menù viene inserito ogni giorno.
+
+| Base della simulazione | Modello primo da solo a fine stagione |
+|---|---|
+| giorni del 2026 | 94 % |
+| settimane intere del 2026 | 97 % |
+| settimane del 2025 + 2026 | 94 % |
+| settimane del 2025 (l'anno più difficile) | 89 % |
+
+Vantaggio medio sul miglior collega ≈ **+12 punti**, nel 90 % delle stagioni tra −0,5 e +25.
+Prove di stress (base 2026): miglior collega +5 punti a stagione → 88 %, +10 → 65 %; modello −10 % di
+punti → 82 %, −20 % → 32 %, **−30 % → 0,3 %**. Un calo del 30 % è esattamente quello che è successo dal
+10.10 al 16.11.2026, quando i menù non venivano inseriti (8,5 punti invece di 12,5).
+
+Verdetto: il +16 del 2026 è un vantaggio vero (fuori campione), ma **non è una certezza**: circa 9 stagioni
+su 10. Quasi tutto il rischio dipende da noi: **inserire il menù ogni giorno** e **giocare il tipp ogni
+giorno**. Un inizio difficile è normale: nel 2025 il modello è stato dietro fino a −1,5 (sempre davanti
+dal 17.02), nel 2026 fino a −2 (22.01; sempre davanti dal 19.03). Non è un motivo per abbandonarlo a
+gennaio.
+
 ## Stato al 01.12.2026
 
 - **Excel al 01.12** (`data/raw/`): classifica ufficiale Andreas 59, Johannes 57, **Johannes Paul III 56,5
@@ -306,6 +300,34 @@ Dettagli, calibrazione e intervalli: [`reports/backtest.md`](reports/backtest.md
   completi e hanno fatto 8 punti in 11 giorni. Dal 10.10 al 16.11, senza i menù nel repository, gli
   stessi consigli avevano fatto 8,5 punti in 26 giorni contro i 12,5 del backtest: **inserire il menù
   ogni giorno resta la cosa più utile** (il sito avvisa quando ne manca uno).
+
+## Pausa invernale e stagione 2027
+
+L'ultimo giorno di gioco del 2026 è venerdì 18.12 (21–23.12 `Frei`); la mensa riapre lunedì 11.01.2027
+(primo lunedì dall'8 gennaio, `season_start_mmdd`). I giorni senza pranzo non sono giorni di gioco:
+nessun tipp, nessun avviso di menù mancante, nessun errore per «troppi dati mancanti».
+
+| Quando | Cosa mostra il sito |
+|---|---|
+| 18.12 dalle 12:00 – 31.12 | *stagione finita* + data prevista della prossima stagione |
+| 01.01 – 10.01 | tipp per lunedì 11.01 con l'avviso *pausa invernale*; la scheda Woche mostra la settimana dell'11.01 |
+| dall'11.01 | tutto normale |
+
+- Sono liberi, **solo se in `menus.csv` non c'è una riga**: i giorni fuori stagione, i festivi
+  (`public_holidays_free`: 1.1, 6.1, lunedì di Pasqua, 25.4, 1.5, lunedì di Pentecoste, 2.6, 15.8, 1.11,
+  8.12, 25–26.12) e le pause di `config.json → breaks`. Se la mensa apre prima o lavora in un festivo,
+  basta inserire il menù: la riga vince sempre.
+- Tra i menù mancanti ora ci sono anche i giorni di gioco **senza riga** (es. Excel del nuovo anno non
+  ancora caricato), non solo le righe `pending`.
+- **Da fare a gennaio 2027:** caricare l'Excel 2027 **con tutte le date dell'anno** (come quello del
+  2026, dove i giorni futuri sono righe ancora vuote) entro metà febbraio: la simulazione della corsa al
+  titolo (`engine/race.py`, scheda Rangliste, compare dopo 20 giorni di gioco) conta come giorni rimasti
+  solo le righe ancora aperte. Le chiusure aziendali già note (es. ferie estive) vanno nel foglio come
+  `Frei` o in `config.json → breaks`.
+- Il modello **non** va ritarato: i parametri scelti sul 2025 hanno funzionato fuori campione nel 2026 e
+  la ritaratura con il 2026 era peggiore (vedi [Esperimenti scartati](#esperimenti-scartati)). La
+  statistica dei piatti *nuovi / spariti* usa sempre l'anno in corso; la lista dei piatti spariti compare
+  solo dopo 40 giorni giocati nell'anno.
 
 ## Rimonta
 
@@ -333,6 +355,15 @@ Idee verificate con lo stesso backtest walk-forward e non adottate perché non m
   *dello stesso giorno* (solo come confronto: vietata dalla regola 6) indovina meno del piatto più
   probabile del modello (primo 10,6 % contro 11,3 %, secondo 8,5 % contro 11,5 %, contorno 26,2 % contro
   33,3 %): i colleghi guardano la stessa storia dei menù, senza informazioni in più.
+- **Ciclo fisso dei menù / menù esatto** (dic. 2026). Non c'è una rotazione fissa: menù interi e coppie
+  primo + secondo si ripetono solo per caso; dopo un piatto c'è una pausa di ~6 giorni lavorativi (il
+  modello la usa già: pericolo di ripetizione relativo all'intervallo tipico di ogni piatto). Il picco a
+  4 settimane dei secondi (20 giorni lavorativi) c'era nel 2025 (10,9 % contro 4,6 % atteso) ma quasi
+  non nel 2026 (5,7 % contro 3,8 %). Un pericolo per intervallo assoluto (`hazard_mode: "abs"`, vede il
+  picco) è peggiore sulla validazione 2025 (log-loss secondi 3,224 contro 3,139) e appena migliore sul
+  2026 (3,227 contro 3,238): sceglierlo vorrebbe dire usare l'anno di test → non adottato. Il menù
+  completo esatto è riuscito 3 volte su ~220 giorni sia nel 2025 sia nel 2026: i punti si fanno con il
+  primo (1 punto), non con il bonus.
 - **Parametri ritarati con i dati 2026** (nov. 2026): peggiori sul periodo 01.09–16.11, mai visto in
   tuning/validazione (ensemble: log-loss pesata 2,946 contro 2,926; 21 contro 24,5 punti) → restano
   quelli del 2025.
@@ -377,7 +408,7 @@ python -m engine.analyze                         # solo statistiche (reports/ana
 python -m engine.race                            # simulazione della corsa al titolo (fine stagione)
 python -m engine.ingest --xlsx percorso.xlsx     # solo import Excel → CSV
 python -m pytest -q                              # test (nessuna rete, non modificano data/)
-node --test "tests/js/*.test.js"                 # test JS di Piano ed Eingabe (Node >= 22, nessuna dipendenza)
+node --test "tests/js/*.test.js"                 # test JS del sito (Node >= 22, nessuna dipendenza)
 python -m http.server -d docs 8000               # anteprima del sito su http://localhost:8000
 ```
 
@@ -392,10 +423,15 @@ python -m http.server -d docs 8000               # anteprima del sito su http://
 | `me` | giocatore per cui si calcola il consiglio e la regola 4 (`"Johannes Paul III"`) |
 | `player_aliases` | nomi alternativi dei giocatori (es. `"Hannes": "Johannes"`, `"Giovanni": "Johannes Paul III"`); valgono anche nell'ingest |
 | `timezone`, `deadline` | `Europe/Rome`, `12:00` |
+| `season_start_mmdd` | inizio stagione = primo lunedì da questa data (`01-08` → 11.01.2027, 10.01.2028) |
 | `season_end_mmdd` | fine stagione (`12-23`) |
+| `public_holidays_free` | `true` = i festivi senza riga in `menus.csv` sono liberi |
+| `breaks` | altre pause senza pranzo non ancora nel foglio, es. `[{"from": "2027-08-09", "to": "2027-08-20"}]` (estremi inclusi) |
 | `scoring` | punti per categoria, `full_menu_total`, `alt_options_count` (true = conta ogni opzione annunciata) |
 | `r4.max_per_week`, `r4.consecutive_mode` | regola 4 (vedi sopra) |
-| `model` | valori di default; modello e parametri effettivi stanno in `data/model_params.json` (scritto da `--tune`, scelto sul periodo di validazione) |
+
+Modello e parametri stanno in `data/model_params.json` (scritto da `--tune`, scelto sul periodo di
+validazione). Le chiavi `_…_doc` sono solo commenti.
 
 ### `data/aliases.json`
 
@@ -425,13 +461,10 @@ data/
 docs/                        sito GitHub Pages (index.html, app.js, i18n.js, style.css, …)
   data/*.json                generati dalla pipeline: meta, menus, tips, dishes, today, today_alt,
                              week, stats, leaderboard, backtest
-  piano.js, piano-core.js,   Piano: viste, logica pura, stili
-  piano.css
-  piano/*.json               Piano: piatti (kcal/proteine), ricette, schede (statici)
 engine/                      motore Python: ingest, normalize, rules, dates, data, analyze,
                              model, backtest, race, recommend, site, output, pipeline
 reports/                     report Markdown generati (ingest, analisi, alias, backtest)
-tests/                       pytest; tests/js/ = test node (Piano, testi, scheda Eingabe)
+tests/                       pytest; tests/js/ = test node (tipp del giorno, scheda Eingabe, testi)
 CLAUDE.md                    note per Claude Code (architettura, comandi, regole)
 requirements.txt, pytest.ini
 index.html                   solo rimando a docs/ (se Pages pubblica dalla radice)

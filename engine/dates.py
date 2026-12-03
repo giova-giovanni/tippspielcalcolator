@@ -1,4 +1,4 @@
-"""Date helpers: Easter / Lent, ISO weeks, working-day adjacency."""
+"""Date helpers: Easter / Lent, ISO weeks, working-day adjacency, season limits, holidays."""
 from __future__ import annotations
 
 import datetime as dt
@@ -89,6 +89,31 @@ def week_workdays(day: dt.date) -> list[dt.date]:
 def season_end(year: int, mmdd: str = "12-23") -> dt.date:
     m, d = (int(x) for x in mmdd.split("-"))
     return dt.date(year, m, d)
+
+
+def season_start(year: int, mmdd: str = "01-08") -> dt.date:
+    """First possible game day of the season ``year``: the first Monday on or after ``mmdd``.
+
+    Default 8 January = the Monday after the Epiphany week, as in every season so far
+    (13.01.2025, 12.01.2026; 2027: 11.01.). Between the end of a season and this day the canteen
+    is closed: those days are no game days (no tip, no "missing menu").
+    """
+    m, d = (int(x) for x in mmdd.split("-"))
+    day = dt.date(year, m, d)
+    return day + dt.timedelta(days=(7 - day.weekday()) % 7)
+
+
+@lru_cache(maxsize=None)
+def public_holidays(year: int) -> frozenset[dt.date]:
+    """Public holidays in South Tyrol (Italian national holidays + Whit Monday).
+
+    No lunch on these days in the sheet (2026: 01.05, 25.05, 02.06, 08.12 marked "Frei"; 2025: no
+    row at all) – used only for dates without a row in the data.
+    """
+    e = easter(year)
+    fixed = [(1, 1), (1, 6), (4, 25), (5, 1), (6, 2), (8, 15), (11, 1), (12, 8), (12, 25), (12, 26)]
+    return frozenset([dt.date(year, m, d) for m, d in fixed]
+                     + [e + dt.timedelta(days=1), e + dt.timedelta(days=50)])
 
 
 def next_workday(day: dt.date, free_days: set[dt.date] | None = None) -> dt.date:
