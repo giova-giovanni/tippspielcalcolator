@@ -10,6 +10,10 @@ tolto nel dicembre 2026 su richiesta – non reintrodurlo.
   site; scrive `docs/data/*.json` (cifrati AES-GCM se c'è `SITE_PASSPHRASE`). `today.json` = giorno
   scelto dal motore; `today_alt.json` (`site.alt_tip`) = secondo tipp: prima delle 12:00 il prossimo
   giorno (provvisorio), dopo il tipp di oggi come il sito l'ha mostrato (dal `today.json` precedente).
+  Giorni di gioco: `Dataset.is_game_day()` / `is_open()` in `data.py`; fuori stagione (prima del primo
+  lunedì da `season_start_mmdd`, dopo `season_end_mmdd`), festivi e `breaks` sono liberi solo se manca la
+  riga in `menus.csv` (una riga vince sempre), test in `tests/test_season.py`; per il sito
+  `meta.season` e `menus.no_row_days` (giorni di gioco passati senza riga = menù mancanti).
 - `docs/` (vanilla JS, niente framework/npm/build):
   - `app.js`: Tippspiel, router (`ROUTES` per il primo segmento dell'hash; `TABS` = barra a 5 tab
     Tipp · Woche · Rangliste · Eingabe · Mehr, con Statistik, Backtest, Daten in `#/mehr`),

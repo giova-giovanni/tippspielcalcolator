@@ -23,19 +23,9 @@
   "r4": {
     "max_per_week": 2,
     "consecutive_mode": "workday_adjacent_same_week",
-    "_consecutive_mode_doc": "workday_adjacent_same_week | calendar_adjacent | workday_adjacent_any",
-    "player": "me"
+    "_consecutive_mode_doc": "workday_adjacent_same_week | calendar_adjacent | workday_adjacent_any"
   },
-
-  "fish": {
-    "group_outside_lent": true
-  },
-
-  "model": {
-    "default": "heuristic",
-    "half_life_days": 90,
-    "candidates_top_k": 15
-  },
+  "_model_doc": "Modell und Parameter: data/model_params.json (python -m engine.pipeline --tune).",
 
   "github": {
     "branch": "main"

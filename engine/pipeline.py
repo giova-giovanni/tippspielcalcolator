@@ -14,7 +14,7 @@ import sys
 import time
 import zoneinfo
 
-from .config import REPORTS, SITE_DATA, load_config
+from .config import SITE_DATA, load_config
 
 
 def now_local(cfg) -> dt.datetime:

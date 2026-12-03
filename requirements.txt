@@ -1,4 +1,4 @@
-# Tippspiel Essen Wies – Python-Engine (Python >= 3.11)
+# Tippspiel Essen – Python-Engine (Python >= 3.11)
 # Installieren / installare:  pip install -r requirements.txt
 numpy>=1.24
 pandas>=2.0

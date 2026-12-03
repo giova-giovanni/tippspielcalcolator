@@ -180,6 +180,9 @@ token → *Delete* (subito invalido ovunque). Su dispositivi altrui cancellarlo 
   di un giorno già passato, inserimenti non ancora elaborati. L'età dei dati da sola non è un problema: di
   notte non cambia niente e il cron di GitHub parte comunque con ore di ritardo.
 - **Countdown fino alle 12:00** (ora di Roma).
+- **Fine stagione e pausa invernale**: dopo l'ultimo giorno di gioco il sito mostra *stagione finita* con la
+  data prevista della nuova stagione; dal 1° gennaio il tipp per il primo giorno della nuova stagione con
+  l'avviso *pausa invernale* (vedi [Pausa invernale e stagione 2027](#pausa-invernale-e-stagione-2027)).
 - **Tipp di oggi / Tipp di domani** (switch in alto): fino alle **17:00** si vede
   il tipp di oggi – anche dopo la chiusura delle 12:00 e dopo l'inserimento del menù – con la card
   **Risultato di oggi** (menù contro il mio tipp, ✓/✗ e punti) e, se il mio tipp non è ancora registrato,
@@ -207,6 +210,7 @@ token → *Delete* (subito invalido ovunque). Su dispositivi altrui cancellarlo 
 | R9.6 – "Fisch" | fuori Quaresima "Fisch" vale per ogni piatto di pesce tranne Scombri; in Quaresima nome esatto |
 | R9.8 – solo piatti finiti | componenti come `(und Blaukraut)` vengono tolti (`strip_patterns` in `aliases.json`) |
 | R10 – fine stagione | ultimo giorno lavorativo dell'anno, al più tardi il 23.12 (`season_end_mmdd`) |
+| Inizio stagione, pausa invernale, festivi | la stagione inizia il primo lunedì dall'8 gennaio (`season_start_mmdd`: 13.01.2025, 12.01.2026, 11.01.2027); prima di allora, i festivi (`public_holidays_free`) e le pause in `breaks` sono liberi **se in `menus.csv` non c'è una riga** (una riga vince sempre): niente tipp, niente «menù mancante» – vedi [Pausa invernale e stagione 2027](#pausa-invernale-e-stagione-2027) |
 | R16 – Lachsforelle = Forelle | alias in `aliases.json` |
 
 Numerazione del *Regelwerk* dall'Excel di novembre 2026 (la vecchia regola 10 vuota è sparita: fine
@@ -262,6 +266,30 @@ settimanale vale poco più della scelta giorno per giorno (+2 punti nel 2026). N
 "perfetto": il primo più probabile secondo il modello è quello giusto solo in circa 1 giorno su 9.
 Dettagli, calibrazione e intervalli: [`reports/backtest.md`](reports/backtest.md) e la scheda **Backtest** del sito.
 
+### Quanto è sicuro il vantaggio per il 2027? (analisi dic. 2026)
+
+Simulazione Monte Carlo di stagioni intere (~220 giorni di gioco): ogni giorno simulato è un giorno *vero*
+(o una settimana vera) con i punti del modello e di tutti i colleghi nello stesso giorno, così resta la
+correlazione. Scenario: gioco **ogni giorno** il tipp del modello e il menù viene inserito ogni giorno.
+
+| Base della simulazione | Modello primo da solo a fine stagione |
+|---|---|
+| giorni del 2026 | 94 % |
+| settimane intere del 2026 | 97 % |
+| settimane del 2025 + 2026 | 94 % |
+| settimane del 2025 (l'anno più difficile) | 89 % |
+
+Vantaggio medio sul miglior collega ≈ **+12 punti**, nel 90 % delle stagioni tra −0,5 e +25.
+Prove di stress (base 2026): miglior collega +5 punti a stagione → 88 %, +10 → 65 %; modello −10 % di
+punti → 82 %, −20 % → 32 %, **−30 % → 0,3 %**. Un calo del 30 % è esattamente quello che è successo dal
+10.10 al 16.11.2026, quando i menù non venivano inseriti (8,5 punti invece di 12,5).
+
+Verdetto: il +16 del 2026 è un vantaggio vero (fuori campione), ma **non è una certezza**: circa 9 stagioni
+su 10. Quasi tutto il rischio dipende da noi: **inserire il menù ogni giorno** e **giocare il tipp ogni
+giorno**. Un inizio difficile è normale: nel 2025 il modello è stato dietro fino a −1,5 (sempre davanti
+dal 17.02), nel 2026 fino a −2 (22.01; sempre davanti dal 19.03). Non è un motivo per abbandonarlo a
+gennaio.
+
 ## Stato al 01.12.2026
 
 - **Excel al 01.12** (`data/raw/`): classifica ufficiale Andreas 59, Johannes 57, **Johannes Paul III 56,5
@@ -272,6 +300,34 @@ Dettagli, calibrazione e intervalli: [`reports/backtest.md`](reports/backtest.md
   completi e hanno fatto 8 punti in 11 giorni. Dal 10.10 al 16.11, senza i menù nel repository, gli
   stessi consigli avevano fatto 8,5 punti in 26 giorni contro i 12,5 del backtest: **inserire il menù
   ogni giorno resta la cosa più utile** (il sito avvisa quando ne manca uno).
+
+## Pausa invernale e stagione 2027
+
+L'ultimo giorno di gioco del 2026 è venerdì 18.12 (21–23.12 `Frei`); la mensa riapre lunedì 11.01.2027
+(primo lunedì dall'8 gennaio, `season_start_mmdd`). I giorni senza pranzo non sono giorni di gioco:
+nessun tipp, nessun avviso di menù mancante, nessun errore per «troppi dati mancanti».
+
+| Quando | Cosa mostra il sito |
+|---|---|
+| 18.12 dalle 12:00 – 31.12 | *stagione finita* + data prevista della prossima stagione |
+| 01.01 – 10.01 | tipp per lunedì 11.01 con l'avviso *pausa invernale*; la scheda Woche mostra la settimana dell'11.01 |
+| dall'11.01 | tutto normale |
+
+- Sono liberi, **solo se in `menus.csv` non c'è una riga**: i giorni fuori stagione, i festivi
+  (`public_holidays_free`: 1.1, 6.1, lunedì di Pasqua, 25.4, 1.5, lunedì di Pentecoste, 2.6, 15.8, 1.11,
+  8.12, 25–26.12) e le pause di `config.json → breaks`. Se la mensa apre prima o lavora in un festivo,
+  basta inserire il menù: la riga vince sempre.
+- Tra i menù mancanti ora ci sono anche i giorni di gioco **senza riga** (es. Excel del nuovo anno non
+  ancora caricato), non solo le righe `pending`.
+- **Da fare a gennaio 2027:** caricare l'Excel 2027 **con tutte le date dell'anno** (come quello del
+  2026, dove i giorni futuri sono righe ancora vuote) entro metà febbraio: la simulazione della corsa al
+  titolo (`engine/race.py`, scheda Rangliste, compare dopo 20 giorni di gioco) conta come giorni rimasti
+  solo le righe ancora aperte. Le chiusure aziendali già note (es. ferie estive) vanno nel foglio come
+  `Frei` o in `config.json → breaks`.
+- Il modello **non** va ritarato: i parametri scelti sul 2025 hanno funzionato fuori campione nel 2026 e
+  la ritaratura con il 2026 era peggiore (vedi [Esperimenti scartati](#esperimenti-scartati)). La
+  statistica dei piatti *nuovi / spariti* usa sempre l'anno in corso; la lista dei piatti spariti compare
+  solo dopo 40 giorni giocati nell'anno.
 
 ## Rimonta
 
@@ -299,6 +355,15 @@ Idee verificate con lo stesso backtest walk-forward e non adottate perché non m
   *dello stesso giorno* (solo come confronto: vietata dalla regola 6) indovina meno del piatto più
   probabile del modello (primo 10,6 % contro 11,3 %, secondo 8,5 % contro 11,5 %, contorno 26,2 % contro
   33,3 %): i colleghi guardano la stessa storia dei menù, senza informazioni in più.
+- **Ciclo fisso dei menù / menù esatto** (dic. 2026). Non c'è una rotazione fissa: menù interi e coppie
+  primo + secondo si ripetono solo per caso; dopo un piatto c'è una pausa di ~6 giorni lavorativi (il
+  modello la usa già: pericolo di ripetizione relativo all'intervallo tipico di ogni piatto). Il picco a
+  4 settimane dei secondi (20 giorni lavorativi) c'era nel 2025 (10,9 % contro 4,6 % atteso) ma quasi
+  non nel 2026 (5,7 % contro 3,8 %). Un pericolo per intervallo assoluto (`hazard_mode: "abs"`, vede il
+  picco) è peggiore sulla validazione 2025 (log-loss secondi 3,224 contro 3,139) e appena migliore sul
+  2026 (3,227 contro 3,238): sceglierlo vorrebbe dire usare l'anno di test → non adottato. Il menù
+  completo esatto è riuscito 3 volte su ~220 giorni sia nel 2025 sia nel 2026: i punti si fanno con il
+  primo (1 punto), non con il bonus.
 - **Parametri ritarati con i dati 2026** (nov. 2026): peggiori sul periodo 01.09–16.11, mai visto in
   tuning/validazione (ensemble: log-loss pesata 2,946 contro 2,926; 21 contro 24,5 punti) → restano
   quelli del 2025.
@@ -358,10 +423,15 @@ python -m http.server -d docs 8000               # anteprima del sito su http://
 | `me` | giocatore per cui si calcola il consiglio e la regola 4 (`"Johannes Paul III"`) |
 | `player_aliases` | nomi alternativi dei giocatori (es. `"Hannes": "Johannes"`, `"Giovanni": "Johannes Paul III"`); valgono anche nell'ingest |
 | `timezone`, `deadline` | `Europe/Rome`, `12:00` |
+| `season_start_mmdd` | inizio stagione = primo lunedì da questa data (`01-08` → 11.01.2027, 10.01.2028) |
 | `season_end_mmdd` | fine stagione (`12-23`) |
+| `public_holidays_free` | `true` = i festivi senza riga in `menus.csv` sono liberi |
+| `breaks` | altre pause senza pranzo non ancora nel foglio, es. `[{"from": "2027-08-09", "to": "2027-08-20"}]` (estremi inclusi) |
 | `scoring` | punti per categoria, `full_menu_total`, `alt_options_count` (true = conta ogni opzione annunciata) |
 | `r4.max_per_week`, `r4.consecutive_mode` | regola 4 (vedi sopra) |
-| `model` | valori di default; modello e parametri effettivi stanno in `data/model_params.json` (scritto da `--tune`, scelto sul periodo di validazione) |
+
+Modello e parametri stanno in `data/model_params.json` (scritto da `--tune`, scelto sul periodo di
+validazione). Le chiavi `_…_doc` sono solo commenti.
 
 ### `data/aliases.json`
 
