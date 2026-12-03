@@ -1,6 +1,6 @@
 # Backtest – Tippspiel Essen Wies
 
-_Automatisch erzeugt von `engine/backtest.py` am 2026-12-02T13:08:05+00:00._
+_Automatisch erzeugt von `engine/backtest.py` am 2026-12-03T09:31:57+00:00._
 
 ## Kurzfassung
 
@@ -8,8 +8,8 @@ _Automatisch erzeugt von `engine/backtest.py` am 2026-12-02T13:08:05+00:00._
 * **2026 ist echter Test (out-of-sample):** keine Hyperparameter, keine Modell- oder Strategiewahl hat 2026 gesehen; für jeden Tag wird nur mit den Menüs *davor* trainiert.
 * **2026** (Test, out-of-sample, mit Regel 4): Modell **75 Punkte** an 216 Spieltagen (0.347/Tag; laut Modell erwartet 76.1) → vor **allen** Spielern. Spieler: Andreas 59.5, Johannes 57, Johannes Paul III 56.5, Noah 52.5, Lorenz 7.
   * Gegen den Besten (Andreas): +15.5 Punkte, 95 %-Bootstrap-Intervall [-2, +33], P(Modell vorne) 96% → **statistisch nicht gesichert** (Intervall enthält 0).
-  * Nur an den 208 Tagen, an denen Andreas getippt hat: +14.5 [-2.5, +32] (nicht gesichert).
-  * Gegen Johannes Paul III (ich): +18.5 [+3, +33.5], nur meine 201 Tipptage +13.5 [-1.5, +28.5].
+  * Nur an den 209 Tagen, an denen Andreas getippt hat: +14.5 [-3, +32] (nicht gesichert).
+  * Gegen Johannes Paul III (ich): +18.5 [+2.5, +33], nur meine 201 Tipptage +13.5 [-2, +28.5].
   * Andere Modelle 2026 (gleiche Strategie, nur zur Information – nicht zur Auswahl benutzt): frequency 42, heuristic 76, ml 77.
 * **2025** (teilweise in-sample: Tuning/Validierung, mit Regel 4): Modell **65.5 Punkte** an 221 Spieltagen (0.296/Tag; laut Modell erwartet 57.2) → vor **allen** Spielern. Spieler: Noah 51.5, Andreas 47.5, Johannes 39.
   * Gegen den Besten (Noah): +14 Punkte, 95 %-Bootstrap-Intervall [-3, +31], P(Modell vorne) 94% → **statistisch nicht gesichert** (Intervall enthält 0).
@@ -23,8 +23,8 @@ _Automatisch erzeugt von `engine/backtest.py` am 2026-12-02T13:08:05+00:00._
 * **Il 2026 è un vero test (fuori campione):** nessun iperparametro, nessuna scelta di modello o strategia ha visto il 2026; ogni giorno il modello usa solo i menù *precedenti*.
 * **2026** (test, fuori campione, con regola 4): modello **75 punti** in 216 giorni (0.347/giorno; attesi secondo il modello 76.1) → davanti a **tutti** i giocatori. Giocatori: Andreas 59.5, Johannes 57, Johannes Paul III 56.5, Noah 52.5, Lorenz 7.
   * Contro il migliore (Andreas): +15.5 punti, intervallo bootstrap 95 % [-2, +33], P(modello davanti) 96% → **non statisticamente significativo** (l'intervallo contiene 0).
-  * Solo nei 208 giorni in cui Andreas ha tippato: +14.5 [-2.5, +32] (non significativo).
-  * Contro Johannes Paul III (io): +18.5 [+3, +33.5], solo i miei 201 giorni tippati +13.5 [-1.5, +28.5].
+  * Solo nei 209 giorni in cui Andreas ha tippato: +14.5 [-3, +32] (non significativo).
+  * Contro Johannes Paul III (io): +18.5 [+2.5, +33], solo i miei 201 giorni tippati +13.5 [-2, +28.5].
   * Altri modelli 2026 (stessa strategia, solo informativo – non usati per la scelta): frequency 42, heuristic 76, ml 77.
 * **2025** (in parte nel campione: tuning/validazione, con regola 4): modello **65.5 punti** in 221 giorni (0.296/giorno; attesi secondo il modello 57.2) → davanti a **tutti** i giocatori. Giocatori: Noah 51.5, Andreas 47.5, Johannes 39.
   * Contro il migliore (Noah): +14 punti, intervallo bootstrap 95 % [-3, +31], P(modello davanti) 94% → **non statisticamente significativo** (l'intervallo contiene 0).
@@ -49,11 +49,11 @@ _Automatisch erzeugt von `engine/backtest.py` am 2026-12-02T13:08:05+00:00._
 | Modell **heuristic** | 64.5 | 221 | 0.292 | 76.0 | 216 | 0.352 |
 | Modell **ml** | 55.5 | 221 | 0.251 | 77.0 | 216 | 0.356 |
 | Modell **ensemble** | 65.5 | 221 | 0.296 | 75.0 | 216 | 0.347 |
-| Andreas | 47.5 | 214 | 0.222 | 59.5 | 208 | 0.286 |
-| Johannes | 39.0 | 209 | 0.187 | 57.0 | 201 | 0.284 |
-| Noah | 51.5 | 213 | 0.242 | 52.5 | 211 | 0.249 |
+| Andreas | 47.5 | 214 | 0.222 | 59.5 | 209 | 0.285 |
+| Johannes | 39.0 | 209 | 0.187 | 57.0 | 202 | 0.282 |
+| Noah | 51.5 | 213 | 0.242 | 52.5 | 212 | 0.248 |
 | Johannes Paul III | – | – | – | 56.5 | 201 | 0.281 |
-| Lorenz | – | – | – | 7.0 | 21 | 0.333 |
+| Lorenz | – | – | – | 7.0 | 22 | 0.318 |
 
 Spieler: Tage = servierte Tage mit eigenem Tipp (nicht getippte Tage zählen 0 Punkte). Modell: tippt jeden Arbeitstag.
 
@@ -61,7 +61,7 @@ Spieler: Tage = servierte Tage mit eigenem Tipp (nicht getippte Tage zählen 0 P
 
 * **2025** (teilweise getunt): Modell *ensemble* 65.5 Punkte → schlägt den besten Spieler Noah (51.5), Differenz +14. Punkte pro getipptem Tag: Modell 0.296 vs. bester Spieler 0.242.
   Andere Modelle: frequency 36, heuristic 64.5, ml 55.5.
-* **2026** (Testjahr, out-of-sample): Modell *ensemble* 75 Punkte → schlägt den besten Spieler Andreas (59.5), Differenz +15.5. Punkte pro getipptem Tag: Modell 0.347 vs. bester Spieler 0.333.
+* **2026** (Testjahr, out-of-sample): Modell *ensemble* 75 Punkte → schlägt den besten Spieler Andreas (59.5), Differenz +15.5. Punkte pro getipptem Tag: Modell 0.347 vs. bester Spieler 0.318.
   Gegen Johannes Paul III (ich): +18.5 Punkte (ab meinem ersten Tipp +16.5); pro getipptem Tag 0.281 (ich) vs. 0.347 (Modell).
   Andere Modelle: frequency 42, heuristic 76, ml 77.
 
@@ -72,11 +72,11 @@ Spieler: Tage = servierte Tage mit eigenem Tipp (nicht getippte Tage zählen 0 P
 | 2025 | Andreas | 65.5 | 47.5 | +18 | [-0.5, +36] | 97% | +16.5 (214) | [-1.5, +35] |
 | 2025 | Johannes | 65.5 | 39 | +26.5 | [+9.5, +44.5] | 100% | +23 (209) | [+5.5, +39.5] |
 | 2025 | Noah | 65.5 | 51.5 | +14 | [-3, +31] | 94% | +11.5 (213) | [-5.5, +29] |
-| 2026 | Andreas | 75 | 59.5 | +15.5 | [-2, +33] | 96% | +14.5 (208) | [-2.5, +32] |
-| 2026 | Johannes | 75 | 57 | +18 | [+0.5, +35] | 98% | +12.5 (201) | [-4, +30] |
-| 2026 | Noah | 75 | 52.5 | +22.5 | [+5, +39.5] | 99% | +21 (211) | [+4.5, +38.5] |
-| 2026 | Johannes Paul III | 75 | 56.5 | +18.5 | [+3, +33.5] | 99% | +13.5 (201) | [-1.5, +28.5] |
-| 2026 | Lorenz | 75 | 7 | +68 | [+53.5, +83.5] | 100% | +5.5 (21) | [+0.5, +11] |
+| 2026 | Andreas | 75 | 59.5 | +15.5 | [-2, +33] | 96% | +14.5 (209) | [-3, +32] |
+| 2026 | Johannes | 75 | 57 | +18 | [+1, +35.5] | 98% | +12.5 (202) | [-3.5, +30] |
+| 2026 | Noah | 75 | 52.5 | +22.5 | [+5, +40] | 99% | +21 (212) | [+4, +38.5] |
+| 2026 | Johannes Paul III | 75 | 56.5 | +18.5 | [+2.5, +33] | 99% | +13.5 (201) | [-2, +28.5] |
+| 2026 | Lorenz | 75 | 7 | +68 | [+53.5, +83.5] | 100% | +5.5 (22) | [+0.5, +11] |
 
 Eine Saison hat nur ~180 Spieltage; die Tagespunkte schwanken stark (0 / 0,5 / 1 / 1,5 / 2 / 3). Ein Vorsprung von wenigen Punkten ist daher statistisch nicht gesichert.
 
@@ -128,13 +128,13 @@ Strategiewahl für *ensemble* (Validierung, erwartete Punkte = Summe der EV):
 | ensemble | 2025 | 11.8% | 12.2% | 20.8% | 3 |
 | ensemble | 2026 | 13.4% | 9.7% | 30.1% | 3 |
 | Andreas | 2025 | 7.9% | 7.9% | 19.6% | 1 |
-| Andreas | 2026 | 10.6% | 11.1% | 25.0% | 0 |
+| Andreas | 2026 | 10.5% | 11.0% | 24.9% | 0 |
 | Johannes | 2025 | 8.1% | 4.3% | 15.8% | 1 |
-| Johannes | 2026 | 8.0% | 11.4% | 28.4% | 1 |
+| Johannes | 2026 | 7.9% | 11.4% | 28.2% | 1 |
 | Noah | 2025 | 10.8% | 8.5% | 17.4% | 1 |
-| Noah | 2026 | 7.6% | 9.0% | 24.6% | 1 |
+| Noah | 2026 | 7.5% | 9.0% | 24.5% | 1 |
 | Johannes Paul III | 2026 | 9.0% | 11.9% | 23.4% | 3 |
-| Lorenz | 2026 | 4.8% | 14.3% | 42.9% | 0 |
+| Lorenz | 2026 | 4.5% | 13.6% | 40.9% | 0 |
 
 ## Aufholjagd 2026 (Stand 2026-12-02, noch 10 Spieltage)
 
@@ -144,13 +144,13 @@ Monte Carlo: 20000 Saisonenden, jeder Spieltag = ein ganzer echter Tag der Saiso
 
 | Spieler | Stand | Pkt/Tag | erwartet Ende | Siegchance (ich = Modell) | Siegchance (ich = eigene Form) |
 |---|---|---|---|---|---|
-| Andreas | 59.0 | 0.284 | 61.7 | 77.1% | 87.4% |
-| Johannes | 57.0 | 0.284 | 59.6 | 6.5% | 6.7% |
+| Andreas | 59.0 | 0.282 | 61.7 | 77.1% | 87.4% |
+| Johannes | 57.0 | 0.282 | 59.6 | 6.5% | 6.7% |
 | Johannes Paul III | 56.5 | 0.281 | 60.0 | 16.3% | 5.8% |
-| Lorenz | 55.0 | 0.333 | 57.6 | 0.1% | 0.1% |
-| Noah | 52.5 | 0.249 | 54.9 | 0.0% | 0.0% |
+| Lorenz | 55.0 | 0.318 | 57.6 | 0.1% | 0.1% |
+| Noah | 52.5 | 0.248 | 54.9 | 0.0% | 0.0% |
 
-Ich (Johannes Paul III) mit dem Modell: Platz 1 am Saisonende 13.3%, in 10 Spieltagen vorne 13.3%; vor Andreas am Ende 14.4%. Benötigt: 0.584 Pkt/Tag (Modell im Backtest 0.347).
+Ich (Johannes Paul III) mit dem Modell: Platz 1 am Saisonende 13.3%, in 10 Spieltagen vorne 13.3%; vor Andreas am Ende 14.4%. Benötigt: 0.582 Pkt/Tag (Modell im Backtest 0.347).
 
 ## Wahrscheinlichkeitsgüte (Log-Loss, Top-1/Top-3 ohne R4)
 

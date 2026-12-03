@@ -1576,8 +1576,8 @@ date,player,vorspeise,hauptspeise,beilage,points,points_sheet,source
 2026-12-01,Johannes Paul III,Tortellini mit Schinken-Rahm,Truthahngeschnetzeltes,Spatzlen,1,1,xlsx
 2026-12-01,Lorenz,Amatriciana,Cordon Bleu,Kartoffelsalat,0,0,xlsx
 2026-12-01,Noah,Spinatspatzlen,Cordon Bleu,Kartoffelsalat,0,0,xlsx
-2026-12-02,Andreas,Nudel mit Käsesoße,Cordon Bleu,Kartoffelsalat,,,form
-2026-12-02,Johannes,Carbonara,Wienerschnitzel,Kartoffelsalat,,,form
+2026-12-02,Andreas,Nudel mit Käsesoße,Cordon Bleu,Kartoffelsalat,0,,form
+2026-12-02,Johannes,Carbonara,Wienerschnitzel,Kartoffelsalat,0,,form
 2026-12-02,Johannes Paul III,Nudel mit Käsesoße,Schweinsschopf,Pommes,0,,form
-2026-12-02,Lorenz,Nudel mit Käsesoße,Schweinsschopf,Pommes,,,form
-2026-12-02,Noah,Hirten,Wienerschnitzel,Pommes,,,form
+2026-12-02,Lorenz,Nudel mit Käsesoße,Schweinsschopf,Pommes,0,,form
+2026-12-02,Noah,Hirten,Wienerschnitzel,Pommes,0,,form
