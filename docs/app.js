@@ -220,13 +220,8 @@
     eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',
-    piano: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
-    training: '<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
-    corpo: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 10a5.5 5.5 0 0 1 8 0M12 10.5l1.5-2.5"/>',
-    altro: '<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>'
+    mehr: '<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>'
   };
-  /** more constant icons (docs/piano.js) – constant markup only, never data */
-  function addIcons(map) { Object.keys(map || {}).forEach(function (k) { if (!ICONS[k]) ICONS[k] = String(map[k]); }); }
   function icon(name, cls) {
     var span = document.createElement('span');
     span.className = 'ic' + (cls ? ' ' + cls : '');
@@ -914,8 +909,7 @@
   }
 
   // ------------------------------------------------------------------ shell / router
-  // Routes = first hash segment (#/piano/corpo -> 'piano'); unknown ids fall back to the first one.
-  // The Piano (docs/piano.js) registers its route with TSP.addRoute().
+  // Routes = first hash segment (#/woche -> 'woche'); unknown ids (old links too) fall back to the first one.
   var ROUTES = [
     { id: 'heute', view: viewHeute },
     { id: 'woche', view: viewWoche },
@@ -924,55 +918,35 @@
     { id: 'backtest', view: viewBacktest },
     { id: 'datenbank', view: viewDatenbank },
     { id: 'eingabe', view: viewEingabe },
-    { id: 'altro', view: viewAltro, title: function () { return t('piano.tab.altro'); } }
+    { id: 'mehr', view: viewMehr, title: function () { return t('tab.mehr'); } }
   ];
-  // Tab bar: separate from the routes. A tab with `needs` is shown only when that route exists;
-  // the first tab whose match() accepts the current path is highlighted ('altro' catches the rest).
+  // Tab bar (mobile: 5 tabs). The pages that are not in the bar are on "Mehr", whose tab is
+  // highlighted for them too.
   var TABS = [
-    { id: 'piano', href: '#/piano', icon: 'piano', label: 'piano.tab.oggi', needs: 'piano', match: function (p) { return p[0] === 'piano' && (!p[1] || p[1] === 'oggi'); } },
-    { id: 'heute', href: '#/heute', icon: 'heute', label: 'tab.heute', match: function (p) { return p[0] === 'heute'; } },
-    { id: 'woche', href: '#/woche', icon: 'woche', label: 'tab.woche', match: function (p) { return p[0] === 'woche' || (p[0] === 'piano' && p[1] === 'settimana'); } },
-    { id: 'training', href: '#/piano/training', icon: 'training', label: 'piano.tab.training', needs: 'piano', match: function (p) { return p[0] === 'piano' && p[1] === 'training'; } },
-    { id: 'corpo', href: '#/piano/corpo', icon: 'corpo', label: 'piano.tab.corpo', needs: 'piano', match: function (p) { return p[0] === 'piano' && p[1] === 'corpo'; } },
-    { id: 'altro', href: '#/altro', icon: 'altro', label: 'piano.tab.altro', match: function () { return true; } }
+    { id: 'heute', icon: 'heute', label: 'tab.heute' },
+    { id: 'woche', icon: 'woche', label: 'tab.woche' },
+    { id: 'rangliste', icon: 'rangliste', label: 'tab.rangliste' },
+    { id: 'eingabe', icon: 'eingabe', label: 'tab.eingabe' },
+    { id: 'mehr', icon: 'mehr', label: 'tab.mehr' }
   ];
-  var booted = false;
-  function hashParts() {
-    return (location.hash || '').replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
-  }
   function currentRoute() {
     var id = (location.hash || '').replace(/^#\/?/, '').split(/[?/]/)[0];
     for (var i = 0; i < ROUTES.length; i++) if (ROUTES[i].id === id) return ROUTES[i];
     return ROUTES[0];
   }
-  function hasRoute(id) { return ROUTES.some(function (r) { return r.id === id; }); }
-  /** route: {id, view, title?}; replaces a route with the same id */
-  function addRoute(route) {
-    ROUTES = ROUTES.filter(function (r) { return r.id !== route.id; }).concat([route]);
-    if (booted) render(true);
-  }
-  function visibleTabs() { return TABS.filter(function (x) { return !x.needs || hasRoute(x.needs); }); }
+  /** the highlighted tab: the page's own, otherwise "Mehr" (Statistik, Backtest, Daten) */
   function activeTab() {
-    var p = hashParts();
-    var r = currentRoute();
-    if (p[0] !== r.id) p = [r.id]; // unknown hash -> fallback route
-    var tabs = visibleTabs();
-    for (var i = 0; i < tabs.length; i++) if (tabs[i].match(p)) return tabs[i].id;
-    return null;
+    var id = currentRoute().id;
+    return TABS.some(function (x) { return x.id === id; }) ? id : 'mehr';
   }
-  /** start page: the Piano ("Oggi") unless chosen otherwise in its settings (or not available) */
-  function startHash() {
-    var st = store.getJSON('piano.settings', {}) || {};
-    return st.startPage !== 'heute' && hasRoute('piano') ? '#/piano' : '#/heute';
-  }
+  var START_HASH = '#/heute';
   function renderTabbar() {
     var nav = document.getElementById('tabbar');
-    var tabs = visibleTabs();
     var cur = activeTab();
     nav.setAttribute('aria-label', t('ui.nav'));
-    nav.style.setProperty('--tabs', String(tabs.length));
-    nav.replaceChildren.apply(nav, tabs.map(function (x) {
-      return h('a', { href: x.href, class: 'tab' + (x.id === cur ? ' active' : ''), 'aria-current': x.id === cur ? 'page' : null },
+    nav.style.setProperty('--tabs', String(TABS.length));
+    nav.replaceChildren.apply(nav, TABS.map(function (x) {
+      return h('a', { href: '#/' + x.id, class: 'tab' + (x.id === cur ? ' active' : ''), 'aria-current': x.id === cur ? 'page' : null },
         icon(x.icon), h('span', { class: 'tab-label' }, t(x.label)));
     }));
   }
@@ -995,7 +969,7 @@
     var bt = document.querySelector('.brand-text');
     if (bt) bt.textContent = t('app.title');
     var brand = document.querySelector('.brand');
-    if (brand) brand.setAttribute('href', startHash());
+    if (brand) brand.setAttribute('href', START_HASH);
     renderTabbar();
   }
   var renderSeq = 0;
@@ -1134,7 +1108,7 @@
     location.hash = '#/eingabe';
   }
 
-  // ------------------------------------------------------------------ tip of the day (Heute + Piano)
+  // ------------------------------------------------------------------ tip of the day
   /** Target day, deadline, recommendation and the client-side R4 re-check of today.json. */
   function tipSummary(d, ctx) {
     var meta = ctx.meta || {};
@@ -2740,53 +2714,47 @@
     });
   }
 
-  // ================================================================== VIEW: Altro (menu of the remaining pages)
+  // ================================================================== VIEW: Mehr (the pages not in the tab bar)
   var MORE = [
-    { group: 'tipp', href: '#/statistik', icon: 'statistik', label: 'tab.statistik' },
-    { group: 'tipp', href: '#/rangliste', icon: 'rangliste', label: 'tab.rangliste' },
-    { group: 'tipp', href: '#/backtest', icon: 'backtest', label: 'tab.backtest' },
-    { group: 'tipp', href: '#/datenbank', icon: 'datenbank', label: 'tab.datenbank' },
-    { group: 'tipp', href: '#/eingabe', icon: 'eingabe', label: 'tab.eingabe' }
+    { href: '#/statistik', icon: 'statistik', label: 'tab.statistik' },
+    { href: '#/backtest', icon: 'backtest', label: 'tab.backtest' },
+    { href: '#/datenbank', icon: 'datenbank', label: 'tab.datenbank' }
   ];
-  /** link: {group: 'piano'|'tipp', href, icon, label (i18n key)} */
-  function addMoreLink(link) { MORE.push(link); }
-  function viewAltro() {
-    var out = h('div', { class: 'stack' }, h('div', { class: 'page-head' }, h('h1', null, t('piano.tab.altro'))));
-    [{ id: 'piano', title: 'piano.more.piano' }, { id: 'tipp', title: 'piano.more.tipp' }].forEach(function (g) {
-      var links = MORE.filter(function (m) { return m.group === g.id; });
-      if (!links.length) return;
-      out.appendChild(h('section', { class: 'card more-card' },
-        h('h2', { class: 'card-title' }, t(g.title)),
-        h('ul', { class: 'more-list' }, links.map(function (m) {
+  /** localStorage keys of the removed "Piano" (tsp.piano.*) still on this device */
+  function oldPlanKeys() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(LS + 'piano.') === 0) out.push(k);
+      }
+    } catch (e) { /* storage blocked */ }
+    return out;
+  }
+  function viewMehr() {
+    var out = h('div', { class: 'stack' }, h('div', { class: 'page-head' }, h('h1', null, t('tab.mehr'))),
+      h('section', { class: 'card more-card' },
+        h('ul', { class: 'more-list' }, MORE.map(function (m) {
           return h('li', null, h('a', { class: 'more-link', href: m.href },
             icon(m.icon), h('span', { class: 'more-label' }, t(m.label)), h('span', { class: 'more-chev', 'aria-hidden': 'true' }, '›')));
         }))));
-    });
+    var old = oldPlanKeys();
+    if (old.length) {
+      out.appendChild(card(t('more.oldPlan'), [
+        h('p', { class: 'muted small' }, t('more.oldPlanText', { n: old.length })),
+        h('div', { class: 'btn-row' }, h('button', {
+          type: 'button', class: 'btn small',
+          onclick: function () {
+            if (!window.confirm(t('more.oldPlanConfirm'))) return;
+            oldPlanKeys().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* blocked */ } });
+            toast(t('more.oldPlanDeleted'));
+            rerender();
+          }
+        }, t('more.oldPlanDelete')))
+      ]));
+    }
     return out;
   }
-
-  // ------------------------------------------------------------------ Piano storage (local only)
-  /** localStorage limited to the keys tsp.piano.* – personal data of the Piano never leaves the device. */
-  var pstore = {
-    get: function (k, d) { return store.get('piano.' + k, d); },
-    set: function (k, v) { store.set('piano.' + k, v); },
-    getJSON: function (k, d) { return store.getJSON('piano.' + k, d); },
-    setJSON: function (k, v) { store.setJSON('piano.' + k, v); },
-    keys: function () {
-      var out = [], pre = LS + 'piano.';
-      try {
-        for (var i = 0; i < localStorage.length; i++) {
-          var k = localStorage.key(i);
-          if (k && k.indexOf(pre) === 0) out.push(k.slice(pre.length));
-        }
-      } catch (e) { /* storage blocked */ }
-      return out.sort();
-    },
-    clear: function () { this.keys().forEach(function (k) { store.set('piano.' + k, null); }); },
-    available: function () {
-      try { localStorage.setItem(LS + 'piano.__t', '1'); localStorage.removeItem(LS + 'piano.__t'); return true; } catch (e) { return false; }
-    }
-  };
 
   // ------------------------------------------------------------------ boot
   function setLang(l) {
@@ -2825,9 +2793,8 @@
       }
       if (document.visibilityState === 'hidden') window.__tspHiddenAt = Date.now();
     });
-    // empty hash (manifest start_url "./") -> start page chosen in the Piano settings
-    if (!location.hash) history.replaceState(null, '', startHash());
-    booted = true;
+    // empty hash (manifest start_url "./") -> the tip of the day
+    if (!location.hash) history.replaceState(null, '', START_HASH);
     render(false);
   }
 
@@ -2838,22 +2805,7 @@
     deadlineFor: deadlineFor, commitRow: commitRow, fold: fold, isoWeek: isoWeek, decryptEnvelope: decryptEnvelope,
     tipHits: tipHits, canonPlayer: canonPlayer,
     upsertCsvMany: upsertCsvMany, commitRows: commitRows, parseTipLine: parseTipLine, parsePoints: parsePoints,
-    coDateCheck: coDateCheck, scoreHits: scoreHits, pickTipDay: pickTipDay, ghDispatch: ghDispatch, missingMenus: missingMenus,
-    // shared helpers for the Piano (docs/piano.js) – same look, same data loader (decryption included)
-    CATS: CATS, h: h, appendKids: appendKids, icon: icon, addIcons: addIcons, notice: notice, card: card, chip: chip,
-    segmented: segmented, selectEl: selectEl, table: table, emptyState: emptyState, bar: bar, toast: toast,
-    copyText: copyText, copyButton: copyButton, catBadge: catBadge, catName: catName,
-    t: t, tOr: tOr, lang: function () { return lang; }, locale: locale, pick: pick,
-    fmtNum: fmtNum, fmtPct: fmtPct, fmtDate: fmtDate, fmtDM: fmtDM, fmtDMY: fmtDMY, fmtLong: fmtLong, fmtWdDM: fmtWdDM,
-    wdShort: wdShort, wdLong: wdLong, pad: pad, isNum: isNum, isISO: isISO, addDays: addDays, weekdayOf: weekdayOf,
-    mondayOf: mondayOf, zonedParts: zonedParts,
-    load: load, okData: okData, loadCtx: loadCtx, menuOf: menuOf, lockedState: lockedState, reloadData: reloadData,
-    tipSummary: tipSummary, countdown: countdown, tipDays: tipDays, tipSwitch: tipSwitch, tipResult: tipResult,
-    fmtPts: fmtPts, catShort: catShort,
-    chartBox: chartBox, axisOpts: axisOpts, tooltipOpts: tooltipOpts, themeColors: themeColors,
-    addRoute: addRoute, addMoreLink: addMoreLink, hashParts: hashParts, mount: mount, rerender: rerender,
-    onCleanup: function (fn) { cleanups.push(fn); },
-    pstore: pstore
+    coDateCheck: coDateCheck, scoreHits: scoreHits, pickTipDay: pickTipDay, ghDispatch: ghDispatch, missingMenus: missingMenus
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

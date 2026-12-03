@@ -1,7 +1,7 @@
-# Tippspiel Essen Wies – Tipp-Rechner
+# Tippspiel Essen – Tipp-Rechner
 
 > **Kurz auf Deutsch.** Diese Seite rechnet jeden Arbeitstag den besten Tipp (Vorspeise / Hauptspeise /
-> Beilage) für das Mittagsmenü-Tippspiel im Hotel Schönwies aus – für *Johannes Paul III*. Die Daten
+> Beilage) für das Mittagsmenü-Tippspiel aus – für *Johannes Paul III*. Die Daten
 > kommen aus der Excel-Tabelle, aus `data/*.csv` oder aus dem Formular „Eingabe“ der Website. Eine
 > GitHub Action (Python) rechnet Statistik, Backtest und Empfehlung neu und schreibt `docs/data/*.json`;
 > GitHub Pages zeigt die Website (`docs/`) an – optimiert fürs Handy, Sprache Deutsch (umschaltbar auf
@@ -17,7 +17,7 @@
 ## Che cos'è
 
 Un piccolo sistema che, ogni giorno lavorativo, consiglia la giocata migliore per il *Tippspiel*
-(pronostico del menù del pranzo dei lavoratori all'Hotel Schönwies di Trodena): **antipasto (Vorspeise),
+(pronostico del menù del pranzo aziendale): **antipasto (Vorspeise),
 piatto principale (Hauptspeise) e contorno (Beilage)**, da inviare entro le **12:00**.
 
 - Il motore Python analizza lo storico dei menù (dal 25.10.2024 in poi), stima la probabilità di ogni
@@ -25,6 +25,9 @@ piatto principale (Hauptspeise) e contorno (Beilage)**, da inviare entro le **12
   rispettando la regola 4 sulle mie giocate (`config.json → me = "Johannes Paul III"`).
 - Il sito (GitHub Pages, cartella `docs/`) mostra il consiglio del giorno, la pianificazione della
   settimana, statistiche, classifica, backtest, il database dei menù e un modulo per inserire nuovi dati.
+  Barra in basso: *Tipp · Woche · Rangliste · Eingabe · Mehr* (in *Mehr*: Statistik, Backtest, Daten).
+  Il sito serve solo il Tippspiel (il vecchio «Piano» con peso, pasti e allenamento è stato tolto nel
+  dicembre 2026; se sul telefono restano suoi dati, *Mehr* offre di cancellarli).
 - Interfaccia in tedesco con pulsante per l'italiano; i nomi dei piatti restano sempre in tedesco.
 
 ## Architettura
@@ -62,7 +65,7 @@ Workflow in `.github/workflows/`:
 |---|---|---|
 | `daily.yml` | cron lun–ven 05:17 UTC + run di riserva 07:47 UTC + manuale. **In pratica GitHub lo avvia con ore di ritardo** (ott.–dic. 2026: tra le 10 e le 17 UTC; dal 28.10 sempre dopo la chiusura delle 12:00) | `python -m engine.pipeline --daily` (salta il backtest se esiste già), commit + push; il run di riserva non fa niente se `today.json` è già stato aggiornato oggi. Serve da rete di sicurezza: il consiglio del giorno dopo arriva da `on-data` appena si inserisce il menù |
 | `on-data.yml` | push su `main` che tocca `data/**`, `engine/**`, `requirements.txt` o il workflow stesso + manuale (opzioni *tune*, *force_ingest*) | pipeline completa, commit + push; `pytest` in un job separato, in parallelo |
-| `tests.yml` | pull request e push su branch diversi da `main` | `pytest` e, in parallelo, i test JS (Piano e scheda Eingabe, `node --test`) |
+| `tests.yml` | pull request e push su branch diversi da `main` | `pytest` e, in parallelo, i test JS (tipp del giorno, scheda Eingabe, testi; `node --test`) |
 
 I due workflow della pipeline condividono il gruppo di concorrenza `pipeline` (mai due esecuzioni
 in parallelo) e ogni run parte dallo **stato attuale del branch**, non dal commit che l'ha avviato: un run
@@ -177,7 +180,7 @@ token → *Delete* (subito invalido ovunque). Su dispositivi altrui cancellarlo 
   di un giorno già passato, inserimenti non ancora elaborati. L'età dei dati da sola non è un problema: di
   notte non cambia niente e il cron di GitHub parte comunque con ore di ritardo.
 - **Countdown fino alle 12:00** (ora di Roma).
-- **Tipp di oggi / Tipp di domani** (switch in alto, anche nella card del Piano): fino alle **17:00** si vede
+- **Tipp di oggi / Tipp di domani** (switch in alto): fino alle **17:00** si vede
   il tipp di oggi – anche dopo la chiusura delle 12:00 e dopo l'inserimento del menù – con la card
   **Risultato di oggi** (menù contro il mio tipp, ✓/✗ e punti) e, se il mio tipp non è ancora registrato,
   il pulsante per inserirlo già precompilato. Dalle 17:00 si vede il tipp del prossimo giorno di gioco
@@ -189,43 +192,6 @@ token → *Delete* (subito invalido ovunque). Su dispositivi altrui cancellarlo 
   tipp provvisorio del prossimo giorno, dopo il tipp di oggi così come il sito l'ha mostrato.
 - La scheda **Woche** mostra la settimana: menù noti, mie giocate, previsioni per i giorni ancora
   aperti e quante volte posso ancora giocare ogni piatto.
-
-## Piano (giornata, cene, allenamento, peso)
-
-Il sito contiene anche il **Piano**: tab *Oggi*, *Training* e *Corpo*, impostazioni in *Altro*.
-La barra in basso è *Oggi · Tipp · Woche · Training · Corpo · Altro*; Statistik, Rangliste,
-Backtest, Daten ed Eingabe sono in *Altro*. Tutti i vecchi indirizzi (`#/heute`, `#/woche`, …)
-funzionano ancora.
-
-- **Oggi**: la giornata in ordine – colazione, Tipp compatto (con countdown e *Copia*), pranzo,
-  merenda nei giorni di allenamento, allenamento, cena, check della sera e serie dei giorni.
-  - Il **pranzo** viene dal menù del giorno (o appena inserito da *Eingabe*), altrimenti dalla
-    previsione del modello (etichetta «stima»). Il pranzo si registra come **solo primo** oppure
-    **secondo + contorno** (non tutti e tre): due pulsanti con kcal/proteine e livello di ciascuna scelta, più
-    «Mangiato altrove» (kcal a mano). Finché non si sceglie vale quella **consigliata** (meno kcal, più
-    proteine, niente fritti/impanati/grassi/cremosi: `kcal − 10·proteine` + penalità).
-  - Livello del pranzo (conta solo quello che si mangia): rosso da 850 kcal, o secondo impanato/fritto +
-    contorno fritto, o primo cremoso con carne grassa (es. Carbonara); verde fino a 650 kcal senza fritti
-    né impanati; altrimenti giallo. (Vecchi inserimenti con tutti e tre i piatti: 1450 / 1150 kcal.)
-  - La **cena** segue il livello del pranzo (un livello in più nei giorni di allenamento); dopo **solo il
-    primo** (pasta & co.) la sera al massimo giallo – proteine e verdure, pochi carboidrati – tranne nei
-    giorni di allenamento. Budget = obiettivo − colazione − merenda − caffè − pranzo, tra 500 e 1100 kcal;
-    proteine mancanti = obiettivo − colazione − merenda − pranzo; 3 proposte dal ricettario (le più vicine
-    alle proteine mancanti, + skyr/frutto se avanzano più di 150 kcal).
-  - Weekend, giorni liberi del Tippspiel o giorni impostati «a casa»: niente tracciamento del cibo.
-- **Training**: piano della settimana, regole e schede.
-- **Corpo**: pesate ogni 1–2 settimane, circonferenza vita, tendenza in kg/settimana.
-- **Privacy**: profilo, pesate e check restano **solo nel browser** (localStorage, chiavi
-  `tsp.piano.*`). Non finiscono nel repository e non vengono inviati da nessuna parte.
-  *Impostazioni del piano → I tuoi dati*: esporta (JSON), importa, cancella. Conviene esportare
-  ogni tanto e usare il sito dalla schermata Home: su iPhone Safari può cancellare i dati dei siti
-  non aperti per 7 giorni.
-- Contenuti statici (non personali) in `docs/piano/`:
-  - `dish_nutrition.json`: kcal, proteine e tag per piatto, più regole regex per i piatti nuovi;
-  - `dinners.json`: ricette e spesa base;
-  - `workouts.json`: schede.
-- Logica pura in `docs/piano-core.js`, testata con `node --test "tests/js/*.test.js"`.
-- Tutti i valori sono stime da tarare sull'andamento reale del peso.
 
 ## Regole implementate e scelte di interpretazione
 
@@ -377,7 +343,7 @@ python -m engine.analyze                         # solo statistiche (reports/ana
 python -m engine.race                            # simulazione della corsa al titolo (fine stagione)
 python -m engine.ingest --xlsx percorso.xlsx     # solo import Excel → CSV
 python -m pytest -q                              # test (nessuna rete, non modificano data/)
-node --test "tests/js/*.test.js"                 # test JS di Piano ed Eingabe (Node >= 22, nessuna dipendenza)
+node --test "tests/js/*.test.js"                 # test JS del sito (Node >= 22, nessuna dipendenza)
 python -m http.server -d docs 8000               # anteprima del sito su http://localhost:8000
 ```
 
@@ -425,13 +391,10 @@ data/
 docs/                        sito GitHub Pages (index.html, app.js, i18n.js, style.css, …)
   data/*.json                generati dalla pipeline: meta, menus, tips, dishes, today, today_alt,
                              week, stats, leaderboard, backtest
-  piano.js, piano-core.js,   Piano: viste, logica pura, stili
-  piano.css
-  piano/*.json               Piano: piatti (kcal/proteine), ricette, schede (statici)
 engine/                      motore Python: ingest, normalize, rules, dates, data, analyze,
                              model, backtest, race, recommend, site, output, pipeline
 reports/                     report Markdown generati (ingest, analisi, alias, backtest)
-tests/                       pytest; tests/js/ = test node (Piano, testi, scheda Eingabe)
+tests/                       pytest; tests/js/ = test node (tipp del giorno, scheda Eingabe, testi)
 CLAUDE.md                    note per Claude Code (architettura, comandi, regole)
 requirements.txt, pytest.ini
 index.html                   solo rimando a docs/ (se Pages pubblica dalla radice)

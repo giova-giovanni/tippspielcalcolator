@@ -190,7 +190,7 @@ ul.plain li + li, ol.plain-ol li + li { margin-top: 4px; }
 /* ---------------------------------------------------------------- tab bar */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-  display: grid; grid-template-columns: repeat(var(--tabs, 6), minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(var(--tabs, 5), minmax(0, 1fr));
   height: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: var(--surface); border-top: 1px solid var(--border);

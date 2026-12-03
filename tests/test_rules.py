@@ -126,8 +126,9 @@ def test_2026_totals_match_excel(dataset):
     for t in dataset.tips:
         if t.date.year == 2026 and t.date <= SNAPSHOT_LAST_SERVED and t.points is not None:
             totals[t.player] += t.points
+    # Excel of 01.12.2026: the third "Reis" of the week on 03.07 was removed (rule 4) -> 41.0 became 40.5
     assert dict(totals) == pytest.approx({"Andreas": 44.5, "Johannes": 45.5, "Noah": 41.5,
-                                          "Johannes Paul III": 41.0})
+                                          "Johannes Paul III": 40.5})
 
 
 # ------------------------------------------------------------------- rule 4
@@ -238,4 +239,6 @@ def test_r4_real_history_of_me(dataset):
     tips = {t.date: t.options for t in dataset.tips_of(me) if t.date <= SNAPSHOT_LAST_SERVED}
     assert len(tips) > 100
     found = [(d, v.category, v.dish, v.kind) for d, v in dataset.r4().check_sequence(tips)]
-    assert found == [(D(2026, 7, 3), "beilage", "Reis", "max_per_week")]
+    # the only violation up to the snapshot (third "Reis" of the week on 03.07) was removed in the
+    # Excel of 01.12.2026
+    assert found == []
