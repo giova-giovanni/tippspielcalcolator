@@ -1,6 +1,6 @@
 # Analyse Tippspiel Essen Wies
 
-_Automatisch erzeugt von `engine/analyze.py` am 2026-12-04 13:54 UTC (Stichtag 2026-12-04). Datenstand: 472 servierte Menüs (2024: 34, 2025: 221, 2026: 217), letztes Menü 2026-12-03._
+_Automatisch erzeugt von `engine/analyze.py` am 2026-12-07 16:58 UTC (Stichtag 2026-12-07). Datenstand: 472 servierte Menüs (2024: 34, 2025: 221, 2026: 217), letztes Menü 2026-12-03._
 
 ## Riassunto (IT)
 
@@ -778,7 +778,7 @@ Punkte = Neuberechnung der Engine (`tips.points`; identisch mit dem Excel bis au
 | Jahr | Spieler | Vorspeise | Hauptspeise | Beilage |
 |---|---|---|---|---|
 | 2026 | Lorenz | Nudel mit Thunfischsoße 4, Amatriciana 3, Aglio olio 2 | Truthahngeschnetzeltes 4, Wienerschnitzel 4, Cordon Bleu 3 | Reis 6, Kartoffelsalat 4, Pommes 4 |
-| 2026 | Johannes Paul III | Hirten 20, Nudel mit Käsesoße 18, Amatriciana 17 | Champignonschnitzel 20, Wienerschnitzel 20, Hühnerbrust 19 | Reis 50, Pommes 28, Kartoffelsalat 26 |
+| 2026 | Johannes Paul III | Hirten 20, Nudel mit Käsesoße 18, Amatriciana 17 | Champignonschnitzel 20, Wienerschnitzel 20, Hühnerbrust 19 | Reis 50, Pommes 29, Kartoffelsalat 26 |
 | 2026 | Andreas | Nudel mit Käsesoße 23, Spinatspatzlen 20, Lasagne 18 | Wienerschnitzel 30, Champignonschnitzel 24, Currywurst 21 | Pommes 58, Reis 40, Kartoffelsalat 28 |
 | 2026 | Johannes | Amatriciana 26, Carbonara 26, Hirten 21 | Wienerschnitzel 33, Champignonschnitzel 26, Hühnerhaxlen 20 | Pommes 53, Reis 47, Kartoffelsalat 22 |
 | 2026 | Noah | Amatriciana 38, Carbonara 25, Aglio olio 22 | Truthahngeschnetzeltes 41, Champignonschnitzel 39, Hühnerbrust 18 | Reis 50, Püree 44, Kartoffelgratin 26 |
