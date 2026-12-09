@@ -26,7 +26,7 @@ Diese Paare erscheinen nicht unter den Fuzzy-Vorschlägen. „unklar“ = Entsch
 | Röstinchen | Röstkartoffeln | 5 | 128 | unklar, bleibt getrennt. |
 | Paprika-Schweinegulasch | Schweinsgulasch | 1 | 15 | unklar, bleibt getrennt. |
 | Schweinsfilet mit Pfeffersoße | Schweinsfilet | 2 | 112 | eigene Variante. |
-| Spinatknödel mit Käsesoße | Spinatknödel | 5 | 18 | eigene Variante. |
+| Spinatknödel mit Käsesoße | Spinatknödel | 5 | 19 | eigene Variante. |
 | Schlutzer Schinken-Rahm | Schlutzer | 1 | 84 | eigene Variante. |
 
 ## Auffälligkeiten
@@ -143,7 +143,7 @@ Kandidaten: max(rapidfuzz `ratio`, `token_sort_ratio`) ≥ 88 auf kleingeschrieb
 | Gnocchi | Gnocchi mit Ragu | 60.9 | 9 | Variante? | 6 | 1 |
 | Spinatravioli | Spinatravioli mit Schinken-Rahm | 59.1 | 18 | Variante? | 3 | 1 |
 | Gnocchi | Gnocchi mit Lachs | 58.3 | 10 | Variante? | 6 | 1 |
-| Spinatknödel | Spinatknödel mit Gorgonzolasoße | 55.8 | 19 | Variante? | 18 | 1 |
+| Spinatknödel | Spinatknödel mit Gorgonzolasoße | 55.8 | 19 | Variante? | 19 | 1 |
 | Gnocchi | Gnocchi mit Käsesoße | 51.9 | 13 | Variante? | 6 | 9 |
 | Ravioli | Ravioli mit Käsesoße | 51.9 | 13 | Variante? | 2 | 1 |
 | Gnocchi | Gnocchi mit Tomatensoße | 46.7 | 16 | Variante? | 6 | 29 |
