@@ -1,6 +1,6 @@
 # Analyse Tippspiel Essen Wies
 
-_Automatisch erzeugt von `engine/analyze.py` am 2026-12-11 21:57 UTC (Stichtag 2026-12-11). Datenstand: 475 servierte Menüs (2024: 34, 2025: 221, 2026: 220), letztes Menü 2026-12-10._
+_Automatisch erzeugt von `engine/analyze.py` am 2026-12-12 00:51 UTC (Stichtag 2026-12-12). Datenstand: 475 servierte Menüs (2024: 34, 2025: 221, 2026: 220), letztes Menü 2026-12-10._
 
 ## Riassunto (IT)
 
@@ -780,7 +780,7 @@ Punkte = Neuberechnung der Engine (`tips.points`; identisch mit dem Excel bis au
 | 2026 | Lorenz | Nudel mit Thunfischsoße 4, Amatriciana 3, Aglio olio 2 | Truthahngeschnetzeltes 4, Wienerschnitzel 4, Cordon Bleu 3 | Reis 6, Kartoffelsalat 4, Pommes 4 |
 | 2026 | Andreas | Nudel mit Käsesoße 23, Spinatspatzlen 20, Lasagne 18 | Wienerschnitzel 30, Champignonschnitzel 24, Currywurst 21 | Pommes 58, Reis 40, Kartoffelsalat 28 |
 | 2026 | Johannes | Amatriciana 26, Carbonara 26, Hirten 21 | Wienerschnitzel 33, Champignonschnitzel 26, Hühnerhaxlen 20 | Pommes 53, Reis 47, Kartoffelsalat 22 |
-| 2026 | Johannes Paul III | Hirten 20, Nudel mit Käsesoße 19, Amatriciana 17 | Champignonschnitzel 20, Wienerschnitzel 20, Hühnerbrust 19 | Reis 51, Pommes 30, Kartoffelsalat 26 |
+| 2026 | Johannes Paul III | Hirten 20, Nudel mit Käsesoße 20, Amatriciana 17 | Champignonschnitzel 20, Wienerschnitzel 20, Hühnerbrust 19 | Reis 52, Pommes 30, Kartoffelsalat 26 |
 | 2026 | Noah | Amatriciana 38, Carbonara 25, Aglio olio 22 | Truthahngeschnetzeltes 41, Champignonschnitzel 39, Hühnerbrust 18 | Reis 50, Püree 44, Kartoffelgratin 26 |
 | 2025 | Noah | Hirten 39, Lasagne 34, Aglio olio 23 | Truthahnschnitzel 24, Champignonschnitzel 22, Schweinsfilet 22 | Reis 51, Püree 27, Kartoffelgratin 23 |
 | 2025 | Andreas | Tortellini mit Schinken-Rahm 24, Hirten 21, Nudel mit Käsesoße 21 | Leberkas 23, Wienerschnitzel 21, Champignonschnitzel 18 | Pommes 47, Reis 32, Püree 25 |
