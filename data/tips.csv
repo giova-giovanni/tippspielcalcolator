@@ -1576,17 +1576,33 @@ date,player,vorspeise,hauptspeise,beilage,points,points_sheet,source
 2026-12-01,Johannes Paul III,Tortellini mit Schinken-Rahm,Truthahngeschnetzeltes,Spatzlen,1,1,xlsx
 2026-12-01,Lorenz,Amatriciana,Cordon Bleu,Kartoffelsalat,0,0,xlsx
 2026-12-01,Noah,Spinatspatzlen,Cordon Bleu,Kartoffelsalat,0,0,xlsx
-2026-12-02,Andreas,Nudel mit Käsesoße,Cordon Bleu,Kartoffelsalat,0,,form
-2026-12-02,Johannes,Carbonara,Wienerschnitzel,Kartoffelsalat,0,,form
-2026-12-02,Johannes Paul III,Nudel mit Käsesoße,Schweinsschopf,Pommes,0,,form
-2026-12-02,Lorenz,Nudel mit Käsesoße,Schweinsschopf,Pommes,0,,form
-2026-12-02,Noah,Hirten,Wienerschnitzel,Pommes,0,,form
-2026-12-03,Andreas,Hirten,Wienerschnitzel,Pommes,0,,form
-2026-12-03,Johannes,Aglio olio,Cordon Bleu,Pommes,0,,form
-2026-12-03,Johannes Paul III,Nudel mit Ragu,Hühnerbrust,Kartoffelsalat,1,,form
-2026-12-03,Lorenz,Nudel Mammarosa,Hühnerbrust,Wedges,0,,form
-2026-12-03,Noah,Spinatspatzlen,Cordon Bleu,Kartoffelsalat,0,,form
-2026-12-04,Johannes Paul III,Aglio olio,Chilli con carne,Pommes,0,,form
-2026-12-09,Johannes Paul III,Nudel mit Käsesoße,Chilli con carne,Reis,0,,form
-2026-12-10,Johannes Paul III,Aglio olio,Truthahnschnitzel,Pommes,0,,form
-2026-12-11,Johannes Paul III,Nudel mit Käsesoße,Chilli con carne,Reis,,,form
+2026-12-02,Andreas,Nudel mit Käsesoße,Cordon Bleu,Kartoffelsalat,0,0,xlsx
+2026-12-02,Johannes,Carbonara,Wienerschnitzel,Kartoffelsalat,0,0,xlsx
+2026-12-02,Johannes Paul III,Nudel mit Käsesoße,Schweinsschopf,Pommes,0,0,xlsx
+2026-12-02,Lorenz,Carbonara,Schweinsfilet,Püree,0,0,xlsx
+2026-12-02,Noah,Hirten,Wienerschnitzel,Pommes,0,0,xlsx
+2026-12-03,Andreas,Hirten,Wienerschnitzel,Pommes,0,0,xlsx
+2026-12-03,Johannes,Aglio Olio,Cordon Bleu,Pommes,0,0,xlsx
+2026-12-03,Johannes Paul III,Nudel mit Ragu,Hühnerbrust,Kartoffelsalat,1,1,xlsx
+2026-12-03,Lorenz,Nudel Mammarosa,Hühnerbrust,Wedges,0,0,xlsx
+2026-12-03,Noah,Spinatspatzlen,Cordon Bleu,Kartoffelsalat,0,0,xlsx
+2026-12-04,Andreas,Carbonara,Cordon Bleu,Kartoffelsalat,0,0,xlsx
+2026-12-04,Johannes,Carbonara,Hackbraten,Kartoffelsalat,0,0,xlsx
+2026-12-04,Johannes Paul III,Aglio Olio,Chilli con carne,Pommes,0,0,xlsx
+2026-12-04,Lorenz,Carbonara,Cordon Bleu,Pommes,0,0,xlsx
+2026-12-04,Noah,Carbonara,,,0,0,xlsx
+2026-12-09,Andreas,Hirten,Wienerschnitzel,Pommes,0.5,0.5,xlsx
+2026-12-09,Johannes,Carbonara,Champignonschnitzel,Reis,0,0,xlsx
+2026-12-09,Johannes Paul III,Nudel mit Käsesoße,Chilli con carne,Reis,0,0,xlsx
+2026-12-09,Lorenz,Amatriciana,Cordon Bleu,Kartoffelsalat,0.5,0.5,xlsx
+2026-12-09,Noah,Aglio olio,Wienerschnitzel,Kartoffelsalat,1,1,xlsx
+2026-12-10,Andreas,Schlutzer,Chilli con carne,Reis,0,0,xlsx
+2026-12-10,Johannes,Aglio Olio,Schweinsschopfbraten,Spatzlen,0,0,xlsx
+2026-12-10,Johannes Paul III,Aglio Olio,Truthahnschnitzel,Pommes,0,0,xlsx
+2026-12-10,Lorenz,Nudel Mammarosa,Truthahngeschnetzeltes,Spatzlen,0,0,xlsx
+2026-12-10,Noah,Spinatspatzlen,Truthahngeschnetzeltes,Püree,0.5,0.5,xlsx
+2026-12-11,Andreas,Tortellini mit Schinken-Rahm,Leberkas,Röstkartoffeln,0,0,xlsx
+2026-12-11,Johannes,Käseknödel,Surfleisch,Kraut,0,0,xlsx
+2026-12-11,Johannes Paul III,Nudel mit Käsesoße,Chilli con carne,Reis,0,0,xlsx
+2026-12-11,Lorenz,Carbonara,Schweinsfilet,Reis,0,0,xlsx
+2026-12-11,Noah,Carbonara,Schweinsfilet,Reis,0,0,xlsx

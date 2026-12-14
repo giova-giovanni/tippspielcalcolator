@@ -20,14 +20,14 @@ Diese Paare erscheinen nicht unter den Fuzzy-Vorschlägen. „unklar“ = Entsch
 
 | A | B | n(A) | n(B) | Warum |
 |---|---|---|---|---|
-| Kartoffelstampf | Püree | 14 | 212 | Entscheidung Johannes Paul III: zwei verschiedene Gerichte (Stampf = grob, mit Stücken). |
-| Safranreis | Reis | 1 | 436 | eigene Beilage (zu Ossobuchi). |
+| Kartoffelstampf | Püree | 14 | 214 | Entscheidung Johannes Paul III: zwei verschiedene Gerichte (Stampf = grob, mit Stücken). |
+| Safranreis | Reis | 1 | 441 | eigene Beilage (zu Ossobuchi). |
 | Tomatenrisotto | Tomatenrisotto mit Mozzarella | 4 | 3 | unklar, bleibt getrennt. |
-| Röstinchen | Röstkartoffeln | 5 | 128 | unklar, bleibt getrennt. |
+| Röstinchen | Röstkartoffeln | 5 | 129 | unklar, bleibt getrennt. |
 | Paprika-Schweinegulasch | Schweinsgulasch | 1 | 15 | unklar, bleibt getrennt. |
-| Schweinsfilet mit Pfeffersoße | Schweinsfilet | 2 | 112 | eigene Variante. |
+| Schweinsfilet mit Pfeffersoße | Schweinsfilet | 2 | 115 | eigene Variante. |
 | Spinatknödel mit Käsesoße | Spinatknödel | 5 | 19 | eigene Variante. |
-| Schlutzer Schinken-Rahm | Schlutzer | 1 | 84 | eigene Variante. |
+| Schlutzer Schinken-Rahm | Schlutzer | 1 | 85 | eigene Variante. |
 
 ## Auffälligkeiten
 
@@ -44,7 +44,7 @@ Keine Namensfrage, sondern Auffälligkeiten in den Daten (werden nicht automatis
 
 | Roh | Kanonisch | Anzahl |
 |---|---|---|
-| `Aglio Olio` | Aglio olio | 53 |
+| `Aglio Olio` | Aglio olio | 57 |
 | `Aglio Olio / Amatriciana` | Aglio olio / Amatriciana | 4 |
 | `Aglio Olio / Gerstsuppe` | Aglio olio / Gerstsuppe | 1 |
 | `Algio Olio` | Aglio olio | 3 |
@@ -103,7 +103,7 @@ Keine Namensfrage, sondern Auffälligkeiten in den Daten (werden nicht automatis
 | `Schweinshax` | Schweinshaxe | 3 |
 | `Schweinsschnitzel mit Champignonsauce` | Champignonschnitzel | 1 |
 | `Schweinsschopf-braten` | Schweinsschopf | 6 |
-| `Schweinsschopfbraten` | Schweinsschopf | 31 |
+| `Schweinsschopfbraten` | Schweinsschopf | 32 |
 | `Spareribs` | Sparerips | 1 |
 | `Truthahn-geschnetzeltes` | Truthahngeschnetzeltes | 2 |
 | `Truthahnschnitzel mit Champignonsauce` | Champignonschnitzel | 7 |
@@ -144,7 +144,7 @@ Kandidaten: max(rapidfuzz `ratio`, `token_sort_ratio`) ≥ 88 auf kleingeschrieb
 | Spinatravioli | Spinatravioli mit Schinken-Rahm | 59.1 | 18 | Variante? | 3 | 1 |
 | Gnocchi | Gnocchi mit Lachs | 58.3 | 10 | Variante? | 6 | 1 |
 | Spinatknödel | Spinatknödel mit Gorgonzolasoße | 55.8 | 19 | Variante? | 19 | 1 |
-| Gnocchi | Gnocchi mit Käsesoße | 51.9 | 13 | Variante? | 6 | 9 |
+| Gnocchi | Gnocchi mit Käsesoße | 51.9 | 13 | Variante? | 6 | 10 |
 | Ravioli | Ravioli mit Käsesoße | 51.9 | 13 | Variante? | 2 | 1 |
 | Gnocchi | Gnocchi mit Tomatensoße | 46.7 | 16 | Variante? | 6 | 29 |
 | Gnocchi | Gnocchi mit Kräutersauce | 45.2 | 17 | Variante? | 6 | 1 |

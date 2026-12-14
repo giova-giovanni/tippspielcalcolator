@@ -14,15 +14,15 @@ Quelle: `Tippspiel Essen.xlsx`
 |---|---|---|---|---|
 | 2024 | 34 | 0 | 0 | 1 |
 | 2025 | 221 | 0 | 0 | 0 |
-| 2026 | 215 | 19 | 3 | 11 |
+| 2026 | 221 | 16 | 3 | 8 |
 
 ## Spieler
 
-- Andreas: 459 Tipps
-- Johannes: 440 Tipps
-- Noah: 456 Tipps
-- Johannes Paul III: 200 Tipps
-- Lorenz: 22 Tipps
+- Andreas: 465 Tipps
+- Johannes: 446 Tipps
+- Noah: 462 Tipps
+- Johannes Paul III: 206 Tipps
+- Lorenz: 28 Tipps
 
 ## Einzigartige Gerichte (kanonisch, nur servierte)
 
