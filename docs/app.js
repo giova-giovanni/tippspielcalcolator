@@ -1084,25 +1084,96 @@
     }
     return Promise.resolve(fallback());
   }
-  function copyButton(text, label, cls) {
-    var lbl = h('span', null, label);
-    var btn = h('button', {
-      type: 'button', class: 'btn ' + (cls || ''), 'data-copy': text,
-      onclick: function () {
-        copyText(text).then(function (ok) {
-          if (ok) {
-            lbl.textContent = t('today.copied');
-            btn.classList.add('done');
-            toast(t('today.copiedToast', { text: text }), 'ok');
-            setTimeout(function () { lbl.textContent = label; btn.classList.remove('done'); }, 2200);
-          } else {
-            toast(t('today.copyFail'), 'danger');
-          }
-        });
-      }
-    }, icon('copy'), lbl);
-    return btn;
+  // ------------------------------------------------------------------ messages to copy
+  /** Chat messages for the tip, in the player's own mixed IT/DE style: the same in both UI languages
+   *  (like the dish names). {v} {h} {b} = dishes, {oggi} / {Oggi} = "oggi", "domani" or the weekday. */
+  var MSG_PHRASES = [
+    'Hoi! Per me {oggi}: {v}, {h} e {b}.',
+    'Buondì, se puoi mettimi nel Tippspiel {v}, {h} e {b}. Danke!',
+    'Ciao! {Oggi} per me: {v}, {h} e {b}. Graziee',
+    'Fammi per pranzo {v}, {h} e {b}. Grazie mille!!',
+    'Guten Morgen, per me {oggi} dal Wies c\'è {v}, {h} e {b}. Grazie',
+    'Servus! Il mio tipp di {oggi}: {v}, {h} e {b}. Danke!',
+    'Hallo! {Oggi} punto su {v}, {h} e {b}. Grazie!',
+    'Morgen! Per il Tippspiel di {oggi}: {v}, {h} e {b}. Danke schön!',
+    'Buongiorno! Mi segni {v}, {h} e {b}, per favore? Danke!',
+    'Hoi, {oggi} vado di {v}, {h} e {b}. Grazie mille!',
+    'Ciao ciao! Per {oggi} scommetto su {v}, {h} e {b}. Grazie!',
+    'Guten Morgen! {Oggi} secondo me dal Wies c\'è {v}, {h} e {b}. Grazie!',
+    'Buondì! Il mio tipp: {v}, {h} e {b}. Danke vielmals!',
+    'Servus, mettimi pure {v}, {h} e {b}. Graziee',
+    'Hey! {Oggi} tippo {v}, {h} e {b}. Grazie, ciao!',
+    'Ciao! Per pranzo {oggi} dico {v}, {h} e {b}. Danke!',
+    'Hallo! Se puoi segnami {v}, {h} e {b}. Grazie mille!',
+    'Buongiorno! Il mio pronostico per {oggi}: {v}, {h} e {b}. Danke!',
+    'Morgen! Nel Tippspiel per me {v}, {h} e {b}. Grazie!!',
+    'Hoi! {Oggi} ci provo con {v}, {h} e {b}. Danke!'
+  ];
+  var MSG_WD = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
+  var MSG_N = 3;
+  /** Pure: n messages (default MSG_N) for the dishes {v, h, b} of the game day `target`. The order of
+   *  MSG_PHRASES is shuffled with the date as seed – different every day, the same all day long; page
+   *  0, 1, … walks on through the whole list ("other messages"). today: for oggi / domani / weekday. */
+  function tipMessages(dishes, target, today, page, n) {
+    var L = MSG_PHRASES.length;
+    n = Math.max(1, Math.min(n || MSG_N, L));
+    var seed = 2166136261; // FNV-1a of the date, then mulberry32
+    String(target).split('').forEach(function (ch) { seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0; });
+    var rnd = function () {
+      seed = (seed + 0x6D2B79F5) >>> 0;
+      var x = Math.imul(seed ^ (seed >>> 15), seed | 1);
+      x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+    var order = MSG_PHRASES.map(function (_, i) { return i; });
+    for (var i = L - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1)), tmp = order[i];
+      order[i] = order[j]; order[j] = tmp;
+    }
+    var day = !isISO(target) || target === today ? 'oggi'
+      : (isISO(today) && target === addDays(today, 1) ? 'domani' : MSG_WD[weekdayOf(target)]);
+    var fill = function (tpl) {
+      return tpl.replace(/\{(v|h|b|oggi|Oggi)\}/g, function (m, k) {
+        if (k === 'oggi') return day;
+        if (k === 'Oggi') return day.charAt(0).toUpperCase() + day.slice(1);
+        return String((dishes || {})[k] || '–');
+      });
+    };
+    var start = ((Math.floor(page) || 0) * n) % L;
+    var out = [];
+    for (var k = 0; k < n; k++) out.push(fill(MSG_PHRASES[order[(start + k) % L]]));
+    return out;
   }
+  /** Messages to copy (tap = copy) + "other messages"; n = how many at a time. */
+  function msgPicker(dishes, target, today, n) {
+    var page = 0;
+    var list = h('div', { class: 'msg-list' });
+    var render = function () {
+      list.textContent = '';
+      tipMessages(dishes, target, today, page, n).forEach(function (text) {
+        var btn = h('button', {
+          type: 'button', class: 'msg-opt', title: t('msg.copy'),
+          onclick: function () {
+            copyText(text).then(function (ok) {
+              if (!ok) { toast(t('today.copyFail'), 'danger'); return; }
+              Array.prototype.forEach.call(list.querySelectorAll('.msg-opt.done'), function (b) { b.classList.remove('done'); });
+              btn.classList.add('done');
+              toast(t('today.copied'), 'ok');
+              setTimeout(function () { btn.classList.remove('done'); }, 2200);
+            });
+          }
+        }, h('span', { class: 'msg-txt', lang: 'it' }, text), icon('copy', 'ic-copy'), icon('ok', 'ic-ok'));
+        list.appendChild(btn);
+      });
+    };
+    render();
+    return h('div', { class: 'msg' },
+      h('div', { class: 'msg-head' },
+        h('span', { class: 'msg-title' }, t('msg.title')),
+        h('button', { type: 'button', class: 'link-btn', onclick: function () { page++; render(); } }, t('msg.more'))),
+      list);
+  }
+  function dishesOf(rec) { return { v: (rec.vorspeise || {}).dish, h: (rec.hauptspeise || {}).dish, b: (rec.beilage || {}).dish }; }
   function goPrefill(date, rec) {
     session.set('prefill', JSON.stringify({ date: date, v: rec.v, h: rec.h, b: rec.b }));
     location.hash = '#/eingabe';
@@ -1133,8 +1204,7 @@
     return {
       todayR: todayR, hasTarget: hasTarget, target: target, isToday: target === todayR, deadlineHM: deadlineHM,
       dl: hasTarget && isNum(dlJson) ? dlJson : deadlineFor(target, deadlineHM),
-      rec: rec, hasRec: !!rec.vorspeise, issues: issues, hist: hist, max: max, clientBlock: clientBlock,
-      copy: rec.vorspeise ? (rec.copy_text || CATS.map(function (c) { return (rec[c] || {}).dish || '–'; }).join(' / ')) : ''
+      rec: rec, hasRec: !!rec.vorspeise, issues: issues, hist: hist, max: max, clientBlock: clientBlock
     };
   }
   /** Countdown to the deadline S.dl: value + label nodes; start(host) ticks every second while the view
@@ -1396,7 +1466,6 @@
             h('div', { class: 'rec-p', title: t('today.prob') }, h('span', { class: 'big-num' }, fmtPct(r.p)), h('span', { class: 'muted tiny' }, t('today.prob'))),
             h('div', { class: 'rec-dish', lang: 'de' }, r.dish || '–'));
         });
-        var copy = S.copy;
         recCard = h('section', { class: 'card rec' },
           h('div', { class: 'rec-head' }, h('h2', { class: 'card-title' }, t('today.rec')),
             chip(tOr('strategy.' + (rec.strategy || 'week_planner'), rec.strategy), 'accent')),
@@ -1407,11 +1476,10 @@
             h('div', null, h('span', { class: 'k' }, t('today.model')), h('span', { class: 'v sm' }, modelName(d.model)))),
           rec.valid === false ? notice('warn', t('today.invalid')) : null,
           issues.length ? notice('danger', t('today.recBlocked'), h('ul', { class: 'plain' }, issues.map(function (x) { return h('li', null, x); }))) : null,
+          msgPicker(dishesOf(rec), target, S.todayR, MSG_N),
           h('div', { class: 'btn-row' },
-            copyButton(copy, t('today.copy'), 'primary big'),
-            h('button', { type: 'button', class: 'btn big', onclick: function () { goPrefill(target, { v: (rec.vorspeise || {}).dish, h: (rec.hauptspeise || {}).dish, b: (rec.beilage || {}).dish }); } },
-              icon('edit'), t('today.enter'))),
-          h('p', { class: 'muted tiny copy-preview' }, copy));
+            h('button', { type: 'button', class: 'btn big', onclick: function () { goPrefill(target, dishesOf(rec)); } },
+              icon('edit'), t('today.enter'))));
         out.appendChild(recCard);
       } else {
         out.appendChild(emptyState(t('today.norec.title'), t('today.norec.text')));
@@ -1490,13 +1558,13 @@
       var g = d.greedy;
       var same = g && CATS.every(function (c) { return fold((g[c] || {}).dish) === fold((rec[c] || {}).dish); });
       if (g && g.vorspeise && !same) {
-        var gcopy = g.copy_text || CATS.map(function (c) { return (g[c] || {}).dish; }).join(' / ');
         out.appendChild(card(t('today.greedy'), [
           h('p', { class: 'muted small' }, t('today.greedySub')),
           h('div', { class: 'mini-tip' }, CATS.map(function (c) {
             return h('div', { class: 'mini-row' }, catBadge(c), h('span', { class: 'mini-dish' }, (g[c] || {}).dish || '–'), h('span', { class: 'muted small' }, fmtPct((g[c] || {}).p)));
           })),
-          h('div', { class: 'row-between' }, h('span', { class: 'small' }, t('today.ev') + ': ', h('strong', null, fmtNum(g.ev, 2))), copyButton(gcopy, t('today.copyShort'), 'small'))
+          h('p', { class: 'small' }, t('today.ev') + ': ', h('strong', null, fmtNum(g.ev, 2))),
+          msgPicker(dishesOf(g), target, S.todayR, 1)
         ]));
       }
 
@@ -2840,7 +2908,7 @@
     tipHits: tipHits, canonPlayer: canonPlayer,
     upsertCsvMany: upsertCsvMany, commitRows: commitRows, parseTipLine: parseTipLine, parsePoints: parsePoints,
     coDateCheck: coDateCheck, scoreHits: scoreHits, pickTipDay: pickTipDay, ghDispatch: ghDispatch, missingMenus: missingMenus,
-    recentBridges: recentBridges, bridgeText: bridgeText
+    recentBridges: recentBridges, bridgeText: bridgeText, tipMessages: tipMessages
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

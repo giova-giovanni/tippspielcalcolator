@@ -155,3 +155,36 @@ test('recentBridges / bridgeText: bridge days of the last week before the tip, w
   // nothing assumed: says so, with the threshold
   assert.match(TSP.bridgeText(rows[3]), /≥ 50\s?%/);
 });
+
+test('tipMessages: 3 different messages a day, stable all day, other messages, oggi/domani/weekday', () => {
+  const TSP = loadApp();
+  const dishes = { v: 'Minestrone', h: 'Gulasch', b: 'Pommes $&' };
+  const msgs = (date, today, page, n) => Array.from(TSP.tipMessages(dishes, date, today, page, n));
+  const day = msgs(WED, WED, 0);
+  assert.equal(day.length, 3);
+  assert.equal(new Set(day).size, 3);
+  for (const m of day) {
+    // every dish in order, the replacement taken literally, no placeholder left
+    assert.match(m, /Minestrone.*Gulasch.*Pommes \$&/);
+    assert.doesNotMatch(m, /[{}]/);
+    assert.doesNotMatch(m, /domani|lunedì|mercoledì/i);
+  }
+  assert.deepEqual(msgs(WED, WED, 0), day, 'the same all day long');
+  // all pages together: the whole list once, without repeats, then it starts again
+  const all = msgs(WED, WED, 0, 999);
+  assert.ok(all.length >= 15, 'enough messages to choose from');
+  assert.equal(new Set(all).size, all.length);
+  const walk = [];
+  for (let p = 0; p * 3 < all.length; p++) walk.push(...msgs(WED, WED, p));
+  assert.deepEqual(walk.slice(0, all.length).sort(), all.slice().sort());
+  assert.deepEqual(msgs(WED, WED, 1), all.slice(3, 6));
+  // other days: another order
+  const order = (d) => msgs(d, d, 0, 999).map((m) => m.replace(/\b(?:o|O)ggi\b/g, '')).join('|');
+  assert.notEqual(order(WED), order(THU));
+  // tip for tomorrow / for Monday: no "oggi"
+  for (const m of msgs(THU, WED, 0, 999)) assert.doesNotMatch(m, /\boggi\b/i);
+  assert.ok(msgs(THU, WED, 0, 999).some((m) => /\b[Dd]omani\b/.test(m)));
+  assert.ok(msgs(MON, '2030-01-11', 0, 999).some((m) => /\b[Ll]unedì(?=[ :,])/.test(m)));
+  // missing dish: a dash, never "undefined"
+  assert.match(TSP.tipMessages({ v: 'A', h: 'B' }, WED, WED, 0, 1)[0], /A, B e –/);
+});

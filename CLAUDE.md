@@ -25,7 +25,10 @@ tolto nel dicembre 2026 su richiesta – non reintrodurlo.
     scheda Eingabe: `commitRows()` scrive più righe CSV con un solo commit (giocate dei colleghi,
     solo dopo le 12:00 del giorno – regola 6); funzioni pure testate in `tests/js/eingabe.test.js`;
     tipp del giorno: `pickTipDay()` sceglie per data tra `today.json` e `today_alt.json` (tipp di oggi
-    fino alle 17:00, poi il prossimo; switch manuale), testato in `tests/js/tipp.test.js`; inserimenti
+    fino alle 17:00, poi il prossimo; switch manuale), testato in `tests/js/tipp.test.js`; messaggi da
+    copiare: `tipMessages()` / `msgPicker()` (`MSG_PHRASES` in stile misto IT/DE, uguali nelle due lingue
+    come i piatti; 3 al giorno in ordine scelto dalla data, «Altre frasi» scorre la lista, `{oggi}` →
+    oggi/domani/giorno della settimana), testato in `tests/js/tipp.test.js`; inserimenti
     non elaborati dopo 15 min → avviso + `ghDispatch()` (riavvia `on-data`);
   - `i18n.js`: testi DE/IT; `style.css`: variabili chiaro/scuro.
 - `.github/workflows/`: `daily.yml` e `on-data.yml` (pipeline + commit del bot su `main`; checkout
