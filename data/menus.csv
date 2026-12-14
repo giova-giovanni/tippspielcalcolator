@@ -495,7 +495,7 @@ date,year,weekday,status,vorspeise,hauptspeise,beilage,vorspeise_norm,hauptspeis
 2026-12-09,2026,Mi,served,Nudel mit Ragu,Wienerschnitzel,Kartoffelsalat,Nudel mit Ragu,Wienerschnitzel,Kartoffelsalat,xlsx
 2026-12-10,2026,Do,served,Arrabbiata,Truthahnbraten,Püree,Arrabbiata,Truthahnbraten,Püree,xlsx
 2026-12-11,2026,Fr,served,Gnocchi mit Käsesoße,Hühnerhaxlen,Pommes,Gnocchi mit Käsesoße,Hühnerhaxlen,Pommes,xlsx
-2026-12-14,2026,Mo,pending,,,,,,,xlsx
+2026-12-14,2026,Mo,served,Nudel Mammarosa,Champignonschnitzel,Reis,,,,form
 2026-12-15,2026,Di,pending,,,,,,,xlsx
 2026-12-16,2026,Mi,pending,,,,,,,xlsx
 2026-12-17,2026,Do,pending,,,,,,,xlsx
