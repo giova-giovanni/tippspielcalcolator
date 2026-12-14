@@ -141,6 +141,9 @@
     'db.title': 'Datenbank', 'db.sub': 'Alle {n} Tage. Antippen zeigt die Tipps des Tages.', 'db.search': 'Suchen (Gericht, Datum …)',
     'db.count': '{n} von {total} Tagen', 'db.more': '{n} weitere anzeigen', 'db.none': 'Nichts gefunden.', 'db.lent': 'Fastenzeit',
     'db.tips': '{n} Tipps', 'db.noTips': 'Keine Tipps für diesen Tag.',
+    'bridge.chip': 'Brückentag',
+    'bridge.assumed': 'Brückentag {date}: Firma zu, Kantine offen – kein Tippspiel. Das Modell zählt den Tag mit und nimmt als serviert an: {dishes}.',
+    'bridge.none': 'Brückentag {date}: Firma zu, Kantine offen – kein Tippspiel. Das Modell zählt den Tag mit; kein Gericht war wahrscheinlich genug (≥ {p}), um es als serviert anzunehmen.',
 
     'in.title': 'Eingabe', 'in.sub': 'Menü und Tipps direkt ins Repository schreiben (data/menus.csv, data/tips.csv).',
     'set.title': 'Einstellungen', 'set.owner': 'Owner', 'set.repo': 'Repository', 'set.branch': 'Branch',
@@ -343,6 +346,9 @@
     'db.title': 'Database', 'db.sub': 'Tutti i {n} giorni. Tocca per vedere i tipp del giorno.', 'db.search': 'Cerca (piatto, data …)',
     'db.count': '{n} di {total} giorni', 'db.more': 'mostra altri {n}', 'db.none': 'Nessun risultato.', 'db.lent': 'Quaresima',
     'db.tips': '{n} tipp', 'db.noTips': 'Nessun tipp per questo giorno.',
+    'bridge.chip': 'ponte',
+    'bridge.assumed': 'Ponte {date}: azienda chiusa, mensa aperta – niente Tippspiel. Il modello conta il giorno e assume come servito: {dishes}.',
+    'bridge.none': 'Ponte {date}: azienda chiusa, mensa aperta – niente Tippspiel. Il modello conta il giorno; nessun piatto era abbastanza probabile (≥ {p}) da assumerlo come servito.',
 
     'in.title': 'Inserisci', 'in.sub': 'Scrivi menù e tipp direttamente nel repository (data/menus.csv, data/tips.csv).',
     'set.title': 'Impostazioni', 'set.owner': 'Owner', 'set.repo': 'Repository', 'set.branch': 'Branch',

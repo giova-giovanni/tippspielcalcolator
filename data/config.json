@@ -10,6 +10,9 @@
   "_public_holidays_free_doc": "Feiertage (1.1., 6.1., Ostermontag, 25.4., 1.5., Pfingstmontag, 2.6., 15.8., 1.11., 8.12., 25./26.12.) ohne Zeile in menus.csv = frei.",
   "breaks": [],
   "_breaks_doc": "Weitere Pausen ohne Mittagessen, die noch nicht im Excel stehen, z. B. [{\"from\": \"2027-08-09\", \"to\": \"2027-08-20\"}] (inklusive). Eine Zeile in menus.csv zählt immer.",
+  "bridge_days": ["2026-12-07"],
+  "bridge_min_p": 0.5,
+  "_bridge_days_doc": "Brückentage: Firma zu (kein Tippspiel), Kantine aber offen – Menü unbekannt. Nur Tage mit Zeile 'Frei' oder ohne Zeile. Das Modell zählt den Tag als Küchentag (die Rotation läuft weiter) und nimmt jedes Gericht mit Wahrscheinlichkeit >= bridge_min_p als serviert an (7.12.2026: Reis, p 0.54). Auch Bereiche: {\"from\": \"…\", \"to\": \"…\"}.",
 
   "scoring": {
     "vorspeise": 1.0,
