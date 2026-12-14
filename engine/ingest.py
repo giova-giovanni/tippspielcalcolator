@@ -202,7 +202,11 @@ def merge(existing_menus: list[dict], existing_tips: list[dict], x_menus: list[d
         key = m["date"].isoformat()
         new = menu_row(m["date"], m["status"], m["raw"], "xlsx")
         old = menus.get(key)
-        if old and m["status"] == "pending" and old.get("status") not in ("", "pending", None):
+        # an empty workbook row never erases a menu (or a "Frei") entered on the website – but a "Frei"
+        # that came from the workbook itself and is gone there now is open again (21.–23.12.2026:
+        # "Frei" removed from the sheet, the company works until the 23rd)
+        if (old and m["status"] == "pending" and old.get("status") not in ("", "pending", None)
+                and not (old.get("status") == "free" and old.get("source") == "xlsx")):
             continue
         menus[key] = new
     tips = {(r["date"], pkey(r["player"])): r for r in existing_tips}
