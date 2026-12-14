@@ -194,6 +194,24 @@ def test_merge_pending_overrides_pending():
     assert menus[0]["status"] == "served" and menus[0]["vorspeise"] == "Lasagne"
 
 
+def test_merge_frei_removed_from_workbook_is_open_again():
+    """December 2026: the sheet had 21.–23.12. as "Frei", then the company decided to work until the
+    23rd and the cells were emptied. The empty rows must reopen the days (they used to stay "Frei"),
+    while an empty row still never erases what was entered on the website."""
+    frei = ("Frei", "Frei", "Frei")
+    existing = [_csv_menu("2026-12-21", "free", *frei, source="xlsx"),
+                _csv_menu("2026-12-22", "free", *frei, source="form"),          # "Frei" entered on the site
+                _csv_menu("2026-12-23", "served", "Lasagne", "Leberkas", "Reis", source="xlsx"),
+                _csv_menu("2026-12-18", "served", "Hirten", "Gulasch", "Spatzlen", source="form")]
+    x_menus = [{"date": D(2026, 12, d), "status": "pending", "raw": ["", "", ""]} for d in (18, 21, 22, 23)]
+    menus, _ = merge(existing, [], x_menus, [])
+    by = {m["date"]: m for m in menus}
+    assert by["2026-12-21"]["status"] == "pending" and by["2026-12-21"]["vorspeise"] == ""
+    assert by["2026-12-22"]["status"] == "free"
+    assert by["2026-12-23"]["status"] == "served" and by["2026-12-23"]["vorspeise"] == "Lasagne"
+    assert by["2026-12-18"]["status"] == "served" and by["2026-12-18"]["source"] == "form"
+
+
 # --------------------------------------------------- hand-edited CSV (tmp copy)
 def test_refresh_csvs_on_hand_edited_copy(data_copy):
     """Raw columns edited by hand (no status, no *_norm) are completed by refresh_csvs."""

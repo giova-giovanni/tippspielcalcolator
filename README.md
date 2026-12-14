@@ -211,6 +211,7 @@ token → *Delete* (subito invalido ovunque). Su dispositivi altrui cancellarlo 
 | R9.8 – solo piatti finiti | componenti come `(und Blaukraut)` vengono tolti (`strip_patterns` in `aliases.json`) |
 | R10 – fine stagione | ultimo giorno lavorativo dell'anno, al più tardi il 23.12 (`season_end_mmdd`) |
 | Inizio stagione, pausa invernale, festivi | la stagione inizia il primo lunedì dall'8 gennaio (`season_start_mmdd`: 13.01.2025, 12.01.2026, 11.01.2027); prima di allora, i festivi (`public_holidays_free`) e le pause in `breaks` sono liberi **se in `menus.csv` non c'è una riga** (una riga vince sempre): niente tipp, niente «menù mancante» – vedi [Pausa invernale e stagione 2027](#pausa-invernale-e-stagione-2027) |
+| Ponti (azienda chiusa, mensa aperta) | `config.json → bridge_days`: niente gioco, ma per il modello è un giorno di cucina e i piatti molto probabili contano come serviti – vedi [Ponti](#ponti-azienda-chiusa-mensa-aperta) |
 | R16 – Lachsforelle = Forelle | alias in `aliases.json` |
 
 Numerazione del *Regelwerk* dall'Excel di novembre 2026 (la vecchia regola 10 vuota è sparita: fine
@@ -295,7 +296,8 @@ gennaio.
 - **Excel al 01.12** (`data/raw/`): classifica ufficiale Andreas 59, Johannes 57, **Johannes Paul III 56,5
   (−2,5)**, Lorenz 55, Noah 52,5; il ricalcolo del motore dà gli stessi totali. Unica correzione rispetto
   ai dati del sito: il 03.07 il mio terzo «Reis» della settimana (regola 4) non vale più (0,5 → 0).
-  Il 07–08.12 e il 21–23.12 sono liberi → restano 11 giorni di gioco, l'ultimo il 18.12.
+  Il 07–08.12 e il 21–23.12 sono liberi → restano 11 giorni di gioco, l'ultimo il 18.12 (superato: dal
+  14.12 si lavora fino al 23.12 compreso, vedi sotto).
 - **Consigli pubblicati**: dal 17.11 (menù inseriti ogni giorno) sono identici al ricalcolo con i dati
   completi e hanno fatto 8 punti in 11 giorni. Dal 10.10 al 16.11, senza i menù nel repository, gli
   stessi consigli avevano fatto 8,5 punti in 26 giorni contro i 12,5 del backtest: **inserire il menù
@@ -303,13 +305,14 @@ gennaio.
 
 ## Pausa invernale e stagione 2027
 
-L'ultimo giorno di gioco del 2026 è venerdì 18.12 (21–23.12 `Frei`); la mensa riapre lunedì 11.01.2027
+L'ultimo giorno di gioco del 2026 è mercoledì 23.12 (si lavora fino al 23 compreso: nell'Excel del 14.12
+i 21–23.12 non sono più `Frei`); la mensa riapre lunedì 11.01.2027
 (primo lunedì dall'8 gennaio, `season_start_mmdd`). I giorni senza pranzo non sono giorni di gioco:
 nessun tipp, nessun avviso di menù mancante, nessun errore per «troppi dati mancanti».
 
 | Quando | Cosa mostra il sito |
 |---|---|
-| 18.12 dalle 12:00 – 31.12 | *stagione finita* + data prevista della prossima stagione |
+| 23.12 dalle 12:00 – 31.12 | *stagione finita* + data prevista della prossima stagione |
 | 01.01 – 10.01 | tipp per lunedì 11.01 con l'avviso *pausa invernale*; la scheda Woche mostra la settimana dell'11.01 |
 | dall'11.01 | tutto normale |
 
@@ -328,6 +331,54 @@ nessun tipp, nessun avviso di menù mancante, nessun errore per «troppi dati ma
   la ritaratura con il 2026 era peggiore (vedi [Esperimenti scartati](#esperimenti-scartati)). La
   statistica dei piatti *nuovi / spariti* usa sempre l'anno in corso; la lista dei piatti spariti compare
   solo dopo 40 giorni giocati nell'anno.
+- Se nell'Excel si **toglie** un `Frei` (come per i 21–23.12), la riga vuota riapre il giorno. Un `Frei` o
+  un menù inseriti dal sito restano invece anche se l'Excel ha ancora la riga vuota.
+
+## Ponti: azienda chiusa, mensa aperta
+
+Lunedì 07.12.2026 (ponte prima del festivo dell'8) l'azienda era chiusa, la mensa no. Nel foglio c'era
+`Frei`, quindi per il modello quel giorno non esisteva: il Reis, servito il 62 % dei lunedì 2026, sembrava
+«in ritardo» e il sito ha consigliato Nudel mit Käsesoße / Chilli con carne / Reis mercoledì 09 e venerdì 11
+(p del Reis 0,25 e 0,33; giovedì il Reis era escluso dalla regola 4). Da mercoledì a venerdì il Reis non è
+uscito (Kartoffelsalat, Püree, Pommes): probabilmente era già uscito lunedì.
+
+Ora i ponti si dichiarano in `data/config.json`:
+
+```json
+"bridge_days": ["2026-12-07"],
+"bridge_min_p": 0.5
+```
+
+(anche intervalli `{"from": "…", "to": "…"}`). Valgono solo per giorni con riga `Frei` o senza riga
+(una riga con menù, o ancora aperta, vince). Per il **gioco** il ponte resta un giorno libero: niente
+tipp, niente menù mancante, libero per la regola 4. Per il **modello** è un giorno di cucina: la rotazione
+va avanti di un giorno e ogni piatto con probabilità ≥ `bridge_min_p` per quel giorno conta come servito
+(07.12: Beilage Reis, p 0,54; Vorspeise e Hauptspeise restano ignote, p 0,24 e 0,20). Le probabilità
+vengono dalla parte euristica del modello (stessi parametri, veloce), solo con i menù precedenti al ponte.
+Il sito lo dice nella scheda Tipp (nei 7 giorni dopo il ponte) e nella Datenbank (chip *Brückentag*).
+Punti, classifica, giorni valutati dal backtest e simulazione contano solo i giorni veri; i piatti assunti
+entrano nella storia del modello (consiglio e backtest) e, come un menù in più, nelle statistiche dei
+piatti (1 Reis su ~480 menù). Il CSV non cambia.
+
+Con il ponte il Reis scende a p 0,07 / 0,09 / 0,13 per mer–ven (prima 0,25 / 0,28 / 0,33). Quella
+settimana non avrebbe dato punti comunque (menù poco prevedibili). Prova sui dati veri: ogni lunedì e
+venerdì servito del 2025–2026 trattato come un finto ponte (menù nascosto), misurando i 3 giorni seguenti
+(punti del piatto più probabile per categoria, senza bonus né regola 4; euristica):
+
+| Il finto ponte è… | punti/giorno 2026 (249) | 2025 (258) | 2025–2026 (507) | log-loss Beilage |
+|---|---|---|---|---|
+| `Frei` (prima) | 0,299 | 0,324 | 0,312 | 2,433 |
+| giorno di cucina | 0,323 | 0,304 | 0,314 | 2,418 |
+| + piatti con p ≥ 0,5 assunti | 0,325 | 0,304 | 0,315 | 2,411 |
+
+In punti l'effetto è nel rumore (aiuta nel 2026, non nel 2025); migliora invece la stima delle
+probabilità del contorno (log-loss più bassa) e sparisce il caso di dicembre, cioè un piatto che sembra
+«in ritardo» mentre quasi certamente è già uscito. Soglie più basse cambiano poco (0,35–0,45: ±0,003 punti
+al giorno; con 0,3 si assumono anche Vorspeise sbagliate): resta 0,5, cioè «più probabile che no».
+
+Da fare per un nuovo ponte: segnare il giorno `Frei` (Excel o sito) **e** aggiungerlo a `bridge_days`. Se
+la mensa era chiusa anche lei (es. ferie), basta `Frei`. Il ponte del 01.06.2026 non è dichiarato: non
+sappiamo se la mensa fosse aperta.
 
 ## Rimonta
 
@@ -427,6 +478,7 @@ python -m http.server -d docs 8000               # anteprima del sito su http://
 | `season_end_mmdd` | fine stagione (`12-23`) |
 | `public_holidays_free` | `true` = i festivi senza riga in `menus.csv` sono liberi |
 | `breaks` | altre pause senza pranzo non ancora nel foglio, es. `[{"from": "2027-08-09", "to": "2027-08-20"}]` (estremi inclusi) |
+| `bridge_days`, `bridge_min_p` | ponti: azienda chiusa (niente gioco) ma mensa aperta, es. `["2026-12-07"]`; il modello conta il giorno e assume come serviti i piatti con p ≥ `bridge_min_p` (0,5) – vedi [Ponti](#ponti-azienda-chiusa-mensa-aperta) |
 | `scoring` | punti per categoria, `full_menu_total`, `alt_options_count` (true = conta ogni opzione annunciata) |
 | `r4.max_per_week`, `r4.consecutive_mode` | regola 4 (vedi sopra) |
 

@@ -8,7 +8,7 @@ import zoneinfo
 from collections import Counter
 
 from . import CATEGORIES
-from .data import Dataset
+from .data import BRIDGE, Dataset
 from .dates import is_lent
 from .output import read_site_json, write_site_json
 from .recommend import deadline_passed
@@ -105,7 +105,8 @@ def _repo_info(cfg) -> dict:
 
 def run(ds: Dataset, today: dt.date, now: dt.datetime | None = None) -> None:
     cfg = ds.config
-    last = max((m.date for m in ds.served), default=None)
+    served = [m for m in ds.served if m.source != BRIDGE]   # real menus (not the dishes assumed on bridge days)
+    last = max((m.date for m in served), default=None)
     start, end = ds.season(today.year)
     write_site_json("meta", {
         "generated_at": (now or dt.datetime.now(dt.timezone.utc)).isoformat(timespec="seconds"),
@@ -113,9 +114,9 @@ def run(ds: Dataset, today: dt.date, now: dt.datetime | None = None) -> None:
         "me": ds.me,
         "players": ds.players,
         "last_menu_date": last.isoformat() if last else None,
-        "n_menus": len(ds.served),
+        "n_menus": len(served),
         "n_tips": len(ds.tips),
-        "years": sorted({m.date.year for m in ds.served}),
+        "years": sorted({m.date.year for m in served}),
         "timezone": cfg.get("timezone", "Europe/Rome"),
         "deadline": cfg.get("deadline", "12:00"),
         "r4": cfg.get("r4", {}),
@@ -140,8 +141,13 @@ def run(ds: Dataset, today: dt.date, now: dt.datetime | None = None) -> None:
             "h_norm": " / ".join(m.options.get("hauptspeise", [])),
             "b_norm": " / ".join(m.options.get("beilage", [])),
         })
-    # free days ahead: rows "Frei" + winter break, holidays and configured breaks without a row
-    free_future = sorted(d.isoformat() for d in ds.free_days if d >= today)
+        b = ds.bridge.get(m.date)
+        if b is not None:   # bridge day: no game, the canteen cooked – what the model takes as served
+            rows[-1]["bridge"] = {"min_p": b["min_p"],
+                                  "dishes": [{"cat": c, "dish": dish, "p": p, "assumed": p >= b["min_p"]}
+                                             for c, (dish, p) in b["top"].items()]}
+    # free days ahead: rows "Frei" + winter break, holidays, configured breaks and bridge days
+    free_future = sorted(d.isoformat() for d in ds.free_days | ds.bridge_days if d >= today)
     # game days of the last weeks without any row (e.g. a new year before its sheet is uploaded):
     # the site warns about them like about "pending" rows (missingMenus in app.js)
     lo = today - dt.timedelta(days=35)
@@ -169,7 +175,7 @@ def run(ds: Dataset, today: dt.date, now: dt.datetime | None = None) -> None:
     dishes = {}
     for cat in CATEGORIES:
         c = Counter()
-        for m in ds.served:
+        for m in served:
             for o in m.options.get(cat, []):
                 c[o] += 1
         for t in ds.tips:

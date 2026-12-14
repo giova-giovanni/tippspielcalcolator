@@ -1222,6 +1222,26 @@
     });
     return out.sort();
   }
+  /**
+   * Bridge days (data/config.json → bridge_days; menus.json rows with "bridge") of the `days` calendar
+   * days before `target` (pure): the company was closed, the canteen cooked. The model counts the day
+   * and takes the very likely dishes as served (7.12.2026: Reis) – said next to the tip, since it
+   * explains why a dish "due" by the sheet is not recommended.
+   */
+  function recentBridges(rows, target, days) {
+    var lo = addDays(target, -days);
+    return (rows || []).filter(function (r) { return r && r.bridge && isISO(r.date) && r.date >= lo && r.date < target; });
+  }
+  /** "Beilage: Reis (54 %)" – the dishes the model assumed on a bridge day; '' if none */
+  function bridgeAssumed(b) {
+    return ((b && b.dishes) || []).filter(function (x) { return x && x.assumed && x.dish; })
+      .map(function (x) { return catName(x.cat) + ': ' + x.dish + ' (' + fmtPct(x.p) + ')'; }).join(', ');
+  }
+  function bridgeText(r) {
+    var as = bridgeAssumed(r.bridge);
+    return as ? t('bridge.assumed', { date: fmtDM(r.date), dishes: as })
+      : t('bridge.none', { date: fmtDM(r.date), p: fmtPct((r.bridge && r.bridge.min_p) || 0.5) });
+  }
   function tipLabel(TD, w) {
     var x = TD[w];
     if (w === 'today') return t('tipd.today');
@@ -1339,6 +1359,7 @@
         notes.appendChild(notice(miss.length >= 3 ? 'danger' : 'warn', t('stale.menus', { n: miss.length, dates: miss.map(fmtDM).join(', ') }),
           h('a', { href: '#/eingabe' }, t('stale.menusLink'))));
       }
+      recentBridges(ctx.menus && ctx.menus.rows, target, 7).forEach(function (r) { notes.appendChild(notice('info', bridgeText(r))); });
       var pb = pendingBanner(ctx);
       if (pb) notes.appendChild(pb);
       if (notes.childNodes.length) out.appendChild(notes);
@@ -2244,8 +2265,10 @@
           var summary = h('summary', { class: 'db-row' },
             h('span', { class: 'db-date' }, h('strong', null, wdShort(r.weekday) + ' '), fmtDMY(r.date), r.lent ? chip(t('db.lent'), 'muted-chip tiny-chip') : null),
             cell('vorspeise'), cell('hauptspeise'), cell('beilage'),
-            h('span', { class: 'db-status' }, chip(statusName(r.status), 'st-' + r.status), tl.length ? h('span', { class: 'muted tiny' }, ' ' + t('db.tips', { n: tl.length })) : null));
+            h('span', { class: 'db-status' }, chip(statusName(r.status), 'st-' + r.status), r.bridge ? chip(t('bridge.chip'), 'muted-chip tiny-chip') : null,
+              tl.length ? h('span', { class: 'muted tiny' }, ' ' + t('db.tips', { n: tl.length })) : null));
           var det = h('details', { class: 'db-item' + (r.status !== 'served' ? ' dim' : '') }, summary);
+          if (r.bridge) det.appendChild(h('p', { class: 'muted small db-tips' }, bridgeText(r)));
           if (tl.length) {
             det.appendChild(h('div', { class: 'db-tips' }, table([{ label: t('col.player') }, { label: t('col.tip') }, { label: t('col.points'), num: true }],
               tl.map(function (x) { return [x.player, [x.v, x.h, x.b].map(function (s) { return s || '–'; }).join(' / '), fmtPts(x.points)]; }), { cls: 'compact' })));
@@ -2816,7 +2839,8 @@
     deadlineFor: deadlineFor, commitRow: commitRow, fold: fold, isoWeek: isoWeek, decryptEnvelope: decryptEnvelope,
     tipHits: tipHits, canonPlayer: canonPlayer,
     upsertCsvMany: upsertCsvMany, commitRows: commitRows, parseTipLine: parseTipLine, parsePoints: parsePoints,
-    coDateCheck: coDateCheck, scoreHits: scoreHits, pickTipDay: pickTipDay, ghDispatch: ghDispatch, missingMenus: missingMenus
+    coDateCheck: coDateCheck, scoreHits: scoreHits, pickTipDay: pickTipDay, ghDispatch: ghDispatch, missingMenus: missingMenus,
+    recentBridges: recentBridges, bridgeText: bridgeText
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

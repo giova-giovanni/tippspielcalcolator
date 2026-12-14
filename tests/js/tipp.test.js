@@ -130,3 +130,28 @@ test('missingMenus: only menus that are really missing, never the age of the dat
   const srv = ['2030-01-08', '2029-12-01', 'x', WED];
   assert.deepEqual(miss(srv, pending, THU, rome(THU, 9), statusOf, deadlineOf, null), [WED]);
 });
+
+test('recentBridges / bridgeText: bridge days of the last week before the tip, with the assumed dishes', () => {
+  const TSP = loadApp();
+  const bridge = (date, dishes, minP) => ({ date, status: 'free', bridge: { min_p: minP || 0.5, dishes } });
+  const rows = [
+    { date: '2030-01-04', status: 'served' },
+    bridge('2030-01-07', [{ cat: 'vorspeise', dish: 'Arrabbiata', p: 0.24, assumed: false },
+      { cat: 'beilage', dish: 'Reis', p: 0.54, assumed: true }]),
+    { date: '2030-01-08', status: 'free' },
+    bridge('2029-12-27', [{ cat: 'beilage', dish: 'Reis', p: 0.3, assumed: false }])
+  ];
+  const dates = (a) => Array.from(a, (r) => r.date);
+  // Wednesday after the bridge Monday: shown; the old one (13 days before) and the target itself are not
+  assert.deepEqual(dates(TSP.recentBridges(rows, WED, 7)), ['2030-01-07']);
+  assert.deepEqual(dates(TSP.recentBridges(rows, '2030-01-07', 7)), []);
+  assert.deepEqual(dates(TSP.recentBridges(rows, '2030-01-15', 7)), []);
+  assert.deepEqual(dates(TSP.recentBridges(null, WED, 7)), []);
+  // German by default: date, category, dish and probability; only the assumed dishes
+  const txt = TSP.bridgeText(rows[1]);
+  assert.match(txt, /^Brückentag 07\.01\./);
+  assert.match(txt, /Beilage: Reis \(54\s?%\)/);
+  assert.doesNotMatch(txt, /Arrabbiata/);
+  // nothing assumed: says so, with the threshold
+  assert.match(TSP.bridgeText(rows[3]), /≥ 50\s?%/);
+});

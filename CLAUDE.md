@@ -14,6 +14,10 @@ tolto nel dicembre 2026 su richiesta – non reintrodurlo.
   lunedì da `season_start_mmdd`, dopo `season_end_mmdd`), festivi e `breaks` sono liberi solo se manca la
   riga in `menus.csv` (una riga vince sempre), test in `tests/test_season.py`; per il sito
   `meta.season` e `menus.no_row_days` (giorni di gioco passati senza riga = menù mancanti).
+  Ponti (`config.json → bridge_days`, riga `Frei` o nessuna riga): niente gioco (`is_game_day`, `r4()`),
+  ma giorno di cucina per il modello (`workdays()`, fuori da `free_days`); i piatti con p ≥ `bridge_min_p`
+  entrano in `ds.served` con `source == "bridge"` (solo per il modello: `site.py` li esclude, mai nel
+  CSV); test in `tests/test_bridge.py`.
 - `docs/` (vanilla JS, niente framework/npm/build):
   - `app.js`: Tippspiel, router (`ROUTES` per il primo segmento dell'hash; `TABS` = barra a 5 tab
     Tipp · Woche · Rangliste · Eingabe · Mehr, con Statistik, Backtest, Daten in `#/mehr`),
