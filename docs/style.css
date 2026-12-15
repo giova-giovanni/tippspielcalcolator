@@ -431,7 +431,21 @@ details.settings[open] > summary::after { content: "▴"; }
 .rec-stats .k { font-size: 12px; color: var(--muted); }
 .rec-stats .v { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .rec-stats .v.sm { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
-.copy-preview { overflow-wrap: anywhere; }
+.msg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.msg-title { font-size: 14px; font-weight: 700; color: var(--text-2); }
+.msg-list { display: flex; flex-direction: column; gap: 8px; }
+.msg-opt {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 10px 12px;
+  text-align: left; font: inherit; font-size: 15px; line-height: 1.35; color: var(--text); cursor: pointer;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; touch-action: manipulation;
+}
+.msg-opt:hover { background: var(--surface-3); }
+.msg-txt { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.msg-opt .ic { flex: none; display: inline-flex; color: var(--accent); }
+.msg-opt .ic svg { width: 20px; height: 20px; }
+.msg-opt .ic-ok, .msg-opt.done .ic-copy { display: none; }
+.msg-opt.done { background: var(--ok-bg); border-color: transparent; }
+.msg-opt.done .ic-ok { display: inline-flex; color: var(--ok); }
 
 .fish-row { display: flex; gap: 12px; align-items: flex-start; }
 .fish-row .ic { color: var(--info); flex: none; }
