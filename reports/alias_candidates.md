@@ -21,7 +21,7 @@ Diese Paare erscheinen nicht unter den Fuzzy-Vorschlägen. „unklar“ = Entsch
 | A | B | n(A) | n(B) | Warum |
 |---|---|---|---|---|
 | Kartoffelstampf | Püree | 14 | 214 | Entscheidung Johannes Paul III: zwei verschiedene Gerichte (Stampf = grob, mit Stücken). |
-| Safranreis | Reis | 1 | 443 | eigene Beilage (zu Ossobuchi). |
+| Safranreis | Reis | 1 | 447 | eigene Beilage (zu Ossobuchi). |
 | Tomatenrisotto | Tomatenrisotto mit Mozzarella | 4 | 3 | unklar, bleibt getrennt. |
 | Röstinchen | Röstkartoffeln | 5 | 129 | unklar, bleibt getrennt. |
 | Paprika-Schweinegulasch | Schweinsgulasch | 1 | 15 | unklar, bleibt getrennt. |
@@ -157,7 +157,7 @@ Kandidaten: max(rapidfuzz `ratio`, `token_sort_ratio`) ≥ 88 auf kleingeschrieb
 | A | B | Score | Lev. | Hinweis | n(A) | n(B) |
 |---|---|---|---|---|---|---|
 | Truthahnschnitzel | Truthahnschnitzel vom Grill | 77.3 | 10 | Variante? | 127 | 3 |
-| Schweinsschnitzel | Schweinsschnitzel mit Kräuterrahmsoße | 63.0 | 20 | Variante? | 48 | 20 |
+| Schweinsschnitzel | Schweinsschnitzel mit Kräuterrahmsoße | 63.0 | 20 | Variante? | 49 | 20 |
 | Pangasiusfilet | Pangasiusfilet mit Kräuterrahmsoße | 58.3 | 20 | Variante? | 1 | 1 |
 
 ### Beilage
