@@ -1,6 +1,6 @@
 # Backtest – Tippspiel Essen Wies
 
-_Automatisch erzeugt von `engine/backtest.py` am 2026-12-21T10:05:01+00:00._
+_Automatisch erzeugt von `engine/backtest.py` am 2026-12-21T10:23:27+00:00._
 
 ## Kurzfassung
 
