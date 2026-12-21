@@ -1,39 +1,39 @@
 # Analyse Tippspiel Essen Wies
 
-_Automatisch erzeugt von `engine/analyze.py` am 2026-12-18 11:17 UTC (Stichtag 2026-12-18). Datenstand: 481 servierte Menüs (2024: 34, 2025: 221, 2026: 226), letztes Menü 2026-12-17._
+_Automatisch erzeugt von `engine/analyze.py` am 2026-12-21 10:04 UTC (Stichtag 2026-12-21). Datenstand: 482 servierte Menüs (2024: 34, 2025: 221, 2026: 227), letztes Menü 2026-12-18._
 
 ## Riassunto (IT)
 
-- **Dati**: 481 menù serviti (2024: 34, 2025: 221, 2026: 226); piatti distinti: primo 62, secondo 49, contorno 20.
+- **Dati**: 482 menù serviti (2024: 34, 2025: 221, 2026: 227); piatti distinti: primo 62, secondo 50, contorno 20.
 - **Primo più frequenti**: Arrabbiata (33), Hirten (31), Nudel mit Käsesoße (31); i primi 5 coprono 32 % dei giorni.
 - **Secondo più frequenti**: Hühnerbrust (34), Champignonschnitzel (31), Truthahngeschnetzeltes (30); i primi 5 coprono 31 % dei giorni.
 - **Contorno più frequenti**: Reis (107), Pommes (63), Spatzlen (50); i primi 5 coprono 64 % dei giorni.
 - **Ripetizioni**: la cucina evita le ripetizioni. Primo e secondo: mai due volte nella stessa settimana (0 e 0 coppie contro 41 e 41 attese per caso, p < 0,001); quasi nessuna ripetizione entro 5 (primo) / 5 (secondo) giorni lavorativi; intervallo mediano 17 / 19 giorni lavorativi. Il contorno si ripete molto di più (18 coppie nella stessa settimana, 107 attese per caso). → Non tippare primo/secondo serviti negli ultimi giorni o già serviti questa settimana.
 - **Giorno della settimana**: Reis (contorno) il lunedì 48/107 (atteso 19 %, p < 0,001); Schweinskotelett (secondo) il mercoledì 13/17 (atteso 21 %, p < 0,001); Champignonschnitzel (secondo) il lunedì 18/31 (atteso 19 %, p < 0,001); Arrabbiata (primo) il lunedì 18/33 (atteso 19 %, p < 0,001). 4 effetti restano significativi anche con correzione di Bonferroni: il giorno della settimana conta.
-- **Ipotesi confermate**: pesce (tutti) il venerdì 11/13; pesce fuori Quaresima il venerdì 3/3; Plent (polenta) il venerdì 10/22. Non confermate: Scombri, Leberkas.
-- **Contorno ↔ secondo**: conoscendo il secondo, il contorno più tipico è giusto nel 52 % dei casi (leave-one-out) contro 22 % tippando sempre Reis (es. Champignonschnitzel → Reis 77 %, Wienerschnitzel → Kartoffelsalat 84 %, Hühnerhaxlen → Pommes 68 %, Chilli con carne → Reis 100 %). Primo e secondo invece sono quasi indipendenti (MI 1,64 bit vs 1,60 per caso, p = 0,150).
-- **Quaresima / pesce**: pesce in Quaresima nel 16 % dei giorni contro 1 % fuori (10 vs 3 giorni). Nessuna differenza significativa estate/inverno.
-- **Trend 2026**: nuovi primi 12, nuovi secondi 14; spariti primi 24, secondi 7 (quasi tutti piatti rari, ≤ 3 volte). Pesatura per recenza (emivita migliore in giorni, log-loss): primo 365, secondo 180, contorno 180.
+- **Ipotesi confermate**: pesce (tutti) il venerdì 12/14; pesce fuori Quaresima il venerdì 4/4; Plent (polenta) il venerdì 10/22. Non confermate: Scombri, Leberkas.
+- **Contorno ↔ secondo**: conoscendo il secondo, il contorno più tipico è giusto nel 51 % dei casi (leave-one-out) contro 22 % tippando sempre Reis (es. Champignonschnitzel → Reis 77 %, Wienerschnitzel → Kartoffelsalat 84 %, Hühnerhaxlen → Pommes 68 %, Chilli con carne → Reis 100 %). Primo e secondo invece sono quasi indipendenti (MI 1,64 bit vs 1,60 per caso, p = 0,136).
+- **Quaresima / pesce**: pesce in Quaresima nel 16 % dei giorni contro 1 % fuori (10 vs 4 giorni). Nessuna differenza significativa estate/inverno.
+- **Trend 2026**: nuovi primi 12, nuovi secondi 15; spariti primi 24, secondi 7 (quasi tutti piatti rari, ≤ 3 volte). Pesatura per recenza (emivita migliore in giorni, log-loss): primo 365, secondo 180, contorno 180.
 - **Giocatori 2026**: miglior media Lorenz con 0,29 punti/giorno. Tipp (tutti i giocatori e anni) su piatti serviti negli ultimi 5 giorni lavorativi: primo centrato nel 2,8 % (n=72) contro 8,9 % per gli altri tipp; il momento migliore per tippare un primo è 11–20 giorni lavorativi dopo l'ultima volta (11,6 %).
 
 ## Kernaussagen
 
-- **Keine Wiederholung in derselben Woche**: Vorspeise nie zweimal in derselben Kalenderwoche (0 Paare, Zufall 41,0, p < 0,001), Hauptspeise nie zweimal in derselben Kalenderwoche (0 Paare, Zufall 40,8, p < 0,001). Beilage dagegen 18 Paare (Zufall 107,2), v. a. Reis.
+- **Keine Wiederholung in derselben Woche**: Vorspeise nie zweimal in derselben Kalenderwoche (0 Paare, Zufall 41,2, p < 0,001), Hauptspeise nie zweimal in derselben Kalenderwoche (0 Paare, Zufall 40,8, p < 0,001). Beilage dagegen 18 Paare (Zufall 107,4), v. a. Reis.
 - **Mindestabstand**: Vorspeise frühestens wieder nach 3 Arbeitstagen, Hauptspeise nach 2; innerhalb von 5 bzw. 5 AT praktisch nie (< 25 % der Zufallsrate). Median-Abstand 17,0 (V), 19,0 (H), 8,0 (B) Arbeitstage.
-- **Wochenrhythmus**: Bei Abständen von 10, 15, … 30 AT (gleicher Wochentag) ist dieselbe Speise häufiger als bei anderen Abständen – V 5,0 % vs 4,1 % (p = 0,032), H 5,5 % vs 3,9 % (p < 0,001). Spitze Vorspeise L=30: 6,5 % vs 4,4 % (p = 0,038). Spitze Hauptspeise L=20: 8,7 % vs 4,3 % (p < 0,001).
+- **Wochenrhythmus**: Bei Abständen von 10, 15, … 30 AT (gleicher Wochentag) ist dieselbe Speise häufiger als bei anderen Abständen – V 5,0 % vs 4,1 % (p = 0,034), H 5,5 % vs 3,9 % (p < 0,001). Spitze Vorspeise L=30: 6,5 % vs 4,4 % (p = 0,039). Spitze Hauptspeise L=20: 8,6 % vs 4,3 % (p < 0,001).
 - **Wochentag**: Reis (Beilage) am Montag 48/107 (45 %, erwartet 19 %, Lift 2,3, p < 0,001, Bonferroni-signifikant).
 - **Wochentag**: Schweinskotelett (Hauptspeise) am Mittwoch 13/17 (76 %, erwartet 21 %, Lift 3,7, p < 0,001, Bonferroni-signifikant).
 - **Wochentag**: Champignonschnitzel (Hauptspeise) am Montag 18/31 (58 %, erwartet 19 %, Lift 3,0, p < 0,001, Bonferroni-signifikant).
 - **Wochentag**: Arrabbiata (Vorspeise) am Montag 18/33 (55 %, erwartet 19 %, Lift 2,8, p < 0,001, Bonferroni-signifikant).
-- **Hypothese Fisch (alle Fischgerichte)**: häufigster Tag Freitag 11/13 (Mo–Fr: 0/0/2/0/11, p < 0,001) → bestätigt.
-- **Hypothese Fisch außerhalb Fastenzeit**: häufigster Tag Freitag 3/3 (Mo–Fr: 0/0/0/0/3, p = 0,007) → bestätigt.
-- **Hypothese Scombri**: häufigster Tag Freitag 2/3 (Mo–Fr: 0/0/1/0/2, p = 0,096) → nicht bestätigt.
-- **Hypothese Plent**: häufigster Tag Freitag 10/22 (Mo–Fr: 0/0/5/7/10, p = 0,004) → bestätigt.
-- **Hypothese Leberkas**: häufigster Tag Mittwoch 6/21 (Mo–Fr: 3/3/6/5/4, p = 0,256) → nicht bestätigt.
-- **Hypothese Hauswurst**: häufigster Tag Freitag 7/16 (Mo–Fr: 0/0/4/5/7, p = 0,022) → Tendenz.
-- **Beilage hängt an der Hauptspeise**: mit bekannter Hauptspeise trifft die typische Beilage in 52 % der Fälle (Leave-one-out), ohne nur 22 % (Reis); Entropie 3,53 → 1,45 bit. Feste Paare: Champignonschnitzel → Reis 77 % (24), Wienerschnitzel → Kartoffelsalat 84 % (21), Hühnerhaxlen → Pommes 68 % (13), Chilli con carne → Reis 100 % (18), Hauswurst → Plent 100 % (15), Cordon Bleu → Kartoffelsalat 100 % (13), Currywurst → Pommes 100 % (9), Sparerips → Pommes 67 % (6), Gekochtes Rindfleisch → Salzkartoffeln 100 % (6), Pizzaiolaschnitzel → Ofenkartoffeln 60 % (3).
-- **Vorspeise ↔ Hauptspeise**: kaum Zusammenhang (MI 1,635 vs Zufall 1,597 bit, p = 0,150); einzelne Paare mit hohem Lift entstehen v. a. über den gemeinsamen Wochentag.
-- **Fisch & Fastenzeit**: Fisch an 16 % der Fastentage (10) vs 1 % sonst (3; p < 0,001). Sommer/Winter: keine signifikanten Unterschiede.
+- **Hypothese Fisch (alle Fischgerichte)**: häufigster Tag Freitag 12/14 (Mo–Fr: 0/0/2/0/12, p < 0,001) → bestätigt.
+- **Hypothese Fisch außerhalb Fastenzeit**: häufigster Tag Freitag 4/4 (Mo–Fr: 0/0/0/0/4, p = 0,001) → bestätigt.
+- **Hypothese Scombri**: häufigster Tag Freitag 2/3 (Mo–Fr: 0/0/1/0/2, p = 0,098) → nicht bestätigt.
+- **Hypothese Plent**: häufigster Tag Freitag 10/22 (Mo–Fr: 0/0/5/7/10, p = 0,005) → bestätigt.
+- **Hypothese Leberkas**: häufigster Tag Mittwoch 6/21 (Mo–Fr: 3/3/6/5/4, p = 0,254) → nicht bestätigt.
+- **Hypothese Hauswurst**: häufigster Tag Freitag 7/16 (Mo–Fr: 0/0/4/5/7, p = 0,023) → Tendenz.
+- **Beilage hängt an der Hauptspeise**: mit bekannter Hauptspeise trifft die typische Beilage in 51 % der Fälle (Leave-one-out), ohne nur 22 % (Reis); Entropie 3,54 → 1,45 bit. Feste Paare: Champignonschnitzel → Reis 77 % (24), Wienerschnitzel → Kartoffelsalat 84 % (21), Hühnerhaxlen → Pommes 68 % (13), Chilli con carne → Reis 100 % (18), Hauswurst → Plent 100 % (15), Cordon Bleu → Kartoffelsalat 100 % (13), Currywurst → Pommes 100 % (9), Sparerips → Pommes 67 % (6), Gekochtes Rindfleisch → Salzkartoffeln 100 % (6), Pizzaiolaschnitzel → Ofenkartoffeln 60 % (3).
+- **Vorspeise ↔ Hauptspeise**: kaum Zusammenhang (MI 1,641 vs Zufall 1,604 bit, p = 0,136); einzelne Paare mit hohem Lift entstehen v. a. über den gemeinsamen Wochentag.
+- **Fisch & Fastenzeit**: Fisch an 16 % der Fastentage (10) vs 1 % sonst (4; p < 0,001). Sommer/Winter: keine signifikanten Unterschiede.
 - Aktualitätsgewichtung: beste Halbwertszeit (Log-Loss, Tage) – Vorspeise 365, Hauptspeise 180, Beilage 180.
 - **Tipp-Timing (alle Spieler)**: Tipps auf Gerichte, die vor 1–5 AT serviert wurden, treffen bei V nur 2,8 % (sonst 8,9 %), bei H 3,8 % (sonst 9,8 %). Beste Abstandsklasse: Vorspeise 11–20 AT (11,6 %, n=612), Hauptspeise 11–20 AT (11,8 %, n=629), Beilage 3–5 AT (28,9 %, n=509).
 - **Spieler 2026**: beste Quote Lorenz mit 0,286 Punkten/Tag; alle Spieler liegen eng beieinander: Lorenz 0,286 (28 T.), Andreas 0,284 (215 T.), Johannes Paul III 0,282 (209 T.), Johannes 0,279 (208 T.), Noah 0,252 (218 T.).
@@ -45,7 +45,7 @@ Gezählt wird die erste angesagte Option (bei „A / B“ zählt A). „zuletzt�
 | Kategorie | verschiedene Gerichte | 2024 | 2025 | 2026 | Top-5-Anteil | Entropie (bit) |
 |---|---|---|---|---|---|---|
 | Vorspeise | 62 | 24 | 44 | 41 | 32 % | 4,97 |
-| Hauptspeise | 49 | 20 | 35 | 42 | 31 % | 4,91 |
+| Hauptspeise | 50 | 20 | 35 | 43 | 31 % | 4,92 |
 | Beilage | 20 | 13 | 14 | 18 | 64 % | 3,53 |
 
 ### Vorspeise – Top 20
@@ -55,23 +55,23 @@ Gezählt wird die erste angesagte Option (bei „A / B“ zählt A). „zuletzt�
 | 1 | Arrabbiata | 33 | 6,9 % | 2 | 16 | 15 | 2026-12-10 |
 | 2 | Hirten | 31 | 6,5 % | 2 | 13 | 16 | 2026-12-17 |
 | 3 | Nudel mit Käsesoße | 31 | 6,5 % | 1 | 15 | 15 | 2026-11-11 |
-| 4 | Aglio olio | 29 | 6,1 % | 1 | 15 | 13 | 2026-11-16 |
-| 5 | Nudel mit Ragu | 29 | 6,1 % | 3 | 14 | 12 | 2026-12-09 |
-| 6 | Nudel mit Thunfischsoße | 27 | 5,7 % | 2 | 14 | 11 | 2026-12-01 |
+| 4 | Aglio olio | 29 | 6,0 % | 1 | 15 | 13 | 2026-11-16 |
+| 5 | Nudel mit Ragu | 29 | 6,0 % | 3 | 14 | 12 | 2026-12-09 |
+| 6 | Nudel mit Thunfischsoße | 27 | 5,6 % | 2 | 14 | 11 | 2026-12-01 |
 | 7 | Nudel Mammarosa | 26 | 5,4 % | 2 | 11 | 13 | 2026-12-14 |
 | 8 | Lasagne | 24 | 5,0 % | 2 | 9 | 13 | 2026-12-16 |
 | 9 | Schlutzer | 24 | 5,0 % | 1 | 12 | 11 | 2026-10-20 |
 | 10 | Tortellini mit Schinken-Rahm | 21 | 4,4 % | 0 | 8 | 13 | 2026-12-15 |
-| 11 | Amatriciana | 19 | 4,0 % | 1 | 10 | 8 | 2026-11-09 |
-| 12 | Nudel mit Pesto | 17 | 3,6 % | 1 | 7 | 9 | 2026-11-04 |
-| 13 | Gnocchi mit Tomatensoße | 16 | 3,4 % | 0 | 6 | 10 | 2026-11-30 |
-| 14 | Spinatspatzlen | 16 | 3,4 % | 1 | 10 | 5 | 2026-09-29 |
+| 11 | Amatriciana | 20 | 4,2 % | 1 | 10 | 9 | 2026-12-18 |
+| 12 | Nudel mit Pesto | 17 | 3,5 % | 1 | 7 | 9 | 2026-11-04 |
+| 13 | Gnocchi mit Tomatensoße | 16 | 3,3 % | 0 | 6 | 10 | 2026-11-30 |
+| 14 | Spinatspatzlen | 16 | 3,3 % | 1 | 10 | 5 | 2026-09-29 |
 | 15 | Pizzastrudel | 12 | 2,5 % | 1 | 5 | 6 | 2026-12-02 |
 | 16 | Käseknödel | 11 | 2,3 % | 2 | 4 | 5 | 2026-09-24 |
 | 17 | Spinatcannelloni | 11 | 2,3 % | 1 | 4 | 6 | 2026-10-29 |
 | 18 | Carbonara | 10 | 2,1 % | 1 | 4 | 5 | 2026-09-18 |
 | 19 | Nudel mit Lachs | 10 | 2,1 % | 0 | 5 | 5 | 2026-11-27 |
-| 20 | Nudel mit Salsiccia-Ragu | 5 | 1,1 % | 0 | 2 | 3 | 2026-09-03 |
+| 20 | Nudel mit Salsiccia-Ragu | 5 | 1,0 % | 0 | 2 | 3 | 2026-09-03 |
 
 **Selten (n ≤ 2, 32 Gerichte):** Gerstsuppe, Gnocchi mit Gorgonzolasoße, Omelett mit Schinken und Käse, Plentauflauf, Ravioli, Spinatknödel mit Käsesoße, Spinatravioli, Gemüselasagne, Gnocchi, Gnocchi mit Kräutersauce, Gnocchi mit Lachs, Gnocchi mit Ragu, Gulaschsuppe, Käse-Sofficini mit Tomantensoße, Kürbisrisotto, Nudel mit Lachs und Tomantensoße, Nudel mit Schinken-Rahm, Nudel mit Tomatensoße, Nudel mit Tomatensoße und Schinken, Pilzrisotto, Putanesca, Ravioli mit Käsesoße, Ravioli mit Tomantensoße, Schlutzer Schinken-Rahm, Schupfnudel mit Lachs, Schüttelbrot-Risotto mit Speckstreifen, Spargelrisotto, Speck-Zwiebel-Kuchen, Spinatknödel mit Gorgonzolasoße, Spinatravioli mit Schinken-Rahm, Tomatenrisotto, Truthahn-Gemüse-Risotto
 
@@ -83,7 +83,7 @@ Gezählt wird die erste angesagte Option (bei „A / B“ zählt A). „zuletzt�
 |---|---|---|---|---|---|---|---|
 | 1 | Hühnerbrust | 34 | 7,1 % | 2 | 16 | 16 | 2026-12-04 |
 | 2 | Champignonschnitzel | 31 | 6,5 % | 2 | 16 | 13 | 2026-12-14 |
-| 3 | Truthahngeschnetzeltes | 30 | 6,3 % | 2 | 13 | 15 | 2026-12-15 |
+| 3 | Truthahngeschnetzeltes | 30 | 6,2 % | 2 | 13 | 15 | 2026-12-15 |
 | 4 | Truthahnbraten | 27 | 5,6 % | 4 | 11 | 12 | 2026-12-10 |
 | 5 | Truthahnschnitzel | 26 | 5,4 % | 2 | 16 | 8 | 2026-09-14 |
 | 6 | Schweinsschopf | 25 | 5,2 % | 3 | 11 | 11 | 2026-11-18 |
@@ -102,7 +102,7 @@ Gezählt wird die erste angesagte Option (bei „A / B“ zählt A). „zuletzt�
 | 19 | Currywurst | 9 | 1,9 % | 0 | 3 | 6 | 2026-11-10 |
 | 20 | Sparerips | 9 | 1,9 % | 1 | 1 | 7 | 2026-12-17 |
 
-**Selten (n ≤ 2, 17 Gerichte):** Forelle, Frittiertes Pangasiusfilet, Hamburger, Kalbsgulasch, Rotbarschfilet, Schweinsfilet mit Pfeffersoße, 1/2 Brathuhn, Frittiertes Schollenfilet, Hirschgulasch, Lammbraten, Pangasiusfilet, Pangasiusfilet mit Kräuterrahmsoße, Panierter Pangasius, Paprika-Schweinegulasch, Saures Rindfleisch, Spiegelei, Surfleisch
+**Selten (n ≤ 2, 18 Gerichte):** Forelle, Frittiertes Pangasiusfilet, Hamburger, Kalbsgulasch, Rotbarschfilet, Schweinsfilet mit Pfeffersoße, 1/2 Brathuhn, Frittiertes Schollenfilet, Hirschgulasch, Lachsfilet, Lammbraten, Pangasiusfilet, Pangasiusfilet mit Kräuterrahmsoße, Panierter Pangasius, Paprika-Schweinegulasch, Saures Rindfleisch, Spiegelei, Surfleisch
 
 **Nur als Alternative angesagt:** Fleischkrapfln
 
@@ -110,7 +110,7 @@ Gezählt wird die erste angesagte Option (bei „A / B“ zählt A). „zuletzt�
 
 | # | Gericht | gesamt | Anteil | 2024 | 2025 | 2026 | zuletzt |
 |---|---|---|---|---|---|---|---|
-| 1 | Reis | 107 | 22,3 % | 7 | 54 | 46 | 2026-12-14 |
+| 1 | Reis | 107 | 22,2 % | 7 | 54 | 46 | 2026-12-14 |
 | 2 | Pommes | 63 | 13,1 % | 3 | 28 | 32 | 2026-12-17 |
 | 3 | Spatzlen | 50 | 10,4 % | 6 | 18 | 26 | 2026-12-15 |
 | 4 | Püree | 48 | 10,0 % | 2 | 22 | 24 | 2026-12-10 |
@@ -120,7 +120,7 @@ Gezählt wird die erste angesagte Option (bei „A / B“ zählt A). „zuletzt�
 | 8 | Kartoffelgratin | 25 | 5,2 % | 1 | 16 | 8 | 2026-12-02 |
 | 9 | Plent | 22 | 4,6 % | 1 | 12 | 9 | 2026-12-03 |
 | 10 | Röstkartoffeln | 14 | 2,9 % | 2 | 7 | 5 | 2026-06-25 |
-| 11 | Salzkartoffeln | 11 | 2,3 % | 1 | 5 | 5 | 2026-09-04 |
+| 11 | Salzkartoffeln | 12 | 2,5 % | 1 | 5 | 6 | 2026-12-18 |
 | 12 | Kartoffelstampf | 9 | 1,9 % | 2 | 3 | 4 | 2026-09-30 |
 | 13 | Wedges | 8 | 1,7 % | 0 | 0 | 8 | 2026-11-18 |
 | 14 | Bratkartoffeln | 6 | 1,2 % | 0 | 1 | 5 | 2026-08-06 |
@@ -141,13 +141,13 @@ Abstände in **Arbeitstagen** (Position im Spielkalender; freie Tage und Saisonp
 
 | Kategorie | kleinster Abstand | Median | ≤ 2 AT | ≤ 5 AT | ≤ 10 AT | ≤ 20 AT | gleiche Woche (Paare) | Zufall | p (weniger als Zufall) | keine Wdh. innerhalb |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Vorspeise | 3 | 17,0 | 0 % | 2 % | 17 % | 61 % | 0 | 41,0 | < 0,001 | 5 AT |
+| Vorspeise | 3 | 17,0 | 0 % | 2 % | 17 % | 61 % | 0 | 41,2 | < 0,001 | 5 AT |
 | Hauptspeise | 2 | 19,0 | 1 % | 4 % | 19 % | 58 % | 0 | 40,8 | < 0,001 | 5 AT |
-| Beilage | 1 | 8,0 | 6 % | 31 % | 63 % | 87 % | 18 | 107,2 | < 0,001 | 1 AT |
+| Beilage | 1 | 8,0 | 6 % | 31 % | 63 % | 87 % | 18 | 107,4 | < 0,001 | 1 AT |
 
-- **Vorspeise**: Die Küche **vermeidet** Wiederholungen innerhalb von 5 Arbeitstagen (7 gleiche Paare, Zufall 103,1); innerhalb von 10 Arbeitstagen 63 vs 203,1. Erste Wiederholung frühestens nach 3 AT.
-- **Hauptspeise**: Die Küche **vermeidet** Wiederholungen innerhalb von 5 Arbeitstagen (15 gleiche Paare, Zufall 102,4); innerhalb von 10 Arbeitstagen 75 vs 201,2. Erste Wiederholung frühestens nach 2 AT.
-- **Beilage**: Die Küche wiederholt **seltener** als Zufall innerhalb von 5 Arbeitstagen (145 gleiche Paare, Zufall 269,5); innerhalb von 10 Arbeitstagen 395 vs 530,2. Erste Wiederholung frühestens nach 1 AT.
+- **Vorspeise**: Die Küche **vermeidet** Wiederholungen innerhalb von 5 Arbeitstagen (7 gleiche Paare, Zufall 103,3); innerhalb von 10 Arbeitstagen 63 vs 203,4. Erste Wiederholung frühestens nach 3 AT.
+- **Hauptspeise**: Die Küche **vermeidet** Wiederholungen innerhalb von 5 Arbeitstagen (15 gleiche Paare, Zufall 102,2); innerhalb von 10 Arbeitstagen 75 vs 200,9. Erste Wiederholung frühestens nach 2 AT.
+- **Beilage**: Die Küche wiederholt **seltener** als Zufall innerhalb von 5 Arbeitstagen (145 gleiche Paare, Zufall 269,2); innerhalb von 10 Arbeitstagen 395 vs 529,7. Erste Wiederholung frühestens nach 1 AT.
 
 ### Refraktärkurve P(gleiches Gericht im Abstand L)
 
@@ -155,51 +155,51 @@ Basis = Σ p² (globale Anteile, wie in `stats.json`); Saison-Basis = Erwartung 
 
 | L (AT) | Vorspeise | Hauptspeise | Beilage |
 |---|---|---|---|
-| 1 | 0,0 % (0/469) | 0,0 % (0/472) | 1,9 % (9/474) |
-| 2 | 0,0 % (0/466) | 0,4 % (2/469) | 3,4 % (16/471) |
-| 3 | 0,4 % (2/463) | 0,6 % (3/466) | 6,6 % (31/468) |
-| 4 | 0,4 % (2/460) | 1,1 % (5/463) | 8,8 % (41/465) |
-| 5 | 0,7 % (3/458) | 1,1 % (5/460) | 10,4 % (48/462) |
-| 6 | 1,3 % (6/455) | 1,8 % (8/457) | 8,7 % (40/459) |
-| 7 | 3,1 % (14/452) | 1,1 % (5/454) | 11,8 % (54/456) |
-| 8 | 2,2 % (10/450) | 2,2 % (10/452) | 10,4 % (47/453) |
-| 9 | 3,1 % (14/447) | 2,7 % (12/449) | 11,1 % (50/450) |
-| 10 | 2,7 % (12/444) | 5,6 % (25/446) | 13,2 % (59/447) |
-| 11 | 2,9 % (13/442) | 3,2 % (14/444) | 10,8 % (48/445) |
-| 12 | 5,9 % (26/438) | 4,1 % (18/440) | 9,8 % (43/441) |
-| 13 | 5,7 % (25/435) | 3,4 % (15/437) | 8,0 % (35/438) |
-| 14 | 5,1 % (22/432) | 4,4 % (19/434) | 12,0 % (52/435) |
-| 15 | 4,7 % (20/429) | 5,6 % (24/431) | 13,4 % (58/432) |
-| 16 | 3,8 % (16/426) | 2,3 % (10/428) | 11,4 % (49/429) |
-| 17 | 3,8 % (16/423) | 3,3 % (14/425) | 13,4 % (57/426) |
-| 18 | 5,0 % (21/420) | 4,7 % (20/422) | 8,3 % (35/423) |
-| 19 | 2,6 % (11/417) | 4,3 % (18/419) | 10,5 % (44/420) |
-| 20 | 5,8 % (24/414) | 8,7 % (36/416) | 13,4 % (56/417) |
-| 21 | 2,7 % (11/411) | 3,1 % (13/413) | 13,0 % (54/414) |
-| 22 | 3,9 % (16/408) | 5,4 % (22/410) | 12,2 % (50/411) |
-| 23 | 3,2 % (13/405) | 3,2 % (13/407) | 11,5 % (47/408) |
-| 24 | 2,7 % (11/402) | 4,7 % (19/404) | 11,9 % (48/405) |
-| 25 | 5,5 % (22/399) | 4,0 % (16/401) | 13,4 % (54/402) |
-| 26 | 4,3 % (17/396) | 3,0 % (12/398) | 10,0 % (40/399) |
-| 27 | 3,3 % (13/393) | 2,8 % (11/395) | 10,9 % (43/396) |
-| 28 | 5,9 % (23/390) | 5,1 % (20/392) | 10,7 % (42/393) |
-| 29 | 4,9 % (19/387) | 5,4 % (21/389) | 12,6 % (49/390) |
-| 30 | 6,5 % (25/385) | 3,6 % (14/386) | 14,5 % (56/387) |
+| 1 | 0,0 % (0/470) | 0,0 % (0/473) | 1,9 % (9/475) |
+| 2 | 0,0 % (0/467) | 0,4 % (2/470) | 3,4 % (16/472) |
+| 3 | 0,4 % (2/464) | 0,6 % (3/467) | 6,6 % (31/469) |
+| 4 | 0,4 % (2/461) | 1,1 % (5/464) | 8,8 % (41/466) |
+| 5 | 0,7 % (3/459) | 1,1 % (5/461) | 10,4 % (48/463) |
+| 6 | 1,3 % (6/456) | 1,7 % (8/458) | 8,7 % (40/460) |
+| 7 | 3,1 % (14/453) | 1,1 % (5/455) | 11,8 % (54/457) |
+| 8 | 2,2 % (10/450) | 2,2 % (10/452) | 10,4 % (47/454) |
+| 9 | 3,1 % (14/448) | 2,7 % (12/450) | 11,1 % (50/451) |
+| 10 | 2,7 % (12/445) | 5,6 % (25/447) | 13,2 % (59/448) |
+| 11 | 2,9 % (13/443) | 3,1 % (14/445) | 10,8 % (48/446) |
+| 12 | 5,9 % (26/439) | 4,1 % (18/441) | 9,7 % (43/442) |
+| 13 | 5,7 % (25/436) | 3,4 % (15/438) | 8,0 % (35/439) |
+| 14 | 5,1 % (22/433) | 4,4 % (19/435) | 11,9 % (52/436) |
+| 15 | 4,7 % (20/430) | 5,6 % (24/432) | 13,4 % (58/433) |
+| 16 | 3,7 % (16/427) | 2,3 % (10/429) | 11,4 % (49/430) |
+| 17 | 3,8 % (16/424) | 3,3 % (14/426) | 13,3 % (57/427) |
+| 18 | 5,0 % (21/421) | 4,7 % (20/423) | 8,3 % (35/424) |
+| 19 | 2,6 % (11/418) | 4,3 % (18/420) | 10,5 % (44/421) |
+| 20 | 5,8 % (24/415) | 8,6 % (36/417) | 13,4 % (56/418) |
+| 21 | 2,7 % (11/412) | 3,1 % (13/414) | 13,0 % (54/415) |
+| 22 | 3,9 % (16/409) | 5,4 % (22/411) | 12,1 % (50/412) |
+| 23 | 3,2 % (13/406) | 3,2 % (13/408) | 11,5 % (47/409) |
+| 24 | 2,7 % (11/403) | 4,7 % (19/405) | 11,8 % (48/406) |
+| 25 | 5,5 % (22/400) | 4,0 % (16/402) | 13,4 % (54/403) |
+| 26 | 4,3 % (17/397) | 3,0 % (12/399) | 10,0 % (40/400) |
+| 27 | 3,3 % (13/394) | 2,8 % (11/396) | 10,8 % (43/397) |
+| 28 | 6,1 % (24/391) | 5,1 % (20/393) | 10,7 % (42/394) |
+| 29 | 4,9 % (19/388) | 5,4 % (21/390) | 12,5 % (49/391) |
+| 30 | 6,5 % (25/386) | 3,6 % (14/387) | 14,4 % (56/388) |
 | Basis Σp² | 4,2 % | 4,1 % | 11,1 % |
 | Saison-Basis | 4,4 % | 4,3 % | 11,5 % |
 
 **Auffällige Spitzen (Rate > 1,3 × Saison-Basis, p < 0,05; L=5 ≈ 1 Woche, L=20 ≈ 4 Wochen):**
 
-- Vorspeise: L=30 → 6,5 % vs 4,4 % (25/385, p = 0,038)
-- Hauptspeise: L=20 → 8,7 % vs 4,3 % (36/416, p < 0,001)
+- Vorspeise: L=30 → 6,5 % vs 4,4 % (25/386, p = 0,039)
+- Hauptspeise: L=20 → 8,6 % vs 4,3 % (36/417, p < 0,001)
 
 **Wochenrhythmus** – gleiche Speise bei Abständen L = 10, 15, 20, 25, 30 AT (meist gleicher Wochentag) vs. allen anderen Abständen 10–30 AT:
 
 | Kategorie | L = 5·k | andere L | p |
 |---|---|---|---|
-| Vorspeise | 5,0 % (103/2071) | 4,1 % (273/6625) | 0,032 |
-| Hauptspeise | 5,5 % (115/2080) | 3,9 % (259/6657) | < 0,001 |
-| Beilage | 13,6 % (283/2085) | 11,0 % (736/6673) | < 0,001 |
+| Vorspeise | 5,0 % (103/2076) | 4,1 % (274/6641) | 0,034 |
+| Hauptspeise | 5,5 % (115/2085) | 3,9 % (259/6673) | < 0,001 |
+| Beilage | 13,5 % (283/2090) | 11,0 % (736/6689) | < 0,001 |
 
 → Der Wochentag-Effekt (Abschnitt 3) erzeugt einen schwachen Wochenrhythmus; die Refraktärzeit dominiert aber die ersten 1–2 Wochen.
 
@@ -217,7 +217,7 @@ Basis = Σ p² (globale Anteile, wie in `stats.json`); Saison-Basis = Erwartung 
 | Lasagne | 24 | 19,1 | 17,0 | 8 | 48 | 0 |
 | Schlutzer | 24 | 17,8 | 14,0 | 3 | 41 | 0 |
 | Tortellini mit Schinken-Rahm | 21 | 18,7 | 16,0 | 7 | 30 | 0 |
-| Amatriciana | 19 | 22,9 | 20,0 | 12 | 71 | 0 |
+| Amatriciana | 20 | 23,2 | 20,0 | 12 | 71 | 0 |
 | Nudel mit Pesto | 17 | 23,9 | 21,5 | 6 | 49 | 0 |
 | Gnocchi mit Tomatensoße | 16 | 25,4 | 21,5 | 7 | 78 | 0 |
 | Spinatspatzlen | 16 | 27,7 | 25,0 | 8 | 71 | 0 |
@@ -266,55 +266,55 @@ Basis = Σ p² (globale Anteile, wie in `stats.json`); Saison-Basis = Erwartung 
 | Kartoffelgratin | 25 | 17,2 | 12,0 | 3 | 95 | 0 |
 | Plent | 22 | 21,8 | 20,0 | 4 | 60 | 0 |
 | Röstkartoffeln | 14 | 25,3 | 23,0 | 2 | 47 | 0 |
-| Salzkartoffeln | 11 | 42,6 | 22,0 | 5 | 151 | 0 |
+| Salzkartoffeln | 12 | 46,1 | 24,0 | 5 | 151 | 0 |
 | Kartoffelstampf | 9 | 61,5 | 47,0 | 10 | 134 | 0 |
 | Wedges | 8 | 28,0 | 25,0 | 7 | 65 | 0 |
 | Bratkartoffeln | 6 | 27,0 | 21,5 | 5 | 60 | 0 |
 
 ## 3. Wochentage
 
-Servierte Tage je Wochentag (Hauptspeise): Mo 92, Di 97, Mi 99, Do 99, Fr 92. Getestet wurden 310 Kombinationen (Gericht mit n ≥ 5 × Wochentag) mit einem einseitigen Binomialtest; bei so vielen Tests sind einzelne p < 0,05 auch zufällig zu erwarten (Bonferroni-Schwelle ≈ 0,0002).
+Servierte Tage je Wochentag (Hauptspeise): Mo 92, Di 97, Mi 99, Do 99, Fr 93. Getestet wurden 310 Kombinationen (Gericht mit n ≥ 5 × Wochentag) mit einem einseitigen Binomialtest; bei so vielen Tests sind einzelne p < 0,05 auch zufällig zu erwarten (Bonferroni-Schwelle ≈ 0,0002).
 
 ### Gezielte Hypothesen
 
 | Merkmal | n Tage | Mo | Di | Mi | Do | Fr | häufigster Tag | Anteil (erwartet) | p |
 |---|---|---|---|---|---|---|---|---|---|
-| Fisch (alle Fischgerichte) | 13 | 0 | 0 | 2 | 0 | 11 | Fr | 85 % (19 %) | < 0,001 |
-| Fisch außerhalb Fastenzeit | 3 | 0 | 0 | 0 | 0 | 3 | Fr | 100 % (19 %) | 0,007 |
-| Scombri | 3 | 0 | 0 | 1 | 0 | 2 | Fr | 67 % (19 %) | 0,096 |
-| Plent | 22 | 0 | 0 | 5 | 7 | 10 | Fr | 45 % (19 %) | 0,004 |
-| Leberkas | 21 | 3 | 3 | 6 | 5 | 4 | Mi | 29 % (21 %) | 0,256 |
-| Hauswurst | 16 | 0 | 0 | 4 | 5 | 7 | Fr | 44 % (19 %) | 0,022 |
+| Fisch (alle Fischgerichte) | 14 | 0 | 0 | 2 | 0 | 12 | Fr | 86 % (19 %) | < 0,001 |
+| Fisch außerhalb Fastenzeit | 4 | 0 | 0 | 0 | 0 | 4 | Fr | 100 % (19 %) | 0,001 |
+| Scombri | 3 | 0 | 0 | 1 | 0 | 2 | Fr | 67 % (19 %) | 0,098 |
+| Plent | 22 | 0 | 0 | 5 | 7 | 10 | Fr | 45 % (19 %) | 0,005 |
+| Leberkas | 21 | 3 | 3 | 6 | 5 | 4 | Mi | 29 % (21 %) | 0,254 |
+| Hauswurst | 16 | 0 | 0 | 4 | 5 | 7 | Fr | 44 % (19 %) | 0,023 |
 
 ### Auffällige Wochentag-Vorlieben (Lift ≥ 1,5, mind. 3×, p < 0,05)
 
 | Kategorie | Gericht | Tag | an diesem Tag | Anteil | erwartet | Lift | p | Bonferroni |
 |---|---|---|---|---|---|---|---|---|
 | Beilage | Reis | Mo | 48/107 | 45 % | 19 % | 2,32 | < 0,001 | ✔ |
-| Hauptspeise | Schweinskotelett | Mi | 13/17 | 76 % | 21 % | 3,70 | < 0,001 | ✔ |
-| Hauptspeise | Champignonschnitzel | Mo | 18/31 | 58 % | 19 % | 3,02 | < 0,001 | ✔ |
-| Vorspeise | Arrabbiata | Mo | 18/33 | 55 % | 19 % | 2,83 | < 0,001 | ✔ |
-| Vorspeise | Amatriciana | Mo | 11/19 | 58 % | 19 % | 3,01 | < 0,001 |  |
-| Vorspeise | Spinatspatzlen | Di | 10/16 | 62 % | 20 % | 3,08 | < 0,001 |  |
+| Hauptspeise | Schweinskotelett | Mi | 13/17 | 76 % | 21 % | 3,71 | < 0,001 | ✔ |
+| Hauptspeise | Champignonschnitzel | Mo | 18/31 | 58 % | 19 % | 3,03 | < 0,001 | ✔ |
+| Vorspeise | Arrabbiata | Mo | 18/33 | 55 % | 19 % | 2,84 | < 0,001 | ✔ |
+| Vorspeise | Spinatspatzlen | Di | 10/16 | 62 % | 20 % | 3,09 | < 0,001 |  |
+| Vorspeise | Amatriciana | Mo | 11/20 | 55 % | 19 % | 2,86 | < 0,001 |  |
 | Hauptspeise | Schweinsschnitzel | Mo | 12/23 | 52 % | 19 % | 2,72 | < 0,001 |  |
-| Vorspeise | Nudel mit Lachs | Fr | 7/10 | 70 % | 19 % | 3,60 | < 0,001 |  |
-| Vorspeise | Tortellini mit Schinken-Rahm | Di | 11/21 | 52 % | 20 % | 2,58 | 0,001 |  |
+| Beilage | Salzkartoffeln | Fr | 8/12 | 67 % | 19 % | 3,45 | < 0,001 |  |
+| Vorspeise | Nudel mit Lachs | Fr | 7/10 | 70 % | 20 % | 3,57 | < 0,001 |  |
+| Vorspeise | Tortellini mit Schinken-Rahm | Di | 11/21 | 52 % | 20 % | 2,59 | 0,001 |  |
 | Beilage | Wedges | Mi | 6/8 | 75 % | 21 % | 3,64 | 0,001 |  |
-| Beilage | Salzkartoffeln | Fr | 7/11 | 64 % | 19 % | 3,32 | 0,002 |  |
 | Hauptspeise | Truthahngeschnetzeltes | Di | 13/30 | 43 % | 20 % | 2,14 | 0,003 |  |
-| Hauptspeise | Truthahnbraten | Di | 12/27 | 44 % | 20 % | 2,19 | 0,004 |  |
-| Beilage | Plent | Fr | 10/22 | 45 % | 19 % | 2,37 | 0,004 |  |
+| Hauptspeise | Truthahnbraten | Di | 12/27 | 44 % | 20 % | 2,20 | 0,004 |  |
+| Beilage | Plent | Fr | 10/22 | 45 % | 19 % | 2,35 | 0,005 |  |
 | Hauptspeise | Ossobuchi | Do | 5/7 | 71 % | 21 % | 3,46 | 0,005 |  |
 | Hauptspeise | Schweinsschnitzel mit Kräuterrahmsoße | Mo | 4/5 | 80 % | 19 % | 4,17 | 0,006 |  |
 | Vorspeise | Nudel Mammarosa | Mo | 11/26 | 42 % | 19 % | 2,20 | 0,006 |  |
 | Vorspeise | Nudel mit Ragu | Do | 12/29 | 41 % | 20 % | 2,04 | 0,008 |  |
 | Beilage | Spatzlen | Do | 18/50 | 36 % | 21 % | 1,75 | 0,009 |  |
 | Hauptspeise | Hühnerbrust | Di | 13/34 | 38 % | 20 % | 1,89 | 0,012 |  |
-| Vorspeise | Lasagne | Di | 10/24 | 42 % | 20 % | 2,05 | 0,014 |  |
-| Beilage | Kroketten | Fr | 11/29 | 38 % | 19 % | 1,98 | 0,014 |  |
-| Hauptspeise | Sparerips | Fr | 5/9 | 56 % | 19 % | 2,89 | 0,016 |  |
-| Hauptspeise | Currywurst | Di | 5/9 | 56 % | 20 % | 2,74 | 0,021 |  |
-| Hauptspeise | Schweinsschopf | Mi | 10/25 | 40 % | 21 % | 1,94 | 0,022 |  |
+| Vorspeise | Lasagne | Di | 10/24 | 42 % | 20 % | 2,06 | 0,014 |  |
+| Beilage | Kroketten | Fr | 11/29 | 38 % | 19 % | 1,96 | 0,015 |  |
+| Hauptspeise | Sparerips | Fr | 5/9 | 56 % | 19 % | 2,87 | 0,017 |  |
+| Hauptspeise | Currywurst | Di | 5/9 | 56 % | 20 % | 2,75 | 0,020 |  |
+| Hauptspeise | Schweinsschopf | Mi | 10/25 | 40 % | 21 % | 1,94 | 0,021 |  |
 
 ### Gerichte, die an einem Wochentag (fast) nie kommen (n ≥ 10, p < 0,05)
 
@@ -323,34 +323,34 @@ Servierte Tage je Wochentag (Hauptspeise): Mo 92, Di 97, Mi 99, Do 99, Fr 92. Ge
 | Hauptspeise | Champignonschnitzel | Mi | 1/31 | 6,4 | 0,007 |
 | Beilage | Plent | Di | 0/22 | 4,4 | 0,007 |
 | Beilage | Plent | Mo | 0/22 | 4,3 | 0,009 |
-| Vorspeise | Tortellini mit Schinken-Rahm | Mo | 0/21 | 4,0 | 0,011 |
+| Vorspeise | Amatriciana | Mi | 0/20 | 4,1 | 0,010 |
 | Hauptspeise | Champignonschnitzel | Fr | 1/31 | 6,0 | 0,011 |
-| Vorspeise | Amatriciana | Mi | 0/19 | 3,9 | 0,012 |
-| Beilage | Kroketten | Mo | 1/29 | 5,6 | 0,015 |
-| Hauptspeise | Schweinskotelett | Di | 0/17 | 3,4 | 0,021 |
+| Vorspeise | Tortellini mit Schinken-Rahm | Mo | 0/21 | 4,0 | 0,011 |
+| Beilage | Kroketten | Mo | 1/29 | 5,6 | 0,016 |
+| Hauptspeise | Schweinskotelett | Di | 0/17 | 3,4 | 0,022 |
 | Vorspeise | Arrabbiata | Mi | 2/33 | 6,8 | 0,022 |
-| Hauptspeise | Truthahnbraten | Fr | 1/27 | 5,2 | 0,023 |
-| Vorspeise | Nudel Mammarosa | Fr | 1/26 | 5,1 | 0,026 |
-| Vorspeise | Nudel mit Pesto | Mo | 0/17 | 3,3 | 0,026 |
+| Hauptspeise | Truthahnbraten | Fr | 1/27 | 5,2 | 0,022 |
+| Vorspeise | Nudel Mammarosa | Fr | 1/26 | 5,1 | 0,025 |
+| Hauptspeise | Schweinskotelett | Fr | 0/17 | 3,3 | 0,026 |
+| Vorspeise | Nudel mit Pesto | Mo | 0/17 | 3,3 | 0,027 |
 | Hauptspeise | Schweinskotelett | Mo | 0/17 | 3,3 | 0,027 |
-| Hauptspeise | Schweinskotelett | Fr | 0/17 | 3,3 | 0,027 |
 | Vorspeise | Spinatspatzlen | Mo | 0/16 | 3,1 | 0,033 |
 
 ### Vorspeise: Anzahl je Wochentag (Top 12)
 
 | Gericht | Mo | Di | Mi | Do | Fr | max. Lift |
 |---|---|---|---|---|---|---|
-| Arrabbiata | 18 | 4 | 2 | 6 | 3 | 2,83 |
+| Arrabbiata | 18 | 4 | 2 | 6 | 3 | 2,84 |
 | Hirten | 6 | 7 | 10 | 6 | 2 | 1,56 |
-| Nudel mit Käsesoße | 8 | 4 | 9 | 2 | 8 | 1,40 |
-| Aglio olio | 8 | 3 | 5 | 7 | 6 | 1,43 |
+| Nudel mit Käsesoße | 8 | 4 | 9 | 2 | 8 | 1,41 |
+| Aglio olio | 8 | 3 | 5 | 7 | 6 | 1,44 |
 | Nudel mit Ragu | 5 | 4 | 5 | 12 | 3 | 2,04 |
 | Nudel mit Thunfischsoße | 7 | 4 | 5 | 4 | 7 | 1,35 |
 | Nudel Mammarosa | 11 | 3 | 2 | 9 | 1 | 2,20 |
-| Lasagne | 2 | 10 | 4 | 7 | 1 | 2,05 |
+| Lasagne | 2 | 10 | 4 | 7 | 1 | 2,06 |
 | Schlutzer | 3 | 7 | 6 | 5 | 3 | 1,44 |
-| Tortellini mit Schinken-Rahm | 0 | 11 | 1 | 3 | 6 | 2,58 |
-| Amatriciana | 11 | 1 | 0 | 6 | 1 | 3,01 |
+| Tortellini mit Schinken-Rahm | 0 | 11 | 1 | 3 | 6 | 2,59 |
+| Amatriciana | 11 | 1 | 0 | 6 | 2 | 2,86 |
 | Nudel mit Pesto | 0 | 3 | 7 | 3 | 4 | 1,99 |
 
 ### Hauptspeise: Anzahl je Wochentag (Top 12)
@@ -358,40 +358,40 @@ Servierte Tage je Wochentag (Hauptspeise): Mo 92, Di 97, Mi 99, Do 99, Fr 92. Ge
 | Gericht | Mo | Di | Mi | Do | Fr | max. Lift |
 |---|---|---|---|---|---|---|
 | Hühnerbrust | 3 | 13 | 4 | 10 | 4 | 1,89 |
-| Champignonschnitzel | 18 | 8 | 1 | 3 | 1 | 3,02 |
+| Champignonschnitzel | 18 | 8 | 1 | 3 | 1 | 3,03 |
 | Truthahngeschnetzeltes | 5 | 13 | 4 | 5 | 3 | 2,14 |
-| Truthahnbraten | 5 | 12 | 5 | 4 | 1 | 2,19 |
+| Truthahnbraten | 5 | 12 | 5 | 4 | 1 | 2,20 |
 | Truthahnschnitzel | 8 | 3 | 2 | 6 | 7 | 1,60 |
 | Schweinsschopf | 4 | 5 | 10 | 3 | 3 | 1,94 |
 | Wienerschnitzel | 5 | 3 | 8 | 7 | 2 | 1,55 |
-| Schweinsfilet | 5 | 2 | 4 | 6 | 7 | 1,52 |
+| Schweinsfilet | 5 | 2 | 4 | 6 | 7 | 1,50 |
 | Schweinsschnitzel | 12 | 4 | 3 | 1 | 3 | 2,72 |
-| Leberkas | 3 | 3 | 6 | 5 | 4 | 1,38 |
+| Leberkas | 3 | 3 | 6 | 5 | 4 | 1,39 |
 | Hühnerhaxlen | 1 | 5 | 2 | 6 | 5 | 1,53 |
-| Chilli con carne | 3 | 3 | 5 | 4 | 3 | 1,34 |
+| Chilli con carne | 3 | 3 | 5 | 4 | 3 | 1,35 |
 
 ### Beilage: Anzahl je Wochentag (Top 12)
 
 | Gericht | Mo | Di | Mi | Do | Fr | max. Lift |
 |---|---|---|---|---|---|---|
-| Reis | 48 | 21 | 14 | 10 | 14 | 2,31 |
-| Pommes | 7 | 17 | 13 | 12 | 14 | 1,33 |
+| Reis | 48 | 21 | 14 | 10 | 14 | 2,32 |
+| Pommes | 7 | 17 | 13 | 12 | 14 | 1,34 |
 | Spatzlen | 7 | 10 | 9 | 18 | 6 | 1,75 |
 | Püree | 5 | 16 | 13 | 9 | 5 | 1,65 |
 | Ofenkartoffeln | 13 | 8 | 4 | 9 | 5 | 1,72 |
 | Kartoffelsalat | 5 | 4 | 13 | 9 | 7 | 1,66 |
-| Kroketten | 1 | 7 | 5 | 5 | 11 | 1,98 |
+| Kroketten | 1 | 7 | 5 | 5 | 11 | 1,96 |
 | Kartoffelgratin | 2 | 5 | 8 | 8 | 2 | 1,55 |
-| Plent | 0 | 0 | 5 | 7 | 10 | 2,37 |
-| Röstkartoffeln | 2 | 0 | 3 | 5 | 4 | 1,73 |
-| Salzkartoffeln | 0 | 1 | 0 | 3 | 7 | 3,32 |
+| Plent | 0 | 0 | 5 | 7 | 10 | 2,35 |
+| Röstkartoffeln | 2 | 0 | 3 | 5 | 4 | 1,74 |
+| Salzkartoffeln | 0 | 1 | 0 | 3 | 8 | 3,45 |
 | Kartoffelstampf | 2 | 4 | 3 | 0 | 0 | 2,20 |
 
 ## 4. Kombinationen
 
 ### Beilage | Hauptspeise (Hauptspeisen mit n ≥ 3)
 
-Wer die Hauptspeise kennt (bzw. richtig schätzt), sollte die dazu typische Beilage tippen: Treffer 52 % (Leave-one-out) statt 22 % mit der global häufigsten Beilage (Reis).
+Wer die Hauptspeise kennt (bzw. richtig schätzt), sollte die dazu typische Beilage tippen: Treffer 51 % (Leave-one-out) statt 22 % mit der global häufigsten Beilage (Reis).
 
 | Hauptspeise | n | Beilage 1 | Beilage 2 | Beilage 3 |
 |---|---|---|---|---|
@@ -434,37 +434,37 @@ Mutual Information zwischen den Kategorien vs. Erwartung bei zufälliger Zuordnu
 
 | Paar | MI (bit) | Zufall (bit) | p |
 |---|---|---|---|
-| V–H | 1,635 | 1,597 | 0,150 |
-| H–B | 2,083 | 0,799 | 0,003 |
-| V–B | 0,908 | 0,872 | 0,146 |
+| V–H | 1,641 | 1,604 | 0,136 |
+| H–B | 2,090 | 0,807 | 0,003 |
+| V–B | 0,909 | 0,871 | 0,100 |
 
 | Vorspeise | Hauptspeise | zusammen | n(V) | n(H) | Lift | p |
 |---|---|---|---|---|---|---|
-| Gnocchi mit Tomatensoße | Zwiebelrostbraten | 3 | 16 | 13 | 6,88 | 0,009 |
-| Carbonara | Schweinsfilet | 3 | 10 | 24 | 5,96 | 0,012 |
+| Gnocchi mit Tomatensoße | Zwiebelrostbraten | 3 | 16 | 13 | 6,89 | 0,009 |
+| Carbonara | Schweinsfilet | 3 | 10 | 24 | 5,97 | 0,012 |
 | Lasagne | Truthahngeschnetzeltes | 5 | 23 | 30 | 3,46 | 0,013 |
-| Nudel mit Thunfischsoße | Sparerips | 3 | 27 | 9 | 5,89 | 0,014 |
-| Nudel mit Lachs | Truthahnschnitzel | 3 | 10 | 26 | 5,50 | 0,015 |
+| Nudel mit Thunfischsoße | Sparerips | 3 | 27 | 9 | 5,90 | 0,014 |
+| Nudel mit Lachs | Truthahnschnitzel | 3 | 10 | 26 | 5,52 | 0,014 |
 | Nudel mit Thunfischsoße | Chilli con carne | 4 | 27 | 18 | 3,93 | 0,018 |
 | Arrabbiata | Champignonschnitzel | 6 | 33 | 31 | 2,80 | 0,018 |
-| Spinatspatzlen | Chilli con carne | 3 | 16 | 18 | 4,97 | 0,021 |
-| Tortellini mit Schinken-Rahm | Schweinsschopf | 4 | 21 | 25 | 3,63 | 0,022 |
-| Spinatspatzlen | Hühnerhaxlen | 3 | 16 | 19 | 4,71 | 0,024 |
-| Nudel mit Ragu | Wienerschnitzel | 4 | 29 | 24 | 2,74 | 0,056 |
-| Tortellini mit Schinken-Rahm | Hühnerbrust | 4 | 21 | 34 | 2,67 | 0,058 |
-| Amatriciana | Schweinsschnitzel | 3 | 19 | 23 | 3,27 | 0,061 |
-| Hirten | Hühnerbrust | 5 | 31 | 34 | 2,26 | 0,066 |
-| Nudel mit Käsesoße | Wienerschnitzel | 4 | 31 | 24 | 2,56 | 0,068 |
-| Nudel mit Ragu | Truthahnbraten | 4 | 29 | 27 | 2,44 | 0,079 |
+| Spinatspatzlen | Chilli con carne | 3 | 16 | 18 | 4,98 | 0,021 |
+| Tortellini mit Schinken-Rahm | Schweinsschopf | 4 | 21 | 25 | 3,64 | 0,022 |
+| Spinatspatzlen | Hühnerhaxlen | 3 | 16 | 19 | 4,72 | 0,024 |
+| Nudel mit Ragu | Wienerschnitzel | 4 | 29 | 24 | 2,75 | 0,055 |
+| Tortellini mit Schinken-Rahm | Hühnerbrust | 4 | 21 | 34 | 2,68 | 0,058 |
+| Hirten | Hühnerbrust | 5 | 31 | 34 | 2,27 | 0,066 |
+| Nudel mit Käsesoße | Wienerschnitzel | 4 | 31 | 24 | 2,57 | 0,068 |
+| Amatriciana | Schweinsschnitzel | 3 | 20 | 23 | 3,12 | 0,069 |
+| Nudel mit Ragu | Truthahnbraten | 4 | 29 | 27 | 2,44 | 0,078 |
 | Arrabbiata | Schweinsfilet | 4 | 33 | 24 | 2,41 | 0,082 |
 | Hirten | Schweinskotelett | 3 | 31 | 17 | 2,72 | 0,097 |
-| Aglio olio | Champignonschnitzel | 4 | 29 | 31 | 2,12 | 0,116 |
-| Lasagne | Truthahnschnitzel | 3 | 23 | 26 | 2,39 | 0,128 |
-| Nudel mit Thunfischsoße | Schweinsschnitzel | 3 | 27 | 23 | 2,30 | 0,139 |
+| Aglio olio | Champignonschnitzel | 4 | 29 | 31 | 2,13 | 0,116 |
+| Lasagne | Truthahnschnitzel | 3 | 23 | 26 | 2,40 | 0,127 |
+| Nudel mit Thunfischsoße | Schweinsschnitzel | 3 | 27 | 23 | 2,31 | 0,139 |
 | Arrabbiata | Leberkas | 3 | 33 | 20 | 2,17 | 0,159 |
-| Nudel mit Käsesoße | Schweinsschnitzel | 3 | 31 | 23 | 2,01 | 0,187 |
-| Nudel Mammarosa | Champignonschnitzel | 3 | 26 | 31 | 1,78 | 0,237 |
-| Hirten | Truthahnschnitzel | 3 | 31 | 26 | 1,78 | 0,238 |
+| Nudel mit Käsesoße | Schweinsschnitzel | 3 | 31 | 23 | 2,01 | 0,186 |
+| Nudel Mammarosa | Champignonschnitzel | 3 | 26 | 31 | 1,78 | 0,236 |
+| Hirten | Truthahnschnitzel | 3 | 31 | 26 | 1,78 | 0,237 |
 
 ## 5. Saisonalität
 
@@ -472,148 +472,148 @@ Mutual Information zwischen den Kategorien vs. Erwartung bei zufälliger Zuordnu
 
 Fastenzeiten in den Daten: 2025: 05.03.–20.04., 2026: 18.02.–05.04.. Fisch = jede Hauptspeise, die als Fisch gilt (inkl. Scombri).
 
-**Hauptspeise** (Fastentage n=64, sonst n=415; Gerichte mit ≥ 2 Fastentagen):
+**Hauptspeise** (Fastentage n=64, sonst n=416; Gerichte mit ≥ 2 Fastentagen):
 
 | Gericht | Fastenzeit | sonst | Lift | p |
 |---|---|---|---|---|
 | Scombri | 4,7 % (3) | 0,0 % (0) | nur Fastenzeit | 0,002 |
-| Fisch | 15,6 % (10) | 0,7 % (3) | 21,61 | < 0,001 |
-| Truthahnbraten | 9,4 % (6) | 5,1 % (21) | 1,85 | 0,143 |
-| Currywurst | 3,1 % (2) | 1,7 % (7) | 1,85 | 0,343 |
-| Zigeunerschnitzel | 3,1 % (2) | 2,2 % (9) | 1,44 | 0,443 |
-| Schweinskotelett | 4,7 % (3) | 3,4 % (14) | 1,39 | 0,401 |
-| Schweinsfilet | 6,2 % (4) | 4,8 % (20) | 1,30 | 0,402 |
-| Chilli con carne | 4,7 % (3) | 3,6 % (15) | 1,30 | 0,439 |
-| Zwiebelrostbraten | 3,1 % (2) | 2,7 % (11) | 1,18 | 0,534 |
-| Champignonschnitzel | 6,2 % (4) | 6,5 % (27) | 0,96 | 0,609 |
-| Wienerschnitzel | 4,7 % (3) | 5,3 % (22) | 0,88 | 0,668 |
-| Truthahnschnitzel | 4,7 % (3) | 5,5 % (23) | 0,85 | 0,694 |
+| Fisch | 15,6 % (10) | 1,0 % (4) | 16,25 | < 0,001 |
+| Truthahnbraten | 9,4 % (6) | 5,0 % (21) | 1,86 | 0,141 |
+| Currywurst | 3,1 % (2) | 1,7 % (7) | 1,86 | 0,342 |
+| Zigeunerschnitzel | 3,1 % (2) | 2,2 % (9) | 1,44 | 0,442 |
+| Schweinskotelett | 4,7 % (3) | 3,4 % (14) | 1,39 | 0,400 |
+| Chilli con carne | 4,7 % (3) | 3,6 % (15) | 1,30 | 0,438 |
+| Schweinsfilet | 6,2 % (4) | 4,8 % (20) | 1,30 | 0,400 |
+| Zwiebelrostbraten | 3,1 % (2) | 2,6 % (11) | 1,18 | 0,533 |
+| Champignonschnitzel | 6,2 % (4) | 6,5 % (27) | 0,96 | 0,608 |
+| Wienerschnitzel | 4,7 % (3) | 5,3 % (22) | 0,89 | 0,666 |
+| Truthahnschnitzel | 4,7 % (3) | 5,5 % (23) | 0,85 | 0,693 |
 
-**Vorspeise** (Fastentage n=64, sonst n=414; Gerichte mit ≥ 2 Fastentagen):
-
-| Gericht | Fastenzeit | sonst | Lift | p |
-|---|---|---|---|---|
-| Amatriciana | 6,2 % (4) | 3,6 % (15) | 1,72 | 0,244 |
-| Nudel mit Lachs | 3,1 % (2) | 1,9 % (8) | 1,62 | 0,395 |
-| Spinatspatzlen | 4,7 % (3) | 3,1 % (13) | 1,49 | 0,364 |
-| Spinatcannelloni | 3,1 % (2) | 2,2 % (9) | 1,44 | 0,444 |
-| Nudel mit Ragu | 7,8 % (5) | 5,8 % (24) | 1,35 | 0,346 |
-| Schlutzer | 6,2 % (4) | 4,8 % (20) | 1,29 | 0,404 |
-| Pizzastrudel | 3,1 % (2) | 2,4 % (10) | 1,29 | 0,491 |
-| Nudel mit Käsesoße | 7,8 % (5) | 6,3 % (26) | 1,24 | 0,402 |
-| Aglio olio | 6,2 % (4) | 6,0 % (25) | 1,04 | 0,556 |
-| Gnocchi mit Tomatensoße | 3,1 % (2) | 3,4 % (14) | 0,92 | 0,652 |
-| Lasagne | 4,7 % (3) | 5,1 % (21) | 0,92 | 0,641 |
-| Arrabbiata | 6,2 % (4) | 7,0 % (29) | 0,89 | 0,661 |
-
-**Beilage** (Fastentage n=64, sonst n=416; Gerichte mit ≥ 2 Fastentagen):
+**Vorspeise** (Fastentage n=64, sonst n=415; Gerichte mit ≥ 2 Fastentagen):
 
 | Gericht | Fastenzeit | sonst | Lift | p |
 |---|---|---|---|---|
-| Salzkartoffeln | 4,7 % (3) | 1,9 % (8) | 2,44 | 0,172 |
-| Kartoffelgratin | 9,4 % (6) | 4,6 % (19) | 2,05 | 0,106 |
-| Plent | 7,8 % (5) | 4,1 % (17) | 1,91 | 0,160 |
-| Röstkartoffeln | 4,7 % (3) | 2,6 % (11) | 1,77 | 0,284 |
-| Kartoffelsalat | 10,9 % (7) | 7,5 % (31) | 1,47 | 0,237 |
-| Püree | 12,5 % (8) | 9,6 % (40) | 1,30 | 0,306 |
-| Kroketten | 6,2 % (4) | 6,0 % (25) | 1,04 | 0,553 |
-| Reis | 20,3 % (13) | 22,6 % (94) | 0,90 | 0,683 |
-| Spatzlen | 9,4 % (6) | 10,6 % (44) | 0,89 | 0,671 |
-| Pommes | 7,8 % (5) | 13,9 % (58) | 0,56 | 0,935 |
-| Ofenkartoffeln | 3,1 % (2) | 8,9 % (37) | 0,35 | 0,974 |
+| Amatriciana | 6,2 % (4) | 3,9 % (16) | 1,62 | 0,274 |
+| Nudel mit Lachs | 3,1 % (2) | 1,9 % (8) | 1,62 | 0,394 |
+| Spinatspatzlen | 4,7 % (3) | 3,1 % (13) | 1,50 | 0,363 |
+| Spinatcannelloni | 3,1 % (2) | 2,2 % (9) | 1,44 | 0,443 |
+| Nudel mit Ragu | 7,8 % (5) | 5,8 % (24) | 1,35 | 0,345 |
+| Schlutzer | 6,2 % (4) | 4,8 % (20) | 1,30 | 0,402 |
+| Pizzastrudel | 3,1 % (2) | 2,4 % (10) | 1,30 | 0,490 |
+| Nudel mit Käsesoße | 7,8 % (5) | 6,3 % (26) | 1,25 | 0,401 |
+| Aglio olio | 6,2 % (4) | 6,0 % (25) | 1,04 | 0,554 |
+| Lasagne | 4,7 % (3) | 5,1 % (21) | 0,93 | 0,640 |
+| Gnocchi mit Tomatensoße | 3,1 % (2) | 3,4 % (14) | 0,93 | 0,651 |
+| Arrabbiata | 6,2 % (4) | 7,0 % (29) | 0,89 | 0,660 |
+
+**Beilage** (Fastentage n=64, sonst n=417; Gerichte mit ≥ 2 Fastentagen):
+
+| Gericht | Fastenzeit | sonst | Lift | p |
+|---|---|---|---|---|
+| Salzkartoffeln | 4,7 % (3) | 2,2 % (9) | 2,17 | 0,208 |
+| Kartoffelgratin | 9,4 % (6) | 4,6 % (19) | 2,06 | 0,105 |
+| Plent | 7,8 % (5) | 4,1 % (17) | 1,92 | 0,159 |
+| Röstkartoffeln | 4,7 % (3) | 2,6 % (11) | 1,78 | 0,283 |
+| Kartoffelsalat | 10,9 % (7) | 7,4 % (31) | 1,47 | 0,235 |
+| Püree | 12,5 % (8) | 9,6 % (40) | 1,30 | 0,304 |
+| Kroketten | 6,2 % (4) | 6,0 % (25) | 1,04 | 0,551 |
+| Reis | 20,3 % (13) | 22,5 % (94) | 0,90 | 0,680 |
+| Spatzlen | 9,4 % (6) | 10,6 % (44) | 0,89 | 0,669 |
+| Pommes | 7,8 % (5) | 13,9 % (58) | 0,56 | 0,934 |
+| Ofenkartoffeln | 3,1 % (2) | 8,9 % (37) | 0,35 | 0,973 |
 
 ### Sommer (Jun–Aug) vs Winter (Dez–Feb)
 
-**Vorspeise** (Sommertage n=106, Wintertage n=109):
+**Vorspeise** (Sommertage n=106, Wintertage n=110):
 
 | Gericht | Sommer | Winter | p (zweiseitig) |
 |---|---|---|---|
-| Nudel mit Pesto | 5,7 % (6) | 1,8 % (2) | 0,271 |
-| Hirten | 8,5 % (9) | 5,5 % (6) | 0,569 |
-| Aglio olio | 6,6 % (7) | 4,6 % (5) | 0,737 |
-| Lasagne | 4,7 % (5) | 2,8 % (3) | 0,696 |
-| Tortellini mit Schinken-Rahm | 4,7 % (5) | 2,8 % (3) | 0,696 |
-| Gnocchi mit Tomatensoße | 3,8 % (4) | 1,8 % (2) | 0,662 |
-| Nudel mit Thunfischsoße | 5,7 % (6) | 7,3 % (8) | 0,832 |
-| Spinatspatzlen | 2,8 % (3) | 4,6 % (5) | 0,757 |
-| Pizzastrudel | 1,9 % (2) | 3,7 % (4) | 0,714 |
-| Fleischcannelloni | 0,0 % (0) | 1,8 % (2) | 0,514 |
-| Nudel mit Ragu | 4,7 % (5) | 7,3 % (8) | 0,617 |
-| Käseknödel | 0,9 % (1) | 3,7 % (4) | 0,393 |
+| Nudel mit Pesto | 5,7 % (6) | 1,8 % (2) | 0,265 |
+| Hirten | 8,5 % (9) | 5,5 % (6) | 0,557 |
+| Aglio olio | 6,6 % (7) | 4,5 % (5) | 0,725 |
+| Lasagne | 4,7 % (5) | 2,7 % (3) | 0,686 |
+| Tortellini mit Schinken-Rahm | 4,7 % (5) | 2,7 % (3) | 0,686 |
+| Gnocchi mit Tomatensoße | 3,8 % (4) | 1,8 % (2) | 0,653 |
+| Nudel mit Thunfischsoße | 5,7 % (6) | 7,3 % (8) | 0,845 |
+| Spinatspatzlen | 2,8 % (3) | 4,5 % (5) | 0,767 |
+| Pizzastrudel | 1,9 % (2) | 3,6 % (4) | 0,723 |
+| Fleischcannelloni | 0,0 % (0) | 1,8 % (2) | 0,519 |
+| Nudel mit Ragu | 4,7 % (5) | 7,3 % (8) | 0,628 |
+| Käseknödel | 0,9 % (1) | 3,6 % (4) | 0,399 |
 
 Signifikant (p < 0,05): _keine_
 
-**Hauptspeise** (Sommertage n=106, Wintertage n=109):
+**Hauptspeise** (Sommertage n=106, Wintertage n=110):
 
 | Gericht | Sommer | Winter | p (zweiseitig) |
 |---|---|---|---|
-| Truthahnschnitzel | 10,4 % (11) | 4,6 % (5) | 0,190 |
-| Schweinsschnitzel | 8,5 % (9) | 4,6 % (5) | 0,394 |
-| Rindsschnitzel | 2,8 % (3) | 0,0 % (0) | 0,240 |
-| Leberkas | 4,7 % (5) | 2,8 % (3) | 0,696 |
-| Cordon Bleu | 3,8 % (4) | 1,8 % (2) | 0,662 |
-| Schweinsschnitzel mit Kräuterrahmsoße | 1,9 % (2) | 0,0 % (0) | 0,486 |
-| Hauswurst | 2,8 % (3) | 4,6 % (5) | 0,757 |
-| Schweinsfilet | 2,8 % (3) | 4,6 % (5) | 0,757 |
-| Zigeunerschnitzel | 1,9 % (2) | 3,7 % (4) | 0,714 |
-| Gekochtes Rindfleisch | 0,0 % (0) | 1,8 % (2) | 0,514 |
-| Hackbraten | 0,0 % (0) | 1,8 % (2) | 0,514 |
-| Truthahngeschnetzeltes | 4,7 % (5) | 9,2 % (10) | 0,328 |
+| Truthahnschnitzel | 10,4 % (11) | 4,5 % (5) | 0,184 |
+| Schweinsschnitzel | 8,5 % (9) | 4,5 % (5) | 0,384 |
+| Rindsschnitzel | 2,8 % (3) | 0,0 % (0) | 0,236 |
+| Leberkas | 4,7 % (5) | 2,7 % (3) | 0,686 |
+| Cordon Bleu | 3,8 % (4) | 1,8 % (2) | 0,653 |
+| Schweinsschnitzel mit Kräuterrahmsoße | 1,9 % (2) | 0,0 % (0) | 0,482 |
+| Hauswurst | 2,8 % (3) | 4,5 % (5) | 0,767 |
+| Schweinsfilet | 2,8 % (3) | 4,5 % (5) | 0,767 |
+| Zigeunerschnitzel | 1,9 % (2) | 3,6 % (4) | 0,723 |
+| Gekochtes Rindfleisch | 0,0 % (0) | 1,8 % (2) | 0,519 |
+| Hackbraten | 0,0 % (0) | 1,8 % (2) | 0,519 |
+| Truthahngeschnetzeltes | 4,7 % (5) | 9,1 % (10) | 0,337 |
 
 Signifikant (p < 0,05): _keine_
 
-**Beilage** (Sommertage n=106, Wintertage n=110):
+**Beilage** (Sommertage n=106, Wintertage n=111):
 
 | Gericht | Sommer | Winter | p (zweiseitig) |
 |---|---|---|---|
-| Ofenkartoffeln | 12,3 % (13) | 5,5 % (6) | 0,144 |
-| Pommes | 17,0 % (18) | 13,6 % (15) | 0,649 |
-| Kartoffelsalat | 9,4 % (10) | 7,3 % (8) | 0,753 |
-| Bratkartoffeln | 2,8 % (3) | 0,9 % (1) | 0,597 |
-| Röstkartoffeln | 3,8 % (4) | 2,7 % (3) | 0,960 |
-| Röstinchen | 0,9 % (1) | 0,0 % (0) | 0,981 |
-| Kroketten | 4,7 % (5) | 6,4 % (7) | 0,825 |
-| Kartoffelgratin | 3,8 % (4) | 5,5 % (6) | 0,800 |
-| Spatzlen | 8,5 % (9) | 10,9 % (12) | 0,727 |
-| Plent | 2,8 % (3) | 5,5 % (6) | 0,545 |
-| Kartoffelstampf | 0,9 % (1) | 3,6 % (4) | 0,399 |
-| Salzkartoffeln | 0,0 % (0) | 2,7 % (3) | 0,264 |
+| Ofenkartoffeln | 12,3 % (13) | 5,4 % (6) | 0,138 |
+| Pommes | 17,0 % (18) | 13,5 % (15) | 0,631 |
+| Kartoffelsalat | 9,4 % (10) | 7,2 % (8) | 0,739 |
+| Bratkartoffeln | 2,8 % (3) | 0,9 % (1) | 0,591 |
+| Röstkartoffeln | 3,8 % (4) | 2,7 % (3) | 0,950 |
+| Röstinchen | 0,9 % (1) | 0,0 % (0) | 0,977 |
+| Kroketten | 4,7 % (5) | 6,3 % (7) | 0,837 |
+| Kartoffelgratin | 3,8 % (4) | 5,4 % (6) | 0,811 |
+| Spatzlen | 8,5 % (9) | 10,8 % (12) | 0,743 |
+| Plent | 2,8 % (3) | 5,4 % (6) | 0,554 |
+| Kartoffelstampf | 0,9 % (1) | 3,6 % (4) | 0,404 |
+| Salzkartoffeln | 0,0 % (0) | 3,6 % (4) | 0,137 |
 
 Signifikant (p < 0,05): _keine_
 
 ### Monate (Anteil der servierten Tage, Top 10)
 
-**Vorspeise** (Tage je Monat: Jan 30, Feb 40, Mär 42, Apr 34, Mai 39, Jun 39, Jul 45, Aug 22, Sep 43, Okt 49, Nov 56, Dez 39)
+**Vorspeise** (Tage je Monat: Jan 30, Feb 40, Mär 42, Apr 34, Mai 39, Jun 39, Jul 45, Aug 22, Sep 43, Okt 49, Nov 56, Dez 40)
 
 | Gericht | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Arrabbiata | 10 | 8 | 5 | 6 | 5 | 8 | 7 | 9 | 7 | 4 | 7 | 10 |
 | Hirten | · | 8 | 7 | 3 | 8 | 8 | 7 | 14 | 9 | 6 | 4 | 8 |
-| Nudel mit Käsesoße | 7 | 8 | 7 | 3 | 10 | 10 | 4 | 5 | 7 | 10 | 4 | 3 |
+| Nudel mit Käsesoße | 7 | 8 | 7 | 3 | 10 | 10 | 4 | 5 | 7 | 10 | 4 | 2 |
 | Aglio olio | 10 | · | 7 | 6 | 5 | 5 | 4 | 14 | 5 | 8 | 7 | 5 |
 | Nudel mit Ragu | 7 | 8 | 5 | 9 | 5 | 3 | 9 | · | 7 | 6 | 5 | 8 |
 | Nudel mit Thunfischsoße | 7 | 10 | 2 | 6 | 5 | 5 | 4 | 9 | 2 | 8 | 5 | 5 |
 | Nudel Mammarosa | 3 | 5 | 5 | 3 | 3 | 8 | 4 | 5 | 7 | 4 | 7 | 10 |
 | Lasagne | 3 | · | 5 | 6 | 8 | 5 | 7 | · | 5 | 8 | 5 | 5 |
 | Schlutzer | 7 | 2 | 7 | 3 | 8 | 3 | 9 | 5 | 5 | 6 | 2 | 5 |
-| Tortellini mit Schinken-Rahm | 3 | 2 | 2 | 6 | 10 | 5 | 4 | 5 | 2 | 6 | 4 | 3 |
+| Tortellini mit Schinken-Rahm | 3 | 2 | 2 | 6 | 10 | 5 | 4 | 5 | 2 | 6 | 4 | 2 |
 
-**Hauptspeise** (Tage je Monat: Jan 30, Feb 40, Mär 42, Apr 34, Mai 39, Jun 39, Jul 45, Aug 22, Sep 44, Okt 49, Nov 56, Dez 39)
+**Hauptspeise** (Tage je Monat: Jan 30, Feb 40, Mär 42, Apr 34, Mai 39, Jun 39, Jul 45, Aug 22, Sep 44, Okt 49, Nov 56, Dez 40)
 
 | Gericht | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Hühnerbrust | 10 | 5 | 10 | 3 | 10 | 8 | 7 | · | 9 | 6 | 7 | 8 |
 | Champignonschnitzel | 3 | 8 | 5 | 9 | 8 | 5 | 4 | 9 | 7 | 8 | 4 | 10 |
-| Truthahngeschnetzeltes | 7 | 8 | 5 | 3 | 10 | 5 | 4 | 5 | 5 | 6 | 5 | 13 |
+| Truthahngeschnetzeltes | 7 | 8 | 5 | 3 | 10 | 5 | 4 | 5 | 5 | 6 | 5 | 12 |
 | Truthahnbraten | · | 5 | 10 | 9 | · | · | 4 | 14 | 7 | 6 | 9 | 5 |
 | Truthahnschnitzel | 7 | 2 | 5 | 3 | 8 | 18 | 7 | 5 | 5 | 2 | 2 | 5 |
 | Schweinsschopf | 7 | 8 | 2 | 6 | 3 | · | 9 | 9 | 5 | 6 | 5 | 5 |
 | Wienerschnitzel | · | 10 | 2 | 3 | 5 | 3 | 9 | 5 | 9 | 6 | 4 | 5 |
 | Schweinsfilet | 3 | 5 | 5 | 9 | 8 | 3 | 4 | · | 5 | 4 | 7 | 5 |
 | Schweinsschnitzel | 3 | 5 | 2 | 3 | 3 | 8 | 9 | 9 | 2 | 4 | 5 | 5 |
-| Leberkas | 7 | · | 2 | 6 | 5 | 5 | 4 | 5 | 5 | 6 | 5 | 3 |
+| Leberkas | 7 | · | 2 | 6 | 5 | 5 | 4 | 5 | 5 | 6 | 5 | 2 |
 
-**Beilage** (Tage je Monat: Jan 30, Feb 40, Mär 42, Apr 34, Mai 39, Jun 39, Jul 45, Aug 22, Sep 44, Okt 49, Nov 56, Dez 40)
+**Beilage** (Tage je Monat: Jan 30, Feb 40, Mär 42, Apr 34, Mai 39, Jun 39, Jul 45, Aug 22, Sep 44, Okt 49, Nov 56, Dez 41)
 
 | Gericht | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -622,26 +622,26 @@ Signifikant (p < 0,05): _keine_
 | Spatzlen | 10 | 8 | 10 | 12 | 13 | 5 | 9 | 14 | 11 | 10 | 11 | 15 |
 | Püree | 10 | 12 | 12 | 12 | 18 | 8 | 7 | 14 | 7 | 8 | 11 | 5 |
 | Ofenkartoffeln | 3 | 8 | 2 | 6 | 5 | 13 | 13 | 9 | 14 | 8 | 9 | 5 |
-| Kartoffelsalat | 3 | 10 | 5 | 9 | 8 | 13 | 9 | 5 | 9 | 8 | 7 | 8 |
+| Kartoffelsalat | 3 | 10 | 5 | 9 | 8 | 13 | 9 | 5 | 9 | 8 | 7 | 7 |
 | Kroketten | 7 | 8 | 7 | 6 | 3 | 8 | 2 | 5 | 7 | 6 | 9 | 5 |
 | Kartoffelgratin | 3 | 8 | 10 | 6 | 8 | 5 | 4 | · | 2 | 4 | 5 | 5 |
-| Plent | 7 | 2 | 7 | 6 | 3 | 3 | 4 | · | 5 | 4 | 5 | 8 |
+| Plent | 7 | 2 | 7 | 6 | 3 | 3 | 4 | · | 5 | 4 | 5 | 7 |
 | Röstkartoffeln | 3 | 2 | 2 | 6 | 3 | 8 | 2 | · | 2 | 2 | 2 | 2 |
 
 ### Weihnachtszeit (1.–23. Dezember)
 
-- **Vorspeise** (Dezembertage n=39): Fleischcannelloni 2× (5 % vs 0 % sonst, p = 0,019); Pizzastrudel 2× (5 % vs 2 % sonst, p = 0,256); Nudel Mammarosa 4× (10 % vs 5 % sonst, p = 0,158); Arrabbiata 4× (10 % vs 7 % sonst, p = 0,281)
-- **Hauptspeise** (Dezembertage n=39): Sparerips 2× (5 % vs 2 % sonst, p = 0,163); Hauswurst 3× (8 % vs 3 % sonst, p = 0,118); Truthahngeschnetzeltes 5× (13 % vs 6 % sonst, p = 0,093); Hühnerhaxlen 3× (8 % vs 4 % sonst, p = 0,198); Zwiebelrostbraten 2× (5 % vs 2 % sonst, p = 0,286); Champignonschnitzel 4× (10 % vs 6 % sonst, p = 0,243)
-- **Beilage** (Dezembertage n=40): Kartoffelstampf 2× (5 % vs 2 % sonst, p = 0,169); Plent 3× (8 % vs 4 % sonst, p = 0,276)
+- **Vorspeise** (Dezembertage n=40): Fleischcannelloni 2× (5 % vs 0 % sonst, p = 0,020); Pizzastrudel 2× (5 % vs 2 % sonst, p = 0,265); Nudel Mammarosa 4× (10 % vs 5 % sonst, p = 0,168); Arrabbiata 4× (10 % vs 7 % sonst, p = 0,296)
+- **Hauptspeise** (Dezembertage n=40): Sparerips 2× (5 % vs 2 % sonst, p = 0,169); Hauswurst 3× (8 % vs 3 % sonst, p = 0,124); Truthahngeschnetzeltes 5× (12 % vs 6 % sonst, p = 0,100); Hühnerhaxlen 3× (8 % vs 4 % sonst, p = 0,207); Zwiebelrostbraten 2× (5 % vs 2 % sonst, p = 0,296); Champignonschnitzel 4× (10 % vs 6 % sonst, p = 0,256)
+- **Beilage** (Dezembertage n=41): Kartoffelstampf 2× (5 % vs 2 % sonst, p = 0,175); Salzkartoffeln 2× (5 % vs 2 % sonst, p = 0,273); Plent 3× (7 % vs 4 % sonst, p = 0,288)
 - Letztes Menü vor Weihnachten 2024 (19.12.): Lasagne / Truthahngeschnetzeltes / Spatzlen
 - Letztes Menü vor Weihnachten 2025 (19.12.): Nudel Mammarosa / Cordon Bleu / Kartoffelsalat
-- Letztes Menü vor Weihnachten 2026 (17.12.): Hirten / Sparerips / Pommes
+- Letztes Menü vor Weihnachten 2026 (18.12.): Amatriciana / Lachsfilet / Salzkartoffeln
 
 ## 6. Trends (2026 vs. 2024, 2025)
 
 - **Vorspeise neu 2026** (12): Gnocchi mit Gorgonzolasoße (2×), Spinatknödel mit Käsesoße (2×), Gnocchi mit Kräutersauce (1×), Gnocchi mit Lachs (1×), Käse-Sofficini mit Tomantensoße (1×), Nudel mit Schinken-Rahm (1×), Pilzrisotto (1×), Spargelrisotto (1×), Speck-Zwiebel-Kuchen (1×), Spinatravioli mit Schinken-Rahm (1×), Tomatenrisotto (1×), Truthahn-Gemüse-Risotto (1×)
 - **Vorspeise verschwunden 2026** (24): Fleischcannelloni (3×), Ravioli mit Parmesan-Butter (3×), Tomatenrisotto mit Mozzarella (3×), Gulaschsuppe (2×), Nudelsalat (2×), Omelett mit Schinken und Käse (2×), Plentauflauf (2×), Ravioli (2×), Fleischsuppe (1×), Gemüselasagne (1×), Gnocchi (1×), Gnocchi mit Ragu (1×), Kürbisrisotto (1×), Nudel mit Lachs und Tomantensoße (1×), Nudel mit Tomatensoße (1×), Nudel mit Tomatensoße und Schinken (1×), Putanesca (1×), Ravioli mit Käsesoße (1×), Ravioli mit Tomantensoße (1×), Reissalat (1×), Schlutzer Schinken-Rahm (1×), Schupfnudel mit Lachs (1×), Schüttelbrot-Risotto mit Speckstreifen (1×), Spinatknödel mit Gorgonzolasoße (1×)
-- **Hauptspeise neu 2026** (14): Vitello tonnato (3×), Forelle (2×), Frittiertes Pangasiusfilet (2×), Hamburger (2×), Kalbsgulasch (2×), Schweinsfilet mit Pfeffersoße (2×), 1/2 Brathuhn (1×), Fleischkrapfln (1×), Hirschgulasch (1×), Lammbraten (1×), Pangasiusfilet mit Kräuterrahmsoße (1×), Panierter Pangasius (1×), Spiegelei (1×), Surfleisch (1×)
+- **Hauptspeise neu 2026** (15): Vitello tonnato (3×), Forelle (2×), Frittiertes Pangasiusfilet (2×), Hamburger (2×), Kalbsgulasch (2×), Schweinsfilet mit Pfeffersoße (2×), 1/2 Brathuhn (1×), Fleischkrapfln (1×), Hirschgulasch (1×), Lachsfilet (1×), Lammbraten (1×), Pangasiusfilet mit Kräuterrahmsoße (1×), Panierter Pangasius (1×), Spiegelei (1×), Surfleisch (1×)
 - **Hauptspeise verschwunden 2026** (7): Pizzaiolaschnitzel (5×), Knödel (3×), Rotbarschfilet (2×), Frittiertes Schollenfilet (1×), Pangasiusfilet (1×), Paprika-Schweinegulasch (1×), Saures Rindfleisch (1×)
 - **Beilage neu 2026** (4): Wedges (8×), Röstinchen (4×), Kartoffel-Käse-Kroketten (1×), Knödel (1×)
 - **Beilage verschwunden 2026** (3): Gulasch (3×), Safranreis (1×), Zucchini (1×)
@@ -659,14 +659,14 @@ Signifikant (p < 0,05): _keine_
 | Vorspeise | Nudel mit Thunfischsoße | ↓ | 6,4 % | 4,9 % |
 | Vorspeise | Aglio olio | ↓ | 6,8 % | 5,8 % |
 | Vorspeise | Nudel mit Ragu | ↓ | 6,4 % | 5,3 % |
-| Vorspeise | Amatriciana | ↓ | 4,5 % | 3,6 % |
+| Vorspeise | Arrabbiata | ↓ | 7,3 % | 6,6 % |
 | Hauptspeise | Sparerips | ↑ | 0,5 % | 3,1 % |
 | Hauptspeise | Rindsschnitzel | ↑ | 0,5 % | 1,8 % |
 | Hauptspeise | Currywurst | ↑ | 1,4 % | 2,7 % |
-| Hauptspeise | Cordon Bleu | ↑ | 2,3 % | 3,6 % |
+| Hauptspeise | Cordon Bleu | ↑ | 2,3 % | 3,5 % |
 | Hauptspeise | Hühnerhaxlen | ↑ | 3,2 % | 4,4 % |
 | Hauptspeise | Schweinskotelett | ↓ | 5,4 % | 1,3 % |
-| Hauptspeise | Truthahnschnitzel | ↓ | 7,2 % | 3,6 % |
+| Hauptspeise | Truthahnschnitzel | ↓ | 7,2 % | 3,5 % |
 | Hauptspeise | Schweinsschnitzel | ↓ | 5,9 % | 4,0 % |
 | Hauptspeise | Pizzaiolaschnitzel | ↓ | 1,8 % | 0,0 % |
 | Hauptspeise | Champignonschnitzel | ↓ | 7,2 % | 5,8 % |
@@ -674,9 +674,9 @@ Signifikant (p < 0,05): _keine_
 | Beilage | Spatzlen | ↑ | 8,1 % | 11,5 % |
 | Beilage | Kartoffelsalat | ↑ | 6,8 % | 9,7 % |
 | Beilage | Bratkartoffeln | ↑ | 0,5 % | 2,2 % |
-| Beilage | Pommes | ↑ | 12,7 % | 14,2 % |
+| Beilage | Pommes | ↑ | 12,7 % | 14,1 % |
 | Beilage | Ofenkartoffeln | ↓ | 10,4 % | 5,3 % |
-| Beilage | Reis | ↓ | 24,4 % | 20,4 % |
+| Beilage | Reis | ↓ | 24,4 % | 20,3 % |
 | Beilage | Kartoffelgratin | ↓ | 7,2 % | 3,5 % |
 | Beilage | Plent | ↓ | 5,4 % | 4,0 % |
 | Beilage | Röstkartoffeln | ↓ | 3,2 % | 2,2 % |
@@ -687,9 +687,9 @@ Mittlerer Log-Loss einer reinen Häufigkeitsprognose für jeden Tag 2026 (nur Ve
 
 | Kategorie | 30 T | 60 T | 90 T | 180 T | 365 T | ∞ (ungewichtet) |
 |---|---|---|---|---|---|---|
-| Vorspeise | 3,769 | 3,623 | 3,566 | 3,522 | 3,518 | 3,535 |
-| Hauptspeise | 3,743 | 3,651 | 3,618 | 3,597 | 3,601 | 3,622 |
-| Beilage | 2,636 | 2,573 | 2,556 | 2,551 | 2,559 | 2,578 |
+| Vorspeise | 3,771 | 3,624 | 3,567 | 3,522 | 3,517 | 3,534 |
+| Hauptspeise | 3,747 | 3,658 | 3,626 | 3,608 | 3,614 | 3,637 |
+| Beilage | 2,643 | 2,580 | 2,563 | 2,557 | 2,565 | 2,583 |
 
 Aktualitätsgewichtung: beste Halbwertszeit (Log-Loss, Tage) – Vorspeise 365, Hauptspeise 180, Beilage 180.
 
@@ -699,9 +699,9 @@ Aktualitätsgewichtung: beste Halbwertszeit (Log-Loss, Tage) – Vorspeise 365, 
 
 | Gericht | 2024 | 2025 | 2026 |
 |---|---|---|---|
-| Arrabbiata | 6,1 % | 7,3 % | 6,7 % |
+| Arrabbiata | 6,1 % | 7,3 % | 6,6 % |
 | Hirten | 6,1 % | 5,9 % | 7,1 % |
-| Nudel mit Käsesoße | 3,0 % | 6,8 % | 6,7 % |
+| Nudel mit Käsesoße | 3,0 % | 6,8 % | 6,6 % |
 | Aglio olio | 3,0 % | 6,8 % | 5,8 % |
 | Nudel mit Ragu | 9,1 % | 6,4 % | 5,3 % |
 | Nudel mit Thunfischsoße | 6,1 % | 6,4 % | 4,9 % |
@@ -709,11 +709,11 @@ Aktualitätsgewichtung: beste Halbwertszeit (Log-Loss, Tage) – Vorspeise 365, 
 | Lasagne | 6,1 % | 4,1 % | 5,8 % |
 | Schlutzer | 3,0 % | 5,5 % | 4,9 % |
 | Tortellini mit Schinken-Rahm | 0,0 % | 3,6 % | 5,8 % |
-| Amatriciana | 3,0 % | 4,5 % | 3,6 % |
+| Amatriciana | 3,0 % | 4,5 % | 4,0 % |
 | Nudel mit Pesto | 3,0 % | 3,2 % | 4,0 % |
 | Gnocchi mit Tomatensoße | 0,0 % | 2,7 % | 4,4 % |
 | Spinatspatzlen | 3,0 % | 4,5 % | 2,2 % |
-| Pizzastrudel | 3,0 % | 2,3 % | 2,7 % |
+| Pizzastrudel | 3,0 % | 2,3 % | 2,6 % |
 
 **Hauptspeise**
 
@@ -721,35 +721,35 @@ Aktualitätsgewichtung: beste Halbwertszeit (Log-Loss, Tage) – Vorspeise 365, 
 |---|---|---|---|
 | Hühnerbrust | 6,1 % | 7,2 % | 7,1 % |
 | Champignonschnitzel | 6,1 % | 7,2 % | 5,8 % |
-| Truthahngeschnetzeltes | 6,1 % | 5,9 % | 6,7 % |
+| Truthahngeschnetzeltes | 6,1 % | 5,9 % | 6,6 % |
 | Truthahnbraten | 12,1 % | 5,0 % | 5,3 % |
-| Truthahnschnitzel | 6,1 % | 7,2 % | 3,6 % |
+| Truthahnschnitzel | 6,1 % | 7,2 % | 3,5 % |
 | Schweinsschopf | 9,1 % | 5,0 % | 4,9 % |
 | Wienerschnitzel | 3,0 % | 5,4 % | 5,3 % |
 | Schweinsfilet | 6,1 % | 5,4 % | 4,4 % |
 | Schweinsschnitzel | 3,0 % | 5,9 % | 4,0 % |
 | Leberkas | 6,1 % | 4,5 % | 4,0 % |
 | Hühnerhaxlen | 6,1 % | 3,2 % | 4,4 % |
-| Chilli con carne | 0,0 % | 4,5 % | 3,6 % |
+| Chilli con carne | 0,0 % | 4,5 % | 3,5 % |
 | Schweinskotelett | 6,1 % | 5,4 % | 1,3 % |
 | Hauswurst | 3,0 % | 3,2 % | 3,1 % |
-| Cordon Bleu | 0,0 % | 2,3 % | 3,6 % |
+| Cordon Bleu | 0,0 % | 2,3 % | 3,5 % |
 
 **Beilage**
 
 | Gericht | 2024 | 2025 | 2026 |
 |---|---|---|---|
 | Reis | 21,2 % | 24,4 % | 20,3 % |
-| Pommes | 9,1 % | 12,7 % | 14,2 % |
+| Pommes | 9,1 % | 12,7 % | 14,1 % |
 | Spatzlen | 18,2 % | 8,1 % | 11,5 % |
 | Püree | 6,1 % | 10,0 % | 10,6 % |
 | Ofenkartoffeln | 12,1 % | 10,4 % | 5,3 % |
 | Kartoffelsalat | 3,0 % | 6,8 % | 9,7 % |
-| Kroketten | 6,1 % | 6,3 % | 5,8 % |
+| Kroketten | 6,1 % | 6,3 % | 5,7 % |
 | Kartoffelgratin | 3,0 % | 7,2 % | 3,5 % |
 | Plent | 3,0 % | 5,4 % | 4,0 % |
 | Röstkartoffeln | 6,1 % | 3,2 % | 2,2 % |
-| Salzkartoffeln | 3,0 % | 2,3 % | 2,2 % |
+| Salzkartoffeln | 3,0 % | 2,3 % | 2,6 % |
 | Kartoffelstampf | 6,1 % | 1,4 % | 1,8 % |
 | Wedges | 0,0 % | 0,0 % | 3,5 % |
 | Bratkartoffeln | 0,0 % | 0,4 % | 2,2 % |
