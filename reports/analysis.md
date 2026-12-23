@@ -1,6 +1,6 @@
 # Analyse Tippspiel Essen Wies
 
-_Automatisch erzeugt von `engine/analyze.py` am 2026-12-22 12:41 UTC (Stichtag 2026-12-22). Datenstand: 484 servierte Menüs (2024: 34, 2025: 221, 2026: 229), letztes Menü 2026-12-22._
+_Automatisch erzeugt von `engine/analyze.py` am 2026-12-23 12:17 UTC (Stichtag 2026-12-23). Datenstand: 484 servierte Menüs (2024: 34, 2025: 221, 2026: 229), letztes Menü 2026-12-22._
 
 ## Riassunto (IT)
 
@@ -35,8 +35,8 @@ _Automatisch erzeugt von `engine/analyze.py` am 2026-12-22 12:41 UTC (Stichtag 2
 - **Vorspeise ↔ Hauptspeise**: kaum Zusammenhang (MI 1,645 vs Zufall 1,607 bit, p = 0,120); einzelne Paare mit hohem Lift entstehen v. a. über den gemeinsamen Wochentag.
 - **Fisch & Fastenzeit**: Fisch an 16 % der Fastentage (10) vs 1 % sonst (4; p < 0,001). Sommer/Winter: keine signifikanten Unterschiede.
 - Aktualitätsgewichtung: beste Halbwertszeit (Log-Loss, Tage) – Vorspeise 365, Hauptspeise 180, Beilage 180.
-- **Tipp-Timing (alle Spieler)**: Tipps auf Gerichte, die vor 1–5 AT serviert wurden, treffen bei V nur 2,8 % (sonst 8,9 %), bei H 3,8 % (sonst 9,8 %). Beste Abstandsklasse: Vorspeise 11–20 AT (11,6 %, n=613), Hauptspeise 11–20 AT (11,7 %, n=630), Beilage 3–5 AT (28,6 %, n=514).
-- **Spieler 2026**: beste Quote Andreas mit 0,282 Punkten/Tag; alle Spieler liegen eng beieinander: Andreas 0,282 (216 T.), Johannes Paul III 0,281 (210 T.), Johannes 0,278 (209 T.), Lorenz 0,276 (29 T.), Noah 0,251 (219 T.).
+- **Tipp-Timing (alle Spieler)**: Tipps auf Gerichte, die vor 1–5 AT serviert wurden, treffen bei V nur 2,8 % (sonst 8,9 %), bei H 3,8 % (sonst 9,8 %). Beste Abstandsklasse: Vorspeise 11–20 AT (11,6 %, n=614), Hauptspeise 11–20 AT (11,7 %, n=631), Beilage 3–5 AT (28,6 %, n=514).
+- **Spieler 2026**: beste Quote Andreas mit 0,282 Punkten/Tag; alle Spieler liegen eng beieinander: Andreas 0,282 (216 T.), Johannes Paul III 0,280 (211 T.), Johannes 0,278 (209 T.), Lorenz 0,276 (29 T.), Noah 0,251 (219 T.).
 
 ## 1. Häufigkeiten
 
@@ -762,7 +762,7 @@ Punkte = Neuberechnung der Engine (`tips.points`; identisch mit dem Excel bis au
 | Jahr | Spieler | Tage | Punkte | P./Tag | Alles falsch | Alles richtig | V | H | B | R4-Verstöße | Abw. Excel |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026 | Andreas | 216 | 61,0 | 0,282 | 137 (63 %) | 0 | 10 % | 12 % | 25 % | 2 | 1 |
-| 2026 | Johannes Paul III | 210 | 59,0 | 0,281 | 140 (67 %) | 3 | 9 % | 12 % | 24 % | 1 | 0 |
+| 2026 | Johannes Paul III | 211 | 59,0 | 0,280 | 141 (67 %) | 3 | 9 % | 12 % | 24 % | 1 | 0 |
 | 2026 | Johannes | 209 | 58,0 | 0,278 | 132 (63 %) | 1 | 8 % | 11 % | 28 % | 5 | 0 |
 | 2026 | Lorenz | 29 | 8,0 | 0,276 | 16 (55 %) | 0 | 3 % | 10 % | 38 % | 0 | 0 |
 | 2026 | Noah | 219 | 55,0 | 0,251 | 150 (68 %) | 1 | 7 % | 10 % | 25 % | 3 | 0 |
@@ -778,7 +778,7 @@ Punkte = Neuberechnung der Engine (`tips.points`; identisch mit dem Excel bis au
 | Jahr | Spieler | Vorspeise | Hauptspeise | Beilage |
 |---|---|---|---|---|
 | 2026 | Andreas | Nudel mit Käsesoße 23, Spinatspatzlen 20, Lasagne 18 | Wienerschnitzel 31, Champignonschnitzel 25, Currywurst 21 | Pommes 59, Reis 43, Kartoffelsalat 29 |
-| 2026 | Johannes Paul III | Hirten 21, Nudel mit Käsesoße 20, Amatriciana 18 | Champignonschnitzel 21, Wienerschnitzel 20, Hühnerbrust 19 | Reis 54, Pommes 31, Kartoffelsalat 26 |
+| 2026 | Johannes Paul III | Hirten 21, Nudel mit Käsesoße 20, Amatriciana 18 | Champignonschnitzel 21, Hühnerbrust 20, Wienerschnitzel 20 | Reis 54, Pommes 31, Kartoffelsalat 26 |
 | 2026 | Johannes | Carbonara 28, Amatriciana 26, Hirten 21 | Wienerschnitzel 33, Champignonschnitzel 29, Hühnerhaxlen 20 | Pommes 53, Reis 50, Kartoffelsalat 23 |
 | 2026 | Lorenz | Amatriciana 4, Carbonara 4, Nudel mit Thunfischsoße 4 | Truthahngeschnetzeltes 6, Cordon Bleu 5, Wienerschnitzel 4 | Reis 9, Kartoffelsalat 5, Püree 5 |
 | 2026 | Noah | Amatriciana 39, Carbonara 27, Aglio olio 23 | Truthahngeschnetzeltes 42, Champignonschnitzel 40, Wienerschnitzel 19 | Reis 53, Püree 45, Kartoffelgratin 26 |
@@ -795,19 +795,19 @@ Trefferquote je Kategorie, je nachdem ob der getippte Name zu den 5 bis dahin h�
 
 | Kategorie | Tipp in Top-5 | Tipp außerhalb Top-5 |
 |---|---|---|
-| Vorspeise | 13,1 % (n=405) | 7,0 % (n=1146) |
-| Hauptspeise | 11,9 % (n=513) | 8,1 % (n=1038) |
-| Beilage | 29,3 % (n=940) | 11,0 % (n=609) |
+| Vorspeise | 13,1 % (n=405) | 7,0 % (n=1147) |
+| Hauptspeise | 11,9 % (n=514) | 8,1 % (n=1038) |
+| Beilage | 29,2 % (n=941) | 11,0 % (n=609) |
 
 | Kategorie | 1–2 AT | 3–5 AT | 6–10 AT | 11–20 AT | 21–40 AT | > 40 AT | nie serviert |
 |---|---|---|---|---|---|---|---|
-| Vorspeise | 0,0 % (12) | 3,3 % (60) | 6,6 % (317) | 11,6 % (613) | 9,7 % (318) | 3,9 % (180) | 2,0 % (51) |
-| Hauptspeise | 0,0 % (9) | 4,1 % (97) | 4,6 % (325) | 11,7 % (630) | 11,4 % (316) | 8,7 % (104) | 10,0 % (70) |
-| Beilage | 25,0 % (92) | 28,6 % (514) | 22,0 % (418) | 18,0 % (334) | 14,5 % (117) | 4,8 % (63) | 0,0 % (11) |
+| Vorspeise | 0,0 % (12) | 3,3 % (60) | 6,6 % (317) | 11,6 % (614) | 9,7 % (318) | 3,9 % (180) | 2,0 % (51) |
+| Hauptspeise | 0,0 % (9) | 4,1 % (97) | 4,6 % (325) | 11,7 % (631) | 11,4 % (316) | 8,7 % (104) | 10,0 % (70) |
+| Beilage | 25,0 % (92) | 28,6 % (514) | 22,0 % (419) | 18,0 % (334) | 14,5 % (117) | 4,8 % (63) | 0,0 % (11) |
 
-- Vorspeise: Top-5-Tipps treffen 13,1 % vs 7,0 % (besser, Faktor 1,87).
+- Vorspeise: Top-5-Tipps treffen 13,1 % vs 7,0 % (besser, Faktor 1,88).
 - Hauptspeise: Top-5-Tipps treffen 11,9 % vs 8,1 % (besser, Faktor 1,47).
-- Beilage: Top-5-Tipps treffen 29,3 % vs 11,0 % (besser, Faktor 2,66).
+- Beilage: Top-5-Tipps treffen 29,2 % vs 11,0 % (besser, Faktor 2,66).
 
 → Tipps auf Gerichte, die erst vor 1–5 Arbeitstagen serviert wurden, treffen bei der Vorspeise nur 2,8 % (n=72) gegenüber 8,9 % sonst; Hauptspeise 3,8 % vs 9,8 %; Beilage 28,1 % vs 18,2 %.
 
@@ -818,7 +818,7 @@ Top-5-Anteil = Anteil der Tipps auf die 5 bis dahin häufigsten Gerichte; Vielfa
 | Jahr | Spieler | P./Tag | Rang | Top-5-Anteil | Vielfalt | kürzlich |
 |---|---|---|---|---|---|---|
 | 2026 | Andreas | 0,282 | 1 | 40 % | 3,71 | 16 % |
-| 2026 | Johannes Paul III | 0,281 | 2 | 46 % | 3,89 | 19 % |
+| 2026 | Johannes Paul III | 0,280 | 2 | 46 % | 3,89 | 19 % |
 | 2026 | Johannes | 0,278 | 3 | 39 % | 3,83 | 15 % |
 | 2026 | Lorenz | 0,276 | 4 | 44 % | 3,13 | 21 % |
 | 2026 | Noah | 0,251 | 5 | 50 % | 3,51 | 18 % |
@@ -829,7 +829,7 @@ Top-5-Anteil = Anteil der Tipps auf die 5 bis dahin häufigsten Gerichte; Vielfa
 | 2024 | Andreas | 0,191 | 2 | 26 % | 3,46 | 7 % |
 | 2024 | Noah | 0,103 | 3 | 30 % | 3,25 | 10 % |
 
-Korrelation mit Punkten/Tag über 7 Spieler-Jahre mit ≥ 100 Tagen (sehr kleine Stichprobe, nur Hinweis): Top-5-Anteil r=0,49, Vielfalt r=-0,28, kürzlich r=-0,16, V-Trefferquote r=0,23. Die Vorspeise zählt doppelt so viel wie H oder B (1 vs 0,5 Punkte); über die Spieler-Jahre erklärt die V-Trefferquote die Rangfolge aber nur schwach.
+Korrelation mit Punkten/Tag über 7 Spieler-Jahre mit ≥ 100 Tagen (sehr kleine Stichprobe, nur Hinweis): Top-5-Anteil r=0,48, Vielfalt r=-0,28, kürzlich r=-0,18, V-Trefferquote r=0,23. Die Vorspeise zählt doppelt so viel wie H oder B (1 vs 0,5 Punkte); über die Spieler-Jahre erklärt die V-Trefferquote die Rangfolge aber nur schwach.
 
 ### Notizen je Spieler
 
